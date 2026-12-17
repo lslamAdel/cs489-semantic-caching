@@ -19,7 +19,7 @@ flowchart TB
             end
 
             subgraph AppSubnet["snet-private-app (10.48.2.0/24, defaultOutboundAccess=false) + nsg-app"]
-                subgraph VMSS["Virtual Machine Scale Set: vmss-semcache (Ubuntu 24.04 LTS, Standard_B2ats_v2)"]
+                subgraph VMSS["Virtual Machine Scale Set: vmss-semcache (Ubuntu 24.04 LTS, Standard_E2as_v5)"]
                     VM_Z1["Instance 0 — Availability Zone 1<br/>32 GiB StandardSSD_LRS + FastAPI :8000"]
                     VM_Z2["Instance 1 — Availability Zone 2<br/>32 GiB StandardSSD_LRS + FastAPI :8000"]
                 end
@@ -34,8 +34,8 @@ flowchart TB
         MI["User-Assigned Managed Identity: id-semcache<br/>(Attached to VMSS — Zero Secrets on Disk)"]
 
         subgraph PaaS["Managed Azure AI, Vector Cache, Storage & Monitoring"]
-            Redis["Azure Managed Redis: Balanced_B0 (TLS 1.2+, Port 10000)<br/>RediSearch HNSW Cosine Index + VolatileLFU + Entra ID Auth"]
-            AOAI["Azure OpenAI (Microsoft Foundry): S0 (disableLocalAuth=true)<br/>Deployments: gpt-4o-mini & text-embedding-3-small"]
+            Redis["Azure Managed Redis: Balanced_B0 (TLS 1.2+, Port 10000)<br/>RediSearch HNSW Cosine Index + per-entry TTL (NoEviction) + Entra ID Auth"]
+            AOAI["Azure OpenAI (Microsoft Foundry): S0 (disableLocalAuth=true)<br/>Deployments: gpt-4.1-mini (2025-04-14) & text-embedding-3-small"]
             Storage["Azure StorageV2 (Hot, Standard_LRS, Versioning On)<br/>allowBlobPublicAccess=false | Containers: raw, processed, results"]
             Obs["Log Analytics Workspace + Application Insights<br/>+ Autoscale Profile + 2 Azure Monitor Metric Alerts"]
         end
@@ -52,14 +52,15 @@ flowchart TB
     MI -->|"Entra Access Policy"| Redis
     MI -->|"Storage Blob Data Contributor"| Storage
     MI -->|"Monitoring Metrics Publisher"| Obs
-    Obs -.->|"Autoscale 2..3 VMs on CPU > 60%"| VMSS
+    Obs -.->|"Autoscale 1..2 VMs on CPU > 60%"| VMSS
 ```
 
 ## 2. Key Engineering Justifications (Defensible in Instructor Q&A)
 
-### Compute (`B2` & `B6`): Why `Standard_B2ats_v2` (or `Standard_B2s`) on Ubuntu 24.04 LTS VMSS?
+### Compute (`B2` & `B6`): Why `Standard_E2as_v5` on Ubuntu 24.04 LTS VMSS?
 - Our FastAPI service performs I/O-bound orchestration (async HTTPS requests to Azure OpenAI and async TLS socket queries to Azure Managed Redis) rather than local GPU matrix multiplication.
-- A 2-vCPU burstable Linux instance (`Standard_B2ats_v2` / `Standard_B2s`) provides ample concurrency for `uvicorn` workers at `~$0.02–$0.047/hour` while fitting comfortably inside tight student regional vCPU quotas (`4–10` vCPUs).
+- A 2-vCPU Linux instance gives ample concurrency for the two `uvicorn` workers, and two of them (1 -> 2 autoscale) fit exactly inside the 4-vCPU Azure for Students regional quota.
+- **Why not a cheaper B-series size?** We tried them first (Dec 2026, `swedencentral`): `Standard_B2ats_v2` and `Standard_B2als_v2` failed with `ZonalAllocationFailed` (Azure had no spare capacity for those sizes in the zone), and `Standard_B2s` returned `SkuNotAvailable` (blocked for the subscription). `az vm list-skus` showed the v3/v4 generations blocked and the v5+ sizes open, so we chose the 2-vCPU `Standard_E2as_v5` (16 GiB). It costs more per hour than a B-series VM but is negligible against the credit when deallocated overnight.
 - Deploying as a **Uniform Zonal VMSS across Availability Zones `1` and `2`** satisfies both **`B2`** (real Linux VM compute with Ubuntu 24.04 image, SSH ED25519 key, 32 GiB Standard SSD Managed Disk, and `cloud-init` user data) and **`B6`** (horizontal scaling behind a Standard Load Balancer across 2+ AZs).
 
 ### Networking (`B5`): Why `defaultOutboundAccess: false` + Azure NAT Gateway + Strict NSGs?
@@ -78,4 +79,4 @@ flowchart TB
 ### Semantic Cache Safety Boundaries (Section 7)
 1. **Cross-Tenant & User Isolation:** [`build_scope_key()`](../backend/app/cache/base.py) hashes `(tenant_id, scope, user_id, model_deployment, embedding_deployment, prompt_version, system_prompt)`. Two tenants—or two prompt/model versions—never share a vector partition.
 2. **Non-Cacheable Guardrails:** [`evaluate_cache_eligibility()`](../backend/app/services/guardrails.py) bypasses the cache for real-time/ephemeral queries (*"current time"*, *"live stock price"*, *"today's weather"*) and PII/credentials (emails, SSNs, Luhn-verified payment cards, `sk-*` / `Bearer` tokens).
-3. **Capacity & Staleness Control:** Every entry enforces a configurable TTL (`EXPIRE` in Redis, epoch check in memory) and frequency-aware `VolatileLFU` / LFU eviction (motivated by Biton & Friedman, 2026).
+3. **Capacity & Staleness Control:** Every entry enforces a configurable TTL (`EXPIRE` in Redis, epoch check in memory). Azure Managed Redis runs with `evictionPolicy: NoEviction`, which RediSearch requires, so staleness and size are bounded by TTL. The in-memory fallback cache adds frequency-aware LFU eviction at `cache_max_entries` (motivated by Biton & Friedman, 2026). Capacity-pressure eviction was not exercised in the 120-query benchmark (the cache never filled) and is listed as future work.

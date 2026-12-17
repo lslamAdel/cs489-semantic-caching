@@ -4,7 +4,7 @@ Methodology (following vCache, Schroeder et al. 2025):
 1. Loads ONLY `data/processed/validation_queries.json` (disjoint from `test_queries.json`).
 2. Generates embeddings using the exact configured embedding model (`text-embedding-3-small`).
 3. Simulates exact sequential online cache admission, safety guardrails, and cosine lookup
-   for every candidate threshold tau in [0.70, 0.96] (step 0.01).
+   for every candidate threshold tau in [--min-tau, --max-tau] (default 0.40-0.96, step 0.01).
 4. Selects tau* that maximizes valid semantic cache hit rate subject to
    `incorrect_cache_hit_rate <= max_incorrect_hit_rate` (default 5.0%).
 5. Writes `experiments/results/calibration_report.json` for use by `semantic_cache.py`
@@ -32,7 +32,7 @@ async def calibrate_on_validation(
     llm_provider: BaseLLMProvider,
     settings: Settings,
     max_incorrect_hit_rate: float = 0.05,
-    min_tau: float = 0.70,
+    min_tau: float = 0.40,
     max_tau: float = 0.96,
     step: float = 0.01,
 ) -> dict[str, Any]:
@@ -145,6 +145,8 @@ async def _async_main(args: argparse.Namespace) -> None:
             llm_provider=provider,
             settings=settings,
             max_incorrect_hit_rate=args.max_error_rate,
+            min_tau=args.min_tau,
+            max_tau=args.max_tau,
         )
     finally:
         await provider.close()
@@ -152,6 +154,11 @@ async def _async_main(args: argparse.Namespace) -> None:
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    for row in report["sweep"]:
+        print(
+            f"  tau={row['threshold']:.2f}  hit={row['hit_rate']*100:5.1f}%  "
+            f"incorrect={row['incorrect_cache_hit_rate']*100:5.2f}%"
+        )
     sel = report["selected_metrics"]
     print(
         f"[Calibration Complete] Selected tau* = {report['selected_threshold']:.2f} "
@@ -166,6 +173,8 @@ def main() -> None:
     parser.add_argument("--output", default="experiments/results/calibration_report.json")
     parser.add_argument("--max-error-rate", type=float, default=0.05, help="Max allowed incorrect cache-hit rate (default: 0.05)")
     parser.add_argument("--from-blob", action="store_true", help="Read validation_queries.json directly from Azure Blob Storage.")
+    parser.add_argument("--min-tau", type=float, default=0.40, help="Lowest threshold in the sweep (default: 0.40)")
+    parser.add_argument("--max-tau", type=float, default=0.96, help="Highest threshold in the sweep (default: 0.96)")
     args = parser.parse_args()
     asyncio.run(_async_main(args))
 

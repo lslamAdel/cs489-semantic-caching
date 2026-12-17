@@ -26,7 +26,7 @@ write_files:
       AZURE_REDIS_HOST=__AZURE_REDIS_HOST__
       AZURE_REDIS_PORT=__AZURE_REDIS_PORT__
       AZURE_REDIS_ENTRA_PRINCIPAL_ID=__MANAGED_IDENTITY_PRINCIPAL_ID__
-      SIMILARITY_THRESHOLD=0.86
+      SIMILARITY_THRESHOLD=__SIMILARITY_THRESHOLD__
       CACHE_TTL_SECONDS=3600
       AZURE_STORAGE_ACCOUNT_URL=__AZURE_STORAGE_ACCOUNT_URL__
       APPLICATIONINSIGHTS_CONNECTION_STRING=__APPINSIGHTS_CONNECTION_STRING__
@@ -37,7 +37,7 @@ write_files:
       #!/usr/bin/env bash
       set -euo pipefail
 
-      # Ensure 1 GiB swapfile exists so 1 GiB RAM SKUs (e.g. Standard_B2ats_v2) never OOM during pip install or load tests
+      # Ensure a 1 GiB swapfile exists so small-RAM SKUs (e.g. 1 GiB B-series) never OOM during pip install or load tests
       if ! swapon --show | grep -q '/swapfile'; then
         fallocate -l 1G /swapfile || dd if=/dev/zero of=/swapfile bs=1M count=1024
         chmod 600 /swapfile

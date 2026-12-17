@@ -27,15 +27,16 @@ Ensure all three team members have individual accounts in the subscription/Resou
 ```bash
 RG_ID="$(az group show -n rg-cs489-semcache --query id -o tsv)"
 
-# Assign Contributor + Monitoring Reader scoped ONLY to rg-cs489-semcache (not full subscription Owner)
-for MEMBER_UPN in \
-  "shahd_email@domain" \
-  "islam_email@domain" \
-  "omar_email@domain"; do
-  az role assignment create \
-    --assignee "${MEMBER_UPN}" \
-    --role "Contributor" \
-    --scope "${RG_ID}"
+# Teammates on other Azure for Students tenants must first be invited as guests:
+#   Portal -> Microsoft Entra ID -> Users -> New user -> Invite external user (they accept the email).
+# Then use the guest's object ID (az ad user list --filter "mail eq '<their email>'" --query "[0].id" -o tsv).
+
+# Least privilege: teammates can inspect everything and read results/metrics, but not change resources.
+# The deploying member (Islam) keeps Owner from the subscription.
+for MEMBER in "<shahd_object_id>" "<omar_object_id>"; do
+  for ROLE in "Reader" "Storage Blob Data Reader" "Monitoring Reader"; do
+    az role assignment create --assignee "${MEMBER}" --role "${ROLE}" --scope "${RG_ID}"
+  done
 done
 
 # Export verifiable RBAC evidence table for the report:
@@ -51,7 +52,7 @@ chmod +x scripts/deploy_azure.sh scripts/cleanup_azure.sh
 
 export RESOURCE_GROUP="rg-cs489-semcache"
 export AZURE_LOCATION="swedencentral"   # Or eastus2 / italynorth / francecentral per your quota
-export VM_SKU="Standard_B2ats_v2"       # Fallback: Standard_B2s or Standard_B1ms
+export VM_SKU="Standard_E2as_v5"        # B-series sizes were unavailable in swedencentral (Dec 2026); see scripts/probe_vm_capacity.sh
 export REPO_GIT_URL="https://github.com/<your-username>/semantic-caching-project.git"
 export ALERT_EMAIL="<your-university-email>"
 
@@ -74,7 +75,8 @@ To satisfy **`B2` (workload runs on cloud compute)**, execute the calibration an
 # 1. Calibrate similarity threshold tau* on the 60-query validation split from Azure Blob Storage
 export AZURE_OPENAI_ENDPOINT="https://<your-aoai-name>.openai.azure.com/"
 export AZURE_STORAGE_ACCOUNT_URL="https://<your-storage>.blob.core.windows.net"
-python3 -m experiments.calibrate_threshold --from-blob
+export AZURE_OPENAI_CHAT_DEPLOYMENT="gpt-4.1-mini"
+python3 -m experiments.calibrate_threshold --from-blob      # sweeps tau 0.40-0.96, writes calibration_report.json
 
 # 2. Run matched Approach A (Baseline) vs Approach B (Semantic Cache) on the 120-query held-out test set
 #    and upload all raw JSONL logs, CSV/MD tables, and 4 PNG charts directly to Azure Blob Storage `results/`
@@ -86,8 +88,17 @@ python3 -m experiments.benchmark \
 # 3. Flush backend instance telemetry directly to Azure Blob Storage `results/telemetry/`
 curl -X POST "http://<LB_IP>/api/v1/metrics/flush-to-blob" | jq .
 
-# 4. Trigger & record concurrent Multi-AZ Load Balancing + Autoscale activity (Rubric B6)
-python3 scripts/load_test.py --api-url "http://<LB_IP>" --concurrency 20 --requests 300
+# 4. Static-threshold comparison run (GPTCache-style tau=0.86) into its own folder
+python3 -m experiments.benchmark --api-url "http://<LB_IP>" --threshold 0.86 \
+  --output-dir experiments/results/static_tau086 --from-blob
+
+# 5. Extended analysis: CIs, break-even hit rates, per-category table, hard-negative margins, sweep chart
+python3 -m experiments.analyze_results \
+  --run calibrated=experiments/results --run static_0.86=experiments/results/static_tau086
+
+# 6. Live autoscale demonstration (Rubric B6) - see the script header for the threshold caveat
+export LB_URL="http://<LB_IP>"
+./scripts/autoscale_demo.sh traffic     # then: ./scripts/autoscale_demo.sh restore
 ```
 
 ---
@@ -99,7 +110,7 @@ Capture and save these exact screenshots for your Phase 2 Report and Presentatio
 | Rubric Item | Exact Screenshot / Log to Capture from Azure Portal or CLI |
 |---|---|
 | **`B1` Architecture** | Resource Group **Resource Visualizer** graph matching `docs/architecture.md` (Region + resource names visible). |
-| **`B2` Compute Gate** | 1) VMSS **Overview & Instances** blade showing `Standard_B2ats_v2`, Ubuntu 24.04 LTS image, OS Managed Disk (32 GiB Standard SSD), and status `Running` across Zones 1 & 2.<br/>2) `/var/log/cloud-init-output.log` and `systemctl status semantic-cache.service` output.<br/>3) Screenshot showing VMSS `Deallocated` when idle (`./scripts/cleanup_azure.sh stop`). |
+| **`B2` Compute Gate** | 1) VMSS **Overview & Instances** blade showing `Standard_E2as_v5`, Ubuntu 24.04 LTS image, OS Managed Disk (32 GiB Standard SSD), and status `Running` across Zones 1 & 2.<br/>2) `/var/log/cloud-init-output.log` and `systemctl status semantic-cache.service` output.<br/>3) Screenshot showing VMSS `Deallocated` when idle (`./scripts/cleanup_azure.sh stop`). |
 | **`B3` Storage** | 1) Storage Account **Configuration** blade showing `Allow Blob anonymous access: Disabled` and **Data protection** showing `Blob versioning: Enabled` and `Hot` tier.<br/>2) **Containers** blade showing `raw/`, `processed/`, and `results/` populated with dataset JSONs, `baseline_results.jsonl`, `semantic_cache_results.jsonl`, `comparison_table.csv`, and PNG charts. |
 | **`B4` IAM & Security** | 1) Resource Group **Access control (IAM) -> Role assignments** showing all 3 team members' individual Entra ID accounts + User-Assigned Managed Identity (`id-semcache-*`) with narrow roles (`Storage Blob Data Contributor`, `Cognitive Services OpenAI User`, `Monitoring Metrics Publisher`).<br/>2) Azure OpenAI / Managed Redis screen showing local key auth disabled. |
 | **`B5` Networking** | 1) VNet **Subnets** blade showing `snet-public-admin` (`10.48.1.0/24`), `snet-private-app` (`10.48.2.0/24` with NAT Gateway attached & no VM public IPs), and `snet-private-data` (`10.48.3.0/24`).<br/>2) `nsg-admin` and `nsg-app` **Inbound security rules** proving SSH `0.0.0.0/0` is denied and only TCP `8000` from Load Balancer reaches `snet-private-app`. |

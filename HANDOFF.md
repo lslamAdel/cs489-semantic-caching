@@ -1,88 +1,144 @@
 # CS489 Project Handoff & Execution Playbook (`HANDOFF.md`)
 
-**Course:** CS489 — Cloud Computing (Phase 2 Submission Deadline: **19 Dec 2026**)  
-**Project Title:** Semantic Caching for Reducing Cost and Latency in Cloud-Hosted LLM  
-**Target Platform:** Microsoft Azure (Azure for Students — \$100 Credit)  
-**Team Members:**
-- Shahd Ahmed Dardir (`246719`)
-- Islam Adel Abdelmonem (`243033`)
-- Omar Osama Khalil (`241295`)
+**Course:** CS489 — Cloud Computing (Phase 2 submission deadline: **19 Dec 2026**)
+**Project:** Semantic Caching for Reducing Cost and Latency in Cloud-Hosted LLM
+**Platform:** Microsoft Azure (Azure for Students, \$100 credit, region `swedencentral`)
+**Repository:** `https://github.com/lslamAdel/cs489-semantic-caching` (branch `cs489-azure`)
+**Team:** Shahd Ahmed Dardir (`246719`) · Islam Adel Abdelmonem (`243033`) · Omar Osama Khalil (`241295`)
+
+> **Instructor confirmation:** the Phase 2 rubric names AWS services (EC2, S3, IAM, VPC, ASG/ELB, CloudWatch, CloudFormation) and has a compute gate under B2. Make sure the AWS-to-Azure equivalence email was sent and answered, and confirm the 3-member roster for D2. The Phase 1 template also says "exactly 5 papers" in one place and "six papers" in two others; we analysed five, so confirm which count is expected.
 
 ---
 
-## 1. Honest Implementation & Verification Status
+## 1. Status (last updated 17 Dec 2026)
 
-| Component / Deliverable | Current Status | Evidence Location |
+| Deliverable | Status | Evidence |
 |---|---|---|
-| Rubric analysis, AWS-to-Azure risk matrix & instructor approval email | **Completed** | `phase1_blueprint_and_rubric_matrix.md` |
-| FastAPI backend (`baseline` + `semantic_cache` + `redis`/`memory` + guardrails + Entra ID auth) | **Tested locally (11/11 tests pass, `ruff` clean)** | `backend/app/`, `backend/tests/` |
-| Reproducible validation (60 queries) & held-out test (120 queries) datasets | **Tested locally** | `experiments/build_datasets.py`, `data/` |
-| Threshold calibration (`tau` sweep) & 10-metric evaluation + 4-chart generator | **Implemented & unit-verified** | `experiments/calibrate_threshold.py`, `experiments/benchmark.py`, `experiments/evaluation.py` |
-| Declarative Azure Bicep IaC (`main.bicep` + `cloud-init.yaml`) | **Implemented (ready for Cloud Shell deploy)** | `infrastructure/main.bicep`, `infrastructure/cloud-init.yaml` |
-| Live Azure deployment (VMSS across 2 AZs, Standard LB, VNet/NSG/NAT, Blob, Managed Redis, Azure OpenAI, Monitor) | **In Progress (Cloud Shell Preflight active)** | Run `./scripts/deploy_azure.sh` |
-| Real Azure experiment execution & measured tables/charts | **Pending live Azure endpoint** | Outputs to `experiments/results/` & Blob `results/` |
-| Final Phase 2 Report (on official template) & Slide Deck | **Pending live Azure metrics + Phase 2 template** | `docs/` |
+| Rubric analysis & AWS-to-Azure equivalence matrix | Done | `phase1_blueprint_and_rubric_matrix.md` |
+| Backend (baseline + semantic cache, guardrails, tenant scoping, Entra ID auth) | Done, 11/11 tests pass | `backend/` |
+| Datasets: 60 validation + 120 held-out test queries, 6 categories | Done | `data/processed/` |
+| Bicep IaC + cloud-init | Done, **deployed** | `infrastructure/` |
+| Live Azure stack (`rg-cs489-semcache`) | **Running** — LB `http://4.225.74.109` | `/health` returns healthy, Redis + Managed Identity |
+| Threshold calibration | **Done on Azure** — τ\* = **0.66** | `experiments/results/calibration_report.json` |
+| Baseline vs semantic cache benchmark (τ\* = 0.66) | **Done on Azure** | `experiments/results/`, Blob `results/latest/` |
+| Static-threshold comparison run (τ = 0.86) | To do (~10 min) | Step 2 below |
+| Extended analysis (CIs, break-even, hard-negative margins, sweep chart) | Script ready, run after Step 2 | `experiments/analyze_results.py` |
+| Team RBAC + live autoscale evidence | To do | Steps 4–5 below |
+| Portal screenshots (8) | To do | Section 4 |
+| Phase 2 report + slides + defense rehearsal | To do | — |
+
+### Measured results so far (Azure, 120 held-out queries, τ\* = 0.66)
+
+| Metric | Baseline (no cache) | Semantic cache |
+|---|---|---|
+| Mean latency | 2,462 ms | 1,957 ms (**−20.5 %**) |
+| LLM calls | 120 | 81 (**39 avoided, 32.5 %**) |
+| Token cost | — | **−34.1 %** |
+| Incorrect cache hits | — | **0 of 39** (exact 95 % upper bound ≈ 7.4 %) |
+| Smoke test | 2,885 ms miss | 272 ms hit at similarity 0.991 |
+
+Calibration (60 validation queries, sweep 0.40–0.96): incorrect hits appear at τ ≤ 0.61 (6.9 % of hits); from 0.62 to 0.66 the hit rate is flat at 43.3 % with 0 incorrect hits, so the selector took the conservative end, **0.66**. The old default 0.86 gives only 30.0 %.
 
 ---
 
-## 2. Immediate Next Steps (Phase 3 -> Phase 5)
+## 2. What changed during deployment (and why) — use this in the report
 
-### Step A — Connect GitHub & Clone into Azure Cloud Shell
-1. Connect the GitHub plugin in chat so the repository is pushed directly to your GitHub account (satisfying Rubric **D1**).
-2. In **Azure Cloud Shell (Bash)** (`https://shell.azure.com`), clone the repository:
-   ```bash
-   git clone https://github.com/<YOUR_GITHUB_USER>/<YOUR_REPO_NAME>.git
-   cd <YOUR_REPO_NAME>
-   ```
+| Planned | Actual | Reason (evidence) |
+|---|---|---|
+| `gpt-5-mini` | **`gpt-4.1-mini` (2025-04-14), GlobalStandard, 20K TPM** | Subscription quota for gpt-5-mini is 0/0 in every checked region (`InsufficientQuota`). Azure lists gpt-4.1-mini quota as `gpt4.1-mini` (no hyphen), which the original auto-detect missed — fixed. Pricing: \$0.40 / \$1.60 per 1M input/output tokens (Global). |
+| `Standard_B2ats_v2` VMs | **`Standard_E2as_v5`** (2 vCPU, 16 GiB) | B2ats_v2 and B2als_v2: `ZonalAllocationFailed` (no capacity in zone). B2s: `SkuNotAvailable` for the subscription. `az vm list-skus` shows v3/v4 sizes blocked and v5+ open. |
+| τ = 0.86 (literature default) | **τ\* = 0.66** | Calibrated on the validation split at ≤ 5 % incorrect hits. `text-embedding-3-small` scores paraphrases lower than older embedding models (a clear paraphrase scored 0.742 in the smoke test). |
+| Redis "VolatileLFU" eviction (old docs) | **NoEviction + per-entry TTL** | RediSearch requires `NoEviction`. LFU exists only in the in-memory fallback cache. Docs corrected. |
 
-### Step B — Fast 10-Second Quota Check & Azure Deployment
-1. Run the parallelized preflight script (~10 seconds):
-   ```bash
-   ./scripts/preflight_azure_student.sh
-   ```
-2. Export the verified region and VM SKU (for example, `swedencentral` confirmed `Standard_B2ats_v2` across Zones `1, 2, 3` with `0/4` vCPUs used; or `francecentral`/`uksouth`/`eastus2` if `Standard_B1ms` 1-vCPU is unrestricted so 2->3 autoscale fits 3/4 vCPUs):
-   ```bash
-   export AZURE_LOCATION="swedencentral"
-   export OPENAI_LOCATION="swedencentral"
-   export VM_SKU="Standard_B2ats_v2"
-   export VMSS_MIN_INSTANCES="1"   # Use 1->2 for 2-vCPU SKUs under 4-vCPU cap, or 2->3 for 1-vCPU Standard_B1ms
-   export VMSS_MAX_INSTANCES="2"
-   export ALERT_EMAIL="your.university.email@edu.eg"
-   ./scripts/deploy_azure.sh
-   ```
-   *(Cost note: Azure Managed Redis `Balanced_B0` is ~\$0.018/hr, NAT Gateway is ~\$0.045/hr, and `Standard_B2ats_v2` is ~\$0.0094/hr/VM. Run `./scripts/cleanup_azure.sh stop` overnight to deallocate VMSS compute when idle.)*
+---
 
-### Step C — Grant Individual RBAC Access to All 3 Team Members (Rubric B4)
-Follow `docs/deployment.md` Section 3 to assign least-privilege roles (`Reader` + `Storage Blob Data Reader` / `Monitoring Reader`) to Shahd, Islam, and Omar's individual Entra ID accounts so nobody shares root credentials.
+## 3. Remaining steps (run in Azure Cloud Shell, from `~/cs489-semantic-caching`)
 
-### Step D — Execute Threshold Calibration, Baseline vs. Proposed Benchmark & Autoscale Test (Phase 4)
-From Cloud Shell or local Python venv against the deployed Azure Load Balancer URL (`export LB_URL="http://<LOAD_BALANCER_PUBLIC_IP>"`):
 ```bash
-pip install -r requirements.txt
-
-# 1. Calibrate similarity threshold tau* on validation split (60 queries) read from Azure Blob
-python3 -m experiments.calibrate_threshold --endpoint "$LB_URL" --from-blob --max-error-rate 0.05
-
-# 2. Run controlled Baseline (Approach A) vs Semantic Cache (Approach B) on 120 held-out test queries
-#    and upload CSV/Markdown/PNG artifacts directly to Azure Blob `results/`
-python3 -m experiments.benchmark --endpoint "$LB_URL" --threshold 0.86 --from-blob --upload-to-blob
-
-# 3. Flush backend telemetry JSONL to Azure Blob Storage
-curl -X POST "$LB_URL/api/v1/metrics/flush-to-blob"
-
-# 4. Trigger CPU load test to demonstrate live VMSS Autoscale scale-out & Azure Monitor alert
-python3 scripts/load_test.py --endpoint "$LB_URL" --concurrency 25 --duration 240
+cd ~/cs489-semantic-caching
+git pull
+export LB_URL="http://4.225.74.109"
+export AZURE_OPENAI_ENDPOINT="https://aoai-semcache-eval-ybfs7t.openai.azure.com/"
+export AZURE_OPENAI_CHAT_DEPLOYMENT="gpt-4.1-mini"
+export AZURE_STORAGE_ACCOUNT_URL="https://stsemcacheybfs7t.blob.core.windows.net/"
 ```
 
-### Step E — Capture Portal Screenshots & Finalize Report/Slides (Phase 5)
-1. Capture the 9 Azure Portal screenshots listed in `docs/deployment.md` Section 6.
-2. Commit `experiments/results/` (tables + 4 PNG charts) to GitHub.
-3. Upload the official CS489 Phase 2 Report Template if available so we populate the exact measured Azure numbers into your final report and presentation deck.
+### Step 1 — Save telemetry and commit the measured results
+```bash
+curl -s -X POST "$LB_URL/api/v1/metrics/flush-to-blob" | jq .
+git add experiments/results/
+git commit -m "results: Azure baseline vs semantic cache (tau*=0.66, gpt-4.1-mini, E2as_v5)"
+git push origin cs489-azure      # GitHub asks for a personal access token, not your password
+```
+
+### Step 2 — Static-threshold comparison (closes "no common baseline", research gap 3)
+Runs its own baseline + cache pass at τ = 0.86 into a separate folder (≈ 10 min, a few cents). No `--upload-to-blob`, so `results/latest/` keeps the calibrated run.
+```bash
+python3 -m experiments.benchmark --api-url "$LB_URL" --threshold 0.86 \
+  --output-dir experiments/results/static_tau086 --from-blob
+```
+
+### Step 3 — Extended analysis + sweep chart
+```bash
+python3 -m experiments.analyze_results \
+  --run calibrated=experiments/results \
+  --run static_0.86=experiments/results/static_tau086
+# -> experiments/results/analysis.md and experiments/results/calibration_sweep.png
+git add experiments/results/ && git commit -m "results: static-threshold comparison and extended analysis" && git push origin cs489-azure
+```
+Optional: add `--cache-infra-usd-per-hour <Redis $/h>` (from Cost Management) to get the request volume at which token savings pay for Redis. For error bars, repeat the calibrated benchmark into `--output-dir experiments/results/calibrated_r2` and add `--run calibrated_r2=...`.
+
+### Step 4 — Team RBAC (Rubric B4)
+Give Shahd and Omar `Reader`, `Storage Blob Data Reader` and `Monitoring Reader` on `rg-cs489-semcache` (commands in `docs/deployment.md`), then screenshot **Access control (IAM) → Role assignments**.
+
+### Step 5 — Live autoscale (Rubric B6)
+```bash
+./scripts/autoscale_demo.sh traffic     # ~8 min of load; prints instances/zones/CPU every 30 s
+./scripts/autoscale_demo.sh restore     # put the 60 % / 25 % production thresholds back
+```
+**Why the script lowers the CPU thresholds during the demo (20 % out / 8 % in):** the service is I/O-bound — each request mostly waits on the Azure OpenAI embedding call — so a 2-vCPU VM rarely reaches 60 % CPU. State this openly in the report: in production you would scale on request rate or latency instead. The script also raises the embedding deployment's rate limit to 150K TPM (pay-per-token, no extra cost) so the load test is not throttled.
+If CPU still stays low: `./scripts/autoscale_demo.sh stress` burns CPU on instance 0 with the production 60 % threshold — label that run as synthetic.
+Screenshot **VMSS → Instances** (2 instances, zones 1 and 2) and **VMSS → Scaling → Run history** while it is scaled out.
+
+### Step 6 — Before the defense
+- Rehearse `docs/demo_script.md`. Its demo commands now send `"similarity_threshold": 0.66` explicitly, because the **running** VMs still default to 0.86 (future deploys default to 0.66).
+- Check the hard-negative demo query's margin in the *Closest hard negatives* table of `analysis.md`.
+- `./scripts/cleanup_azure.sh start` ~5 minutes before presenting.
+
+> **Cost guard:** VMs, Managed Redis and NAT Gateway bill hourly. Overnight: `./scripts/cleanup_azure.sh stop` (stops VMs; Redis/NAT/LB keep billing). After grading: `./scripts/cleanup_azure.sh destroy`.
 
 ---
 
-## 3. Live Defense Role Split (Rubric D2 — All Members Must Defend Code & Infra)
+## 4. Portal screenshots checklist
 
-- **Member 1 (Shahd — Cloud Infrastructure, Networking & Security):** `infrastructure/main.bicep`, `infrastructure/cloud-init.yaml`, VNet/public-private subnets/NSGs/NAT Gateway, Managed Identity + Entra ID RBAC (`disableLocalAuth: true`, `accessKeysAuthentication: 'Disabled'`), VMSS Multi-AZ & Autoscale.
-- **Member 2 (Islam — Backend Architecture & Vector Semantic Cache):** `backend/app/services/orchestrator.py`, `backend/app/cache/redis_cache.py` (RediSearch HNSW `FLOAT32` cosine index, `build_scope_key` tenant/model/prompt isolation), `backend/app/services/guardrails.py` (temporal/PII bypass), `backend/app/services/llm_service.py`.
-- **Member 3 (Omar — Experimental Methodology, Cost Modeling & Observability):** `experiments/build_datasets.py`, `experiments/calibrate_threshold.py` (validation $\tau^*$ vs held-out test split), `experiments/evaluation.py` (10 metrics: mean/median/P95 latency, hit rate, avoided calls, input/output tokens, API cost savings, quality, false-positive rate), Azure Monitor alerts & Blob telemetry.
+1. Resource group `rg-cs489-semcache` overview (all resources, Sweden Central).
+2. VMSS **Instances** + **Scaling → Run history** (`Standard_E2as_v5`, zones 1 & 2, 1 → 2 scale-out).
+3. Load Balancer **Backend pools** + **Health probes** (`:8000/health` healthy).
+4. VNet **Subnets** + `nsg-app` / `nsg-admin` inbound rules (private app subnet + NAT, SSH only from a /32).
+5. Storage **Containers** (`raw`, `processed`, `results`) + **Data protection** (versioning on, public access off) + uploaded results.
+6. Managed Identity **Azure role assignments** (`Storage Blob Data Contributor`, `Cognitive Services OpenAI User`, `Monitoring Metrics Publisher`) + team IAM view.
+7. Managed Redis overview (`Balanced_B0`, RediSearch, TLS `:10000`, access keys disabled).
+8. Azure Monitor **Alerts** (`alert-high-cpu`, `alert-lb-health`) + CPU / LB metrics.
+
+---
+
+## 5. Defense ownership (Rubric D2)
+
+- **Shahd — infrastructure, networking, IAM:** `infrastructure/main.bicep`, `cloud-init.yaml`, VNet/NSG/NAT, Managed Identity, autoscale (and why the demo lowers the CPU threshold).
+- **Islam — backend & cache:** `orchestrator.py`, `redis_cache.py` (HNSW cosine index, composite scope key), `guardrails.py`, `llm_service.py`; the gpt-5-mini → gpt-4.1-mini and B-series → E2as_v5 decisions.
+- **Omar — methodology, cost, monitoring:** `build_datasets.py`, `calibrate_threshold.py` (sweep, τ\* = 0.66), `evaluation.py`, `analyze_results.py` (CIs, break-even, hard-negative margins), `cost_calculator.py`, Azure Monitor / Blob telemetry.
+
+---
+
+## 6. Script reference
+
+| Script | Purpose |
+|---|---|
+| `scripts/deploy_azure.sh` | Full deploy. Defaults now match the live stack (gpt-4.1-mini, E2as_v5, τ = 0.66). Overrides: `VM_SKU`, `VMSS_ZONES='["2","3"]'`, `CHAT_MODEL_NAME`, `SCALE_OUT_CPU_THRESHOLD`, `SIMILARITY_THRESHOLD`, … |
+| `scripts/probe_vm_capacity.sh` | Finds VM size/zone combinations with capacity using throwaway VMs (use if a deploy hits `ZonalAllocationFailed`). |
+| `scripts/autoscale_demo.sh` | `traffic` / `stress` / `restore` / `status` for the B6 autoscale evidence. |
+| `scripts/load_test.py` | Duration-based concurrent load; survives individual errors; shows instance/zone split. |
+| `scripts/cleanup_azure.sh` | `stop` / `start` / `destroy`. |
+| `experiments/calibrate_threshold.py` | τ sweep (default 0.40–0.96) on the validation split; prints the sweep table. |
+| `experiments/benchmark.py` | Baseline vs semantic cache on the test split (`--threshold`, `--output-dir`). |
+| `experiments/analyze_results.py` | CIs, break-even hit rates, per-category table, hard-negative margins, `calibration_sweep.png`. |

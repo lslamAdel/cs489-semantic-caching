@@ -29,24 +29,40 @@ param sshPublicKey string
 @description('Restricted admin CIDR allowed for SSH to the public admin subnet (NEVER use 0.0.0.0/0).')
 param adminAllowedCidr string
 
-@description('VM size SKU for VMSS instances (Standard_B1ms uses 1 vCPU/VM so 2->3 autoscale fits inside a 4-vCPU Azure for Students quota; Standard_B2ats_v2 or Standard_B2s also supported).')
-param vmSku string = 'Standard_B1ms'
+@description('VM size SKU for VMSS instances. Standard_E2as_v5 (2 vCPU) lets 1->2 autoscale fit a 4-vCPU Azure for Students quota; B-series sizes were unavailable in swedencentral (Dec 2026).')
+param vmSku string = 'Standard_E2as_v5'
 
 @description('Initial and minimum number of VMSS instances spread across Availability Zones 1 and 2.')
 @minValue(1)
 @maxValue(4)
-param vmssMinInstances int = 2
+param vmssMinInstances int = 1
 
 @description('Maximum number of VMSS instances during Azure Monitor Autoscale scale-out.')
 @minValue(2)
 @maxValue(6)
-param vmssMaxInstances int = 3
+param vmssMaxInstances int = 2
 
 @description('Availability Zones for VMSS and Public Load Balancer.')
 param availabilityZones array = [
   '1'
   '2'
 ]
+
+@description('Availability Zones for the VM Scale Set only (defaults to availabilityZones). Override when a VM size has no capacity in a zone; [] = regional (non-zonal) VMSS. Public IPs keep availabilityZones because their zones cannot be changed after creation.')
+param vmssZones array = availabilityZones
+
+@description('Average VMSS CPU % over 3 minutes above which autoscale adds one instance.')
+@minValue(5)
+@maxValue(95)
+param scaleOutCpuThreshold int = 60
+
+@description('Average VMSS CPU % over 5 minutes below which autoscale removes one instance (must be below scaleOutCpuThreshold).')
+@minValue(1)
+@maxValue(90)
+param scaleInCpuThreshold int = 25
+
+@description('Default semantic similarity threshold tau served by the API (string, as Bicep has no floats). 0.66 = tau* calibrated on the validation split with <=5% incorrect hits.')
+param similarityThreshold string = '0.66'
 
 @description('Deploy Azure NAT Gateway for deterministic private-subnet outbound SNAT (~$0.045/hr while active).')
 param enableNatGateway bool = true
@@ -60,19 +76,19 @@ param deployAzureOpenAi bool = true
 @description('Region for Azure OpenAI (must be an allowed region with OpenAI quota on your subscription).')
 param openAiLocation string = location
 
-@description('Azure OpenAI chat model name (e.g., gpt-5-mini, gpt-5-nano, gpt-5.4-mini).')
-param chatModelName string = 'gpt-5-mini'
+@description('Azure OpenAI chat model name (gpt-4.1-mini was used for the measured results; gpt-5-mini etc. also supported).')
+param chatModelName string = 'gpt-4.1-mini'
 
-@description('Azure OpenAI chat model version (e.g., 2025-08-07 for gpt-5-mini / gpt-5-nano).')
-param chatModelVersion string = '2025-08-07'
+@description('Azure OpenAI chat model version (2025-04-14 for gpt-4.1-mini; 2025-08-07 for gpt-5-mini).')
+param chatModelVersion string = '2025-04-14'
 
 @description('Azure OpenAI SKU for chat deployment (GlobalStandard or DataZoneStandard).')
 param chatModelSku string = 'GlobalStandard'
 
-@description('Provisioned TPM capacity (in thousands) for chat deployment — 10 (10K TPM) fits Azure for Students limits.')
+@description('Provisioned TPM capacity (in thousands) for chat deployment — 20 (20K TPM) leaves headroom for the load test within the student quota.')
 @minValue(1)
 @maxValue(200)
-param chatModelCapacityTpm int = 10
+param chatModelCapacityTpm int = 20
 
 @description('Azure OpenAI version for text-embedding-3-small.')
 param embeddingModelVersion string = '1'
@@ -80,10 +96,10 @@ param embeddingModelVersion string = '1'
 @description('Azure OpenAI SKU for embedding deployment (GlobalStandard, DataZoneStandard, or Standard).')
 param embeddingModelSku string = 'GlobalStandard'
 
-@description('Provisioned TPM capacity (in thousands) for text-embedding-3-small — 10 (10K TPM) fits Azure for Students limits.')
+@description('Provisioned TPM capacity (in thousands) for text-embedding-3-small — 20 (20K TPM) leaves headroom for the load test.')
 @minValue(1)
 @maxValue(200)
-param embeddingModelCapacityTpm int = 10
+param embeddingModelCapacityTpm int = 20
 
 @description('If deployAzureOpenAi=false, provide your existing Azure OpenAI endpoint URL.')
 param existingOpenAiEndpoint string = ''
@@ -666,13 +682,13 @@ var cloudInitRendered = replace(
   '__APPINSIGHTS_CONNECTION_STRING__',
   appInsights.properties.ConnectionString
 )
-var cloudInitFinal = replace(cloudInitRendered, '__REPO_GIT_URL__', repoGitUrl)
+var cloudInitFinal = replace(replace(cloudInitRendered, '__REPO_GIT_URL__', repoGitUrl), '__SIMILARITY_THRESHOLD__', similarityThreshold)
 
 resource vmss 'Microsoft.Compute/virtualMachineScaleSets@2024-03-01' = {
   name: 'vmss-${baseName}'
   location: location
   tags: commonTags
-  zones: empty(availabilityZones) ? null : availabilityZones
+  zones: empty(vmssZones) ? null : vmssZones
   sku: {
     name: vmSku
     tier: 'Standard'
@@ -690,7 +706,7 @@ resource vmss 'Microsoft.Compute/virtualMachineScaleSets@2024-03-01' = {
       mode: 'Manual'
     }
     overprovision: false
-    zoneBalance: length(availabilityZones) > 1
+    zoneBalance: length(vmssZones) > 1
     virtualMachineProfile: {
       osProfile: {
         computerNamePrefix: 'semvm'
@@ -779,7 +795,7 @@ resource vmssAutoscale 'Microsoft.Insights/autoscalesettings@2022-10-01' = {
               timeWindow: 'PT3M'
               timeAggregation: 'Average'
               operator: 'GreaterThan'
-              threshold: 60
+              threshold: scaleOutCpuThreshold
             }
             scaleAction: {
               direction: 'Increase'
@@ -797,7 +813,7 @@ resource vmssAutoscale 'Microsoft.Insights/autoscalesettings@2022-10-01' = {
               timeWindow: 'PT5M'
               timeAggregation: 'Average'
               operator: 'LessThan'
-              threshold: 25
+              threshold: scaleInCpuThreshold
             }
             scaleAction: {
               direction: 'Decrease'

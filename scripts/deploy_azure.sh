@@ -11,17 +11,24 @@ set -euo pipefail
 RESOURCE_GROUP="${RESOURCE_GROUP:-rg-cs489-semcache}"
 AZURE_LOCATION="${AZURE_LOCATION:-swedencentral}"
 OPENAI_LOCATION="${OPENAI_LOCATION:-}"
-VM_SKU="${VM_SKU:-Standard_B2ats_v2}"
-# Standard_B2ats_v2 uses 2 vCPUs/VM; 1->2 autoscale across Zones 1 & 2 fits inside the 4-vCPU student cap!
+VM_SKU="${VM_SKU:-Standard_E2as_v5}"
+# Standard_E2as_v5 (2 vCPU, 16 GiB) uses 2 vCPUs/VM; 1->2 autoscale across Zones 1 & 2 fits inside the 4-vCPU student cap.
+# (B2ats_v2 / B2als_v2 hit ZonalAllocationFailed and B2s is NotAvailableForSubscription in swedencentral, Dec 2026.)
+SCALE_OUT_CPU_THRESHOLD="${SCALE_OUT_CPU_THRESHOLD:-60}"
+SCALE_IN_CPU_THRESHOLD="${SCALE_IN_CPU_THRESHOLD:-25}"
+# Default tau served by the API; 0.66 = calibrated tau* (experiments/results/calibration_report.json)
+SIMILARITY_THRESHOLD="${SIMILARITY_THRESHOLD:-0.66}"
 VMSS_MIN_INSTANCES="${VMSS_MIN_INSTANCES:-1}"
 VMSS_MAX_INSTANCES="${VMSS_MAX_INSTANCES:-2}"
+# JSON array of zones for the VM Scale Set only, e.g. '["2","3"]' or '[]' (regional). Empty = Bicep default ["1","2"].
+VMSS_ZONES="${VMSS_ZONES:-}"
 CHAT_MODEL_NAME="${CHAT_MODEL_NAME:-}"
 CHAT_MODEL_VERSION="${CHAT_MODEL_VERSION:-}"
 CHAT_MODEL_SKU="${CHAT_MODEL_SKU:-GlobalStandard}"
-CHAT_CAPACITY_TPM="${CHAT_CAPACITY_TPM:-10}"
+CHAT_CAPACITY_TPM="${CHAT_CAPACITY_TPM:-20}"
 EMBEDDING_MODEL_VERSION="${EMBEDDING_MODEL_VERSION:-1}"
 EMBEDDING_MODEL_SKU="${EMBEDDING_MODEL_SKU:-GlobalStandard}"
-EMBEDDING_CAPACITY_TPM="${EMBEDDING_CAPACITY_TPM:-10}"
+EMBEDDING_CAPACITY_TPM="${EMBEDDING_CAPACITY_TPM:-20}"
 DEPLOY_MANAGED_REDIS="${DEPLOY_MANAGED_REDIS:-true}"
 DEPLOY_AZURE_OPENAI="${DEPLOY_AZURE_OPENAI:-true}"
 EXISTING_OPENAI_ENDPOINT="${EXISTING_OPENAI_ENDPOINT:-}"
@@ -104,7 +111,7 @@ for m in sorted(emb_candidates, key=lambda x: str(x.get("version", "")), reverse
     for pref_sku in ("GlobalStandard", "DataZoneStandard", "Standard"):
         free = free_quota.get(f"OpenAI.{pref_sku}.text-embedding-3-small", 0)
         if pref_sku in sku_names and free >= 1:
-            emb_choice = (str(m.get("version") or "1"), pref_sku, min(10, free))
+            emb_choice = (str(m.get("version") or "1"), pref_sku, min(20, free))
             break
     if emb_choice:
         break
@@ -114,6 +121,7 @@ if not emb_choice:
 
 # 2. Pick active non-deprecated chat model (preferring GPT-5 mini / nano / 5.4-mini on GlobalStandard/DataZoneStandard)
 preferred_names = [
+    "gpt-4.1-mini",  # model used for the measured CS489 results (keeps team re-deploys comparable)
     "gpt-5-mini",
     "gpt-5-nano",
     "gpt-5.4-mini",
@@ -122,7 +130,6 @@ preferred_names = [
     "gpt-6-luna",
     "gpt-5.1",
     "gpt-5",
-    "gpt-4.1-mini",
     "gpt-4.1-nano",
     "gpt-4o-mini",
 ]
@@ -137,10 +144,12 @@ def try_pick_chat(m: dict):
         if not (s.get("deprecationDate") and str(s.get("deprecationDate")) <= now_iso)
     }
     # Never pick retired Regional 'Standard' for chat models
+    # Azure names some quotas without the hyphen (model 'gpt-4.1-mini' -> quota 'gpt4.1-mini')
+    quota_names = {mname, mname.replace("gpt-4.1", "gpt4.1")}
     for pref_sku in ("GlobalStandard", "DataZoneStandard"):
-        free = free_quota.get(f"OpenAI.{pref_sku}.{mname}", 0)
+        free = max(free_quota.get(f"OpenAI.{pref_sku}.{q}", 0) for q in quota_names)
         if pref_sku in sku_names and free >= 1:
-            return (mname, mver, pref_sku, min(10, free))
+            return (mname, mver, pref_sku, min(20, free))
     return None
 
 for pname in preferred_names:
@@ -185,16 +194,28 @@ PYEOF
   done
   rm -f /tmp/aoai_models.json /tmp/aoai_usage.json
 
-  OPENAI_LOCATION="${OPENAI_LOCATION:-$AZURE_LOCATION}"
-  CHAT_MODEL_NAME="${CHAT_MODEL_NAME:-gpt-5-mini}"
-  CHAT_MODEL_VERSION="${CHAT_MODEL_VERSION:-2025-08-07}"
+  if [[ -z "${SELECTED_ENV}" ]]; then
+    echo "[ERROR] No region in (${CANDIDATE_AOAI_LOCS[*]}) has free quota for BOTH an active chat model"
+    echo "        and text-embedding-3-small. Non-zero Azure OpenAI quotas on this subscription:"
+    for LOC in "${CANDIDATE_AOAI_LOCS[@]}"; do
+      [[ -z "${LOC}" ]] && continue
+      echo "  --- ${LOC}"
+      az cognitiveservices usage list --location "${LOC}" \
+        --query "[?starts_with(name.value,'OpenAI.') && limit > \`0\`].{quota:name.value, limit:limit, used:currentValue}" \
+        -o table 2>/dev/null || true
+    done
+    echo "        Re-run with explicit overrides, e.g.:"
+    echo "        OPENAI_LOCATION=<region> CHAT_MODEL_NAME=<model> CHAT_MODEL_VERSION=<ver> CHAT_MODEL_SKU=<sku> CHAT_CAPACITY_TPM=<n> ./scripts/deploy_azure.sh"
+    exit 1
+  fi
+
   echo "      Selected OpenAI Region : ${OPENAI_LOCATION}"
   echo "      Selected Chat Model    : ${CHAT_MODEL_NAME} (${CHAT_MODEL_VERSION}, ${CHAT_MODEL_SKU}, ${CHAT_CAPACITY_TPM}K TPM)"
   echo "      Selected Embedding SKU : text-embedding-3-small (v${EMBEDDING_MODEL_VERSION}, ${EMBEDDING_MODEL_SKU}, ${EMBEDDING_CAPACITY_TPM}K TPM)"
 else
   OPENAI_LOCATION="${OPENAI_LOCATION:-$AZURE_LOCATION}"
-  CHAT_MODEL_NAME="${CHAT_MODEL_NAME:-gpt-5-mini}"
-  CHAT_MODEL_VERSION="${CHAT_MODEL_VERSION:-2025-08-07}"
+  CHAT_MODEL_NAME="${CHAT_MODEL_NAME:-gpt-4.1-mini}"
+  CHAT_MODEL_VERSION="${CHAT_MODEL_VERSION:-2025-04-14}"
 fi
 
 if [[ ! -f "${SSH_KEY_PATH}" ]]; then
@@ -214,6 +235,9 @@ az group create --name "${RESOURCE_GROUP}" --location "${AZURE_LOCATION}" --outp
 
 run_bicep_deploy() {
   local redis_flag="$1"
+  local extra_params=()
+  [[ -n "${VMSS_ZONES}" ]] && extra_params+=("vmssZones=${VMSS_ZONES}")
+  extra_params+=("scaleOutCpuThreshold=${SCALE_OUT_CPU_THRESHOLD}" "scaleInCpuThreshold=${SCALE_IN_CPU_THRESHOLD}" "similarityThreshold=${SIMILARITY_THRESHOLD}")
   az deployment group create \
     --name "semcache-deploy" \
     --resource-group "${RESOURCE_GROUP}" \
@@ -239,6 +263,7 @@ run_bicep_deploy() {
         adminAllowedCidr="${MY_IP}" \
         repoGitUrl="${REPO_GIT_URL}" \
         alertEmail="${ALERT_EMAIL}" \
+        "${extra_params[@]}" \
     --output table
 }
 

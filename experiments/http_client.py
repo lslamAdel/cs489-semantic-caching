@@ -55,7 +55,15 @@ def load_query_dataset(dataset_path: str, *, from_blob: bool = False) -> list[di
             finally:
                 await storage.close()
 
-        return asyncio.run(_fetch())
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:
+            return asyncio.run(_fetch())
+        # Called from inside a running event loop (e.g. calibrate_threshold): run in a worker thread
+        import concurrent.futures
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+            return pool.submit(asyncio.run, _fetch()).result()
 
     path = Path(dataset_path)
     if not path.is_file():

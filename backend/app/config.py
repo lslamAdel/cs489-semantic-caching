@@ -45,7 +45,7 @@ class Settings(BaseModel):
     # Azure OpenAI (Microsoft Foundry Models)
     azure_openai_endpoint: str = ""
     azure_openai_api_version: str = "2025-01-01-preview"
-    azure_openai_chat_deployment: str = "gpt-5-mini"
+    azure_openai_chat_deployment: str = "gpt-4.1-mini"
     azure_openai_embedding_deployment: str = "text-embedding-3-small"
     azure_openai_embedding_dimensions: int = Field(default=1536, ge=64, le=3072)
     azure_openai_api_key: SecretStr | None = None
@@ -62,7 +62,7 @@ class Settings(BaseModel):
 
     # Semantic Cache parameters
     cache_backend: Literal["redis", "memory"] = "memory"
-    similarity_threshold: float = Field(default=0.86, ge=0.0, le=1.0)
+    similarity_threshold: float = Field(default=0.66, ge=0.0, le=1.0)  # tau* from validation calibration
     cache_ttl_seconds: int = Field(default=3600, ge=10, le=604800)
     cache_max_entries: int = Field(default=5000, ge=10, le=500000)
     redis_index_name: str = "idx:semcache:v1"
@@ -91,9 +91,9 @@ class Settings(BaseModel):
     applicationinsights_connection_string: SecretStr | None = None
 
     # Verified Azure OpenAI Retail Pricing (USD per 1,000,000 tokens, Dec 2026 Global Standard)
-    # Default reflects gpt-5-mini ($0.25/1M input, $2.00/1M output); CostCalculator also auto-matches model name.
-    price_chat_input_per_1m: float = Field(default=0.25, ge=0.0)
-    price_chat_output_per_1m: float = Field(default=2.00, ge=0.0)
+    # Default reflects gpt-4.1-mini Global ($0.40/1M input, $1.60/1M output); CostCalculator also auto-matches model name.
+    price_chat_input_per_1m: float = Field(default=0.40, ge=0.0)
+    price_chat_output_per_1m: float = Field(default=1.60, ge=0.0)
     price_embedding_per_1m: float = Field(default=0.02, ge=0.0)
 
     @classmethod

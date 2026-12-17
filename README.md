@@ -18,7 +18,7 @@ Instead of forwarding every natural-language prompt directly to Azure OpenAI:
 2. **Dense Vector Embedding** encodes cache-eligible prompts using Azure OpenAI `text-embedding-3-small`.
 3. **Distributed Vector Search** queries a shared **Azure Managed Redis (`Balanced B0`)** RediSearch HNSW cosine index pre-filtered by `scope_key` and non-expired TTL.
 4. **Calibrated Threshold Gate ($\tau^*$)** compares cosine similarity against a threshold calibrated on a disjoint validation split (`data/processed/validation_queries.json`) to bound false-positive hits on *hard-negative near-misses*.
-5. **Hit / Miss Handling** returns cached answers in milliseconds on hits, or invokes Azure OpenAI `gpt-4o-mini` on misses and stores the normalized vector, answer, TTL, and token-savings metadata.
+5. **Hit / Miss Handling** returns cached answers in milliseconds on hits, or invokes Azure OpenAI `gpt-4.1-mini` on misses and stores the normalized vector, answer, TTL, and token-savings metadata.
 6. **Direct Cloud Telemetry** logs redacted request metrics to **Azure Monitor / Log Analytics / Application Insights** and syncs datasets, raw JSONL logs, CSV/Markdown tables, and PNG charts directly to **Azure Blob Storage** (`raw/`, `processed/`, `results/`) via passwordless **Azure Managed Identity**.
 
 ---

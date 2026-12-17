@@ -3,7 +3,7 @@ using '../main.bicep'
 // Replace placeholders via CLI overrides in scripts/deploy_azure.sh (never commit secrets)
 param projectPrefix = 'semcache'
 param environmentName = 'eval'
-param vmSku = 'Standard_B2ats_v2'
+param vmSku = 'Standard_E2as_v5'
 param vmssMinInstances = 1
 param vmssMaxInstances = 2
 param enableNatGateway = true
