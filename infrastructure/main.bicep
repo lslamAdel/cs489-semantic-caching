@@ -66,10 +66,16 @@ param chatModelName string = 'gpt-4o-mini'
 @description('Azure OpenAI chat model version (e.g., 2024-07-18 for gpt-4o-mini, 2025-04-14 for gpt-4.1-mini).')
 param chatModelVersion string = '2024-07-18'
 
+@description('Azure OpenAI SKU for chat deployment (GlobalStandard or Standard).')
+param chatModelSku string = 'GlobalStandard'
+
 @description('Provisioned TPM capacity (in thousands) for chat deployment — 10 (10K TPM) fits Azure for Students limits.')
 @minValue(1)
 @maxValue(200)
 param chatModelCapacityTpm int = 10
+
+@description('Azure OpenAI SKU for embedding deployment (GlobalStandard or Standard).')
+param embeddingModelSku string = 'GlobalStandard'
 
 @description('Provisioned TPM capacity (in thousands) for text-embedding-3-small — 10 (10K TPM) fits Azure for Students limits.')
 @minValue(1)
@@ -256,7 +262,7 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2024-1
   parent: openAiAccount
   name: chatModelName
   sku: {
-    name: 'GlobalStandard'
+    name: chatModelSku
     capacity: chatModelCapacityTpm
   }
   properties: {
@@ -275,7 +281,7 @@ resource embeddingDeployment 'Microsoft.CognitiveServices/accounts/deployments@2
     chatDeployment
   ]
   sku: {
-    name: 'GlobalStandard'
+    name: embeddingModelSku
     capacity: embeddingModelCapacityTpm
   }
   properties: {
