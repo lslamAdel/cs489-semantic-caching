@@ -16,7 +16,7 @@ set -euo pipefail
 
 MODE="${1:-status}"
 RESOURCE_GROUP="${RESOURCE_GROUP:-rg-cs489-semcache}"
-DURATION="${DURATION:-480}"                 # seconds of load (scale-out needs ~3 min above threshold + boot time)
+DURATION="${DURATION:-900}"                 # seconds of load: CPU metric lags 1-3 min, ramp ~5 min, rule needs a 3-min average, VM boot ~3 min
 CONCURRENCY="${CONCURRENCY:-32}"
 DEMO_SCALE_OUT_CPU="${DEMO_SCALE_OUT_CPU:-20}"
 DEMO_SCALE_IN_CPU="${DEMO_SCALE_IN_CPU:-8}"
@@ -85,6 +85,7 @@ case "${MODE}" in
     set_rules "${DEMO_SCALE_OUT_CPU}" "${DEMO_SCALE_IN_CPU}"
     status_line
     echo "[load] ${CONCURRENCY} workers for ${DURATION}s -> /tmp/semcache_load_test.log (progress below every 30s)"
+    : > /tmp/semcache_load_test.log   # create it first so tail can follow it immediately
     python3 scripts/load_test.py --api-url "${LB_URL}" --concurrency "${CONCURRENCY}" \
       --duration "${DURATION}" --report-every 30 > /tmp/semcache_load_test.log 2>&1 &
     LOAD_PID=$!
