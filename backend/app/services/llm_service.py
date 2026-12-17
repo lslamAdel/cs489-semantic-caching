@@ -139,16 +139,54 @@ class AzureOpenAIProvider(BaseLLMProvider):
 
     async def generate_completion(self, query: str) -> ChatCompletionResult:
         client = await self._get_client()
-        t0 = time.perf_counter()
-        resp = await client.chat.completions.create(
-            model=self._settings.azure_openai_chat_deployment,
-            messages=[
-                {"role": "system", "content": self._settings.llm_system_prompt},
-                {"role": "user", "content": query},
-            ],
-            temperature=self._settings.llm_temperature,
-            max_tokens=self._settings.llm_max_tokens,
+        model_name = self._settings.azure_openai_chat_deployment
+        messages = [
+            {"role": "system", "content": self._settings.llm_system_prompt},
+            {"role": "user", "content": query},
+        ]
+        is_reasoning_family = model_name.strip().lower().startswith(
+            ("gpt-5", "gpt-6", "o1", "o3", "o4")
         )
+
+        t0 = time.perf_counter()
+        if is_reasoning_family:
+            # GPT-5 / reasoning models require max_completion_tokens and omit custom temperature.
+            # Using low reasoning_effort keeps baseline latency and token usage lean on 10K TPM student quotas.
+            completion_budget = max(self._settings.llm_max_tokens, 1024)
+            try:
+                resp = await client.chat.completions.create(
+                    model=model_name,
+                    messages=messages,
+                    max_completion_tokens=completion_budget,
+                    reasoning_effort="low",
+                )
+            except Exception as exc:  # noqa: BLE001
+                if "reasoning_effort" in str(exc):
+                    resp = await client.chat.completions.create(
+                        model=model_name,
+                        messages=messages,
+                        max_completion_tokens=completion_budget,
+                    )
+                else:
+                    raise
+        else:
+            try:
+                resp = await client.chat.completions.create(
+                    model=model_name,
+                    messages=messages,
+                    temperature=self._settings.llm_temperature,
+                    max_tokens=self._settings.llm_max_tokens,
+                )
+            except Exception as exc:  # noqa: BLE001
+                if "max_tokens" in str(exc) or "temperature" in str(exc):
+                    resp = await client.chat.completions.create(
+                        model=model_name,
+                        messages=messages,
+                        max_completion_tokens=max(self._settings.llm_max_tokens, 1024),
+                    )
+                else:
+                    raise
+
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
         content = resp.choices[0].message.content or ""
         prompt_tokens = int(resp.usage.prompt_tokens) if resp.usage else 0

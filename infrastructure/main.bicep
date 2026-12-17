@@ -60,13 +60,13 @@ param deployAzureOpenAi bool = true
 @description('Region for Azure OpenAI (must be an allowed region with OpenAI quota on your subscription).')
 param openAiLocation string = location
 
-@description('Azure OpenAI chat model name (gpt-4o-mini, gpt-4.1-mini, or gpt-4.1-nano).')
-param chatModelName string = 'gpt-4o-mini'
+@description('Azure OpenAI chat model name (e.g., gpt-5-mini, gpt-5-nano, gpt-5.4-mini).')
+param chatModelName string = 'gpt-5-mini'
 
-@description('Azure OpenAI chat model version (e.g., 2024-07-18 for gpt-4o-mini, 2025-04-14 for gpt-4.1-mini).')
-param chatModelVersion string = '2024-07-18'
+@description('Azure OpenAI chat model version (e.g., 2025-08-07 for gpt-5-mini / gpt-5-nano).')
+param chatModelVersion string = '2025-08-07'
 
-@description('Azure OpenAI SKU for chat deployment (GlobalStandard or Standard).')
+@description('Azure OpenAI SKU for chat deployment (GlobalStandard or DataZoneStandard).')
 param chatModelSku string = 'GlobalStandard'
 
 @description('Provisioned TPM capacity (in thousands) for chat deployment — 10 (10K TPM) fits Azure for Students limits.')
@@ -74,7 +74,10 @@ param chatModelSku string = 'GlobalStandard'
 @maxValue(200)
 param chatModelCapacityTpm int = 10
 
-@description('Azure OpenAI SKU for embedding deployment (GlobalStandard or Standard).')
+@description('Azure OpenAI version for text-embedding-3-small.')
+param embeddingModelVersion string = '1'
+
+@description('Azure OpenAI SKU for embedding deployment (GlobalStandard, DataZoneStandard, or Standard).')
 param embeddingModelSku string = 'GlobalStandard'
 
 @description('Provisioned TPM capacity (in thousands) for text-embedding-3-small — 10 (10K TPM) fits Azure for Students limits.')
@@ -288,7 +291,7 @@ resource embeddingDeployment 'Microsoft.CognitiveServices/accounts/deployments@2
     model: {
       format: 'OpenAI'
       name: 'text-embedding-3-small'
-      version: '1'
+      version: embeddingModelVersion
     }
   }
 }
@@ -312,7 +315,7 @@ resource openAiRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 // ----------------------------------------------------------------------------
 // 5. Semantic Cache: Azure Managed Redis Balanced B0 (RediSearch Vector Index)
 // ----------------------------------------------------------------------------
-resource managedRedis 'Microsoft.Cache/redisEnterprise@2025-04-01' = if (deployManagedRedis) {
+resource managedRedis 'Microsoft.Cache/redisEnterprise@2025-07-01' = if (deployManagedRedis) {
   name: 'redis-${baseName}'
   location: location
   tags: commonTags
@@ -326,7 +329,7 @@ resource managedRedis 'Microsoft.Cache/redisEnterprise@2025-04-01' = if (deployM
   }
 }
 
-resource managedRedisDb 'Microsoft.Cache/redisEnterprise/databases@2025-04-01' = if (deployManagedRedis) {
+resource managedRedisDb 'Microsoft.Cache/redisEnterprise/databases@2025-07-01' = if (deployManagedRedis) {
   parent: managedRedis
   name: 'default'
   properties: {
@@ -344,7 +347,7 @@ resource managedRedisDb 'Microsoft.Cache/redisEnterprise/databases@2025-04-01' =
   }
 }
 
-resource redisEntraAccessPolicy 'Microsoft.Cache/redisEnterprise/databases/accessPolicyAssignments@2025-04-01' = if (deployManagedRedis) {
+resource redisEntraAccessPolicy 'Microsoft.Cache/redisEnterprise/databases/accessPolicyAssignments@2025-07-01' = if (deployManagedRedis) {
   parent: managedRedisDb
   name: guid(resourceGroup().id, appIdentity.id, 'redis-default-policy')
   properties: {

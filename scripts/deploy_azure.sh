@@ -19,6 +19,7 @@ CHAT_MODEL_NAME="${CHAT_MODEL_NAME:-}"
 CHAT_MODEL_VERSION="${CHAT_MODEL_VERSION:-}"
 CHAT_MODEL_SKU="${CHAT_MODEL_SKU:-GlobalStandard}"
 CHAT_CAPACITY_TPM="${CHAT_CAPACITY_TPM:-10}"
+EMBEDDING_MODEL_VERSION="${EMBEDDING_MODEL_VERSION:-1}"
 EMBEDDING_MODEL_SKU="${EMBEDDING_MODEL_SKU:-GlobalStandard}"
 EMBEDDING_CAPACITY_TPM="${EMBEDDING_CAPACITY_TPM:-10}"
 DEPLOY_MANAGED_REDIS="${DEPLOY_MANAGED_REDIS:-true}"
@@ -39,51 +40,161 @@ if [[ -z "${ALERT_EMAIL}" ]]; then
   fi
 fi
 
-# Auto-detect best Azure OpenAI region, chat model, and GlobalStandard/Standard SKU from live quota
+# Auto-detect active (non-deprecated!) Azure OpenAI model, version, and SKU from live ARM catalog + quota
 if [[ "${DEPLOY_AZURE_OPENAI}" == "true" && ( -z "${OPENAI_LOCATION}" || -z "${CHAT_MODEL_NAME}" ) ]]; then
-  echo "[0/6] Auto-detecting Azure OpenAI model & SKU quota for your student subscription..."
+  echo "[0/6] Auto-detecting active (non-deprecated) Azure OpenAI model & quota..."
   CANDIDATE_AOAI_LOCS=("${AZURE_LOCATION}" "swedencentral" "eastus2" "francecentral" "uksouth")
-  SELECTED_LOC=""
+  SELECTED_ENV=""
+
   for LOC in "${CANDIDATE_AOAI_LOCS[@]}"; do
     [[ -z "${LOC}" ]] && continue
-    USAGE_JSON="$(az cognitiveservices usage list --location "${LOC}" -o json 2>/dev/null || echo "[]")"
-    [[ "${USAGE_JSON}" == "[]" ]] && continue
+    az cognitiveservices model list --location "${LOC}" -o json > /tmp/aoai_models.json 2>/dev/null || echo "[]" > /tmp/aoai_models.json
+    az cognitiveservices usage list --location "${LOC}" -o json > /tmp/aoai_usage.json 2>/dev/null || echo "[]" > /tmp/aoai_usage.json
 
-    # Check embedding SKU availability (GlobalStandard preferred, fallback Standard)
-    EMB_GS_FREE="$(echo "${USAGE_JSON}" | jq '[.[] | select(.name.value == "OpenAI.GlobalStandard.text-embedding-3-small") | (.limit - .currentValue)][0] // 0 | floor')"
-    EMB_STD_FREE="$(echo "${USAGE_JSON}" | jq '[.[] | select(.name.value == "OpenAI.Standard.text-embedding-3-small") | (.limit - .currentValue)][0] // 0 | floor')"
-    if (( EMB_GS_FREE >= 10 )); then
-      EMBEDDING_MODEL_SKU="GlobalStandard"
-    elif (( EMB_STD_FREE >= 10 )); then
-      EMBEDDING_MODEL_SKU="Standard"
-    else
-      continue
+    SELECTED_ENV="$(python3 - "${LOC}" << 'PYEOF'
+import datetime as dt
+import json
+import sys
+
+loc = sys.argv[1]
+try:
+    models = json.load(open("/tmp/aoai_models.json"))
+    usages = json.load(open("/tmp/aoai_usage.json"))
+except Exception:
+    sys.exit(0)
+
+if not models or not usages:
+    sys.exit(0)
+
+now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+free_quota: dict[str, int] = {}
+for u in usages:
+    name = (u.get("name") or {}).get("value") or ""
+    limit = float(u.get("limit") or 0)
+    curr = float(u.get("currentValue") or 0)
+    free_quota[name] = int(max(0.0, limit - curr))
+
+def is_active_model(entry: dict) -> bool:
+    if entry.get("kind") not in (None, "OpenAI", "AIServices"):
+        return False
+    m = entry.get("model") or {}
+    if m.get("format") != "OpenAI":
+        return False
+    status = (m.get("lifecycleStatus") or "").strip()
+    if status in ("Deprecated", "Deprecating", "Retired", "Legacy"):
+        return False
+    if status and status not in ("GenerallyAvailable", "Stable"):
+        return False
+    dep_inf = ((m.get("deprecation") or {}).get("inference") or "").strip()
+    if dep_inf and dep_inf <= now_iso:
+        return False
+    return True
+
+active = [e["model"] for e in models if is_active_model(e)]
+
+# 1. Pick active text-embedding-3-small
+emb_candidates = [m for m in active if m.get("name") == "text-embedding-3-small"]
+emb_choice = None
+for m in sorted(emb_candidates, key=lambda x: str(x.get("version", "")), reverse=True):
+    sku_names = {
+        s.get("name")
+        for s in (m.get("skus") or [])
+        if not (s.get("deprecationDate") and str(s.get("deprecationDate")) <= now_iso)
+    }
+    for pref_sku in ("GlobalStandard", "DataZoneStandard", "Standard"):
+        free = free_quota.get(f"OpenAI.{pref_sku}.text-embedding-3-small", 0)
+        if pref_sku in sku_names and free >= 1:
+            emb_choice = (str(m.get("version") or "1"), pref_sku, min(10, free))
+            break
+    if emb_choice:
+        break
+
+if not emb_choice:
+    sys.exit(0)
+
+# 2. Pick active non-deprecated chat model (preferring GPT-5 mini / nano / 5.4-mini on GlobalStandard/DataZoneStandard)
+preferred_names = [
+    "gpt-5-mini",
+    "gpt-5-nano",
+    "gpt-5.4-mini",
+    "gpt-5.4-nano",
+    "gpt-5.6-luna",
+    "gpt-6-luna",
+    "gpt-5.1",
+    "gpt-5",
+    "gpt-4.1-mini",
+    "gpt-4.1-nano",
+    "gpt-4o-mini",
+]
+chat_choice = None
+
+def try_pick_chat(m: dict):
+    mname = m.get("name") or ""
+    mver = str(m.get("version") or "")
+    sku_names = {
+        s.get("name")
+        for s in (m.get("skus") or [])
+        if not (s.get("deprecationDate") and str(s.get("deprecationDate")) <= now_iso)
+    }
+    # Never pick retired Regional 'Standard' for chat models
+    for pref_sku in ("GlobalStandard", "DataZoneStandard"):
+        free = free_quota.get(f"OpenAI.{pref_sku}.{mname}", 0)
+        if pref_sku in sku_names and free >= 1:
+            return (mname, mver, pref_sku, min(10, free))
+    return None
+
+for pname in preferred_names:
+    matching = [m for m in active if m.get("name") == pname]
+    for m in sorted(matching, key=lambda x: str(x.get("version", "")), reverse=True):
+        picked = try_pick_chat(m)
+        if picked:
+            chat_choice = picked
+            break
+    if chat_choice:
+        break
+
+if not chat_choice:
+    # Fallback: any active OpenAI chatCompletion model with quota
+    for m in sorted(active, key=lambda x: str(x.get("version", "")), reverse=True):
+        caps = m.get("capabilities") or {}
+        mname = str(m.get("name") or "")
+        if str(caps.get("chatCompletion", "")).lower() == "true" and "embedding" not in mname and "audio" not in mname and "realtime" not in mname:
+            picked = try_pick_chat(m)
+            if picked:
+                chat_choice = picked
+                break
+
+if chat_choice:
+    cname, cver, csku, ccap = chat_choice
+    ever, esku, ecap = emb_choice
+    print(f"{loc}|{cname}|{cver}|{csku}|{ccap}|{ever}|{esku}|{ecap}")
+PYEOF
+    )"
+    if [[ -n "${SELECTED_ENV}" ]]; then
+      IFS='|' read -r SEL_LOC SEL_CNAME SEL_CVER SEL_CSKU SEL_CCAP SEL_EVER SEL_ESKU SEL_ECAP <<< "${SELECTED_ENV}"
+      OPENAI_LOCATION="${OPENAI_LOCATION:-$SEL_LOC}"
+      CHAT_MODEL_NAME="${CHAT_MODEL_NAME:-$SEL_CNAME}"
+      CHAT_MODEL_VERSION="${CHAT_MODEL_VERSION:-$SEL_CVER}"
+      CHAT_MODEL_SKU="${SEL_CSKU}"
+      CHAT_CAPACITY_TPM="${SEL_CCAP}"
+      EMBEDDING_MODEL_VERSION="${SEL_EVER}"
+      EMBEDDING_MODEL_SKU="${SEL_ESKU}"
+      EMBEDDING_CAPACITY_TPM="${SEL_ECAP}"
+      break
     fi
-
-    # Check chat model availability in priority order: gpt-4o-mini -> gpt-4.1-mini -> gpt-4.1-nano
-    for CANDIDATE in "gpt-4o-mini:2024-07-18:GlobalStandard" "gpt-4o-mini:2024-07-18:Standard" "gpt-4.1-mini:2025-04-14:GlobalStandard" "gpt-4.1-nano:2025-04-14:GlobalStandard"; do
-      IFS=':' read -r C_NAME C_VER C_SKU <<< "${CANDIDATE}"
-      FREE_TPM="$(echo "${USAGE_JSON}" | jq --arg m "OpenAI.${C_SKU}.${C_NAME}" '[.[] | select(.name.value == $m) | (.limit - .currentValue)][0] // 0 | floor')"
-      if (( FREE_TPM >= 10 )); then
-        SELECTED_LOC="${LOC}"
-        CHAT_MODEL_NAME="${CHAT_MODEL_NAME:-$C_NAME}"
-        CHAT_MODEL_VERSION="${CHAT_MODEL_VERSION:-$C_VER}"
-        CHAT_MODEL_SKU="${C_SKU}"
-        break 2
-      fi
-    done
   done
+  rm -f /tmp/aoai_models.json /tmp/aoai_usage.json
 
-  OPENAI_LOCATION="${OPENAI_LOCATION:-${SELECTED_LOC:-$AZURE_LOCATION}}"
-  CHAT_MODEL_NAME="${CHAT_MODEL_NAME:-gpt-4o-mini}"
-  CHAT_MODEL_VERSION="${CHAT_MODEL_VERSION:-2024-07-18}"
+  OPENAI_LOCATION="${OPENAI_LOCATION:-$AZURE_LOCATION}"
+  CHAT_MODEL_NAME="${CHAT_MODEL_NAME:-gpt-5-mini}"
+  CHAT_MODEL_VERSION="${CHAT_MODEL_VERSION:-2025-08-07}"
   echo "      Selected OpenAI Region : ${OPENAI_LOCATION}"
-  echo "      Selected Chat Model    : ${CHAT_MODEL_NAME} (${CHAT_MODEL_VERSION}, ${CHAT_MODEL_SKU})"
-  echo "      Selected Embedding SKU : text-embedding-3-small (${EMBEDDING_MODEL_SKU})"
+  echo "      Selected Chat Model    : ${CHAT_MODEL_NAME} (${CHAT_MODEL_VERSION}, ${CHAT_MODEL_SKU}, ${CHAT_CAPACITY_TPM}K TPM)"
+  echo "      Selected Embedding SKU : text-embedding-3-small (v${EMBEDDING_MODEL_VERSION}, ${EMBEDDING_MODEL_SKU}, ${EMBEDDING_CAPACITY_TPM}K TPM)"
 else
   OPENAI_LOCATION="${OPENAI_LOCATION:-$AZURE_LOCATION}"
-  CHAT_MODEL_NAME="${CHAT_MODEL_NAME:-gpt-4o-mini}"
-  CHAT_MODEL_VERSION="${CHAT_MODEL_VERSION:-2024-07-18}"
+  CHAT_MODEL_NAME="${CHAT_MODEL_NAME:-gpt-5-mini}"
+  CHAT_MODEL_VERSION="${CHAT_MODEL_VERSION:-2025-08-07}"
 fi
 
 if [[ ! -f "${SSH_KEY_PATH}" ]]; then
@@ -117,6 +228,7 @@ run_bicep_deploy() {
         chatModelVersion="${CHAT_MODEL_VERSION}" \
         chatModelSku="${CHAT_MODEL_SKU}" \
         chatModelCapacityTpm="${CHAT_CAPACITY_TPM}" \
+        embeddingModelVersion="${EMBEDDING_MODEL_VERSION}" \
         embeddingModelSku="${EMBEDDING_MODEL_SKU}" \
         embeddingModelCapacityTpm="${EMBEDDING_CAPACITY_TPM}" \
         deployManagedRedis="${redis_flag}" \
@@ -138,7 +250,7 @@ DEPLOY_RC=$?
 set -e
 
 if [[ "${DEPLOY_RC}" -ne 0 ]]; then
-  if [[ "${DEPLOY_MANAGED_REDIS}" == "true" ]] && grep -qiE "redisEnterprise|managedRedis|Microsoft\.Cache" /tmp/semcache_bicep_err.log; then
+  if [[ "${DEPLOY_MANAGED_REDIS}" == "true" ]] && grep -qiE "redisEnterprise|managedRedis|Microsoft\.Cache" /tmp/semcache_bicep_err.log && ! grep -qiE "CognitiveServices|ServiceModel" /tmp/semcache_bicep_err.log; then
     echo "[WARN] Azure for Students blocked or timed out Managed Redis in '${AZURE_LOCATION}'."
     echo "[WARN] Automatically redeploying with DEPLOY_MANAGED_REDIS=false (in-memory LFU+TTL vector semantic cache)..."
     DEPLOY_MANAGED_REDIS="false"
