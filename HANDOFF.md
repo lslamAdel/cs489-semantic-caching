@@ -103,8 +103,11 @@ This burns CPU on the remaining VM at the production 60 % threshold: `alert-high
 ### Step 6 — B7: dashboard and log query
 In *Monitor → Dashboards*, create one and pin VMSS CPU, load-balancer health, and Application Insights request count and duration. In Application Insights → *Logs*, run `traces | where message has "Semantic" | take 20` and screenshot the result.
 
-### Step 7 — B4: team accounts
-Invite Shahd and Omar as guests and assign them Reader, Storage Blob Data Reader and Monitoring Reader on the resource group (`docs/deployment.md`, section 2). Screenshot *Access control (IAM) → Role assignments*.
+### Step 7 — B4: team accounts (so Shahd and Omar can verify and test)
+```bash
+./scripts/grant_team_access.sh <shahd_email> <omar_email>
+```
+This gives them Reader on the resource group, Virtual Machine Contributor on the scale set (start/stop VMs), Cognitive Services OpenAI User (to run calibration) and Storage Blob Data Contributor (datasets and results). If the script says an email isn't in your directory, invite that person as a guest first (*Microsoft Entra ID → Users → New user → Invite external user*) and run it again. Send them `docs/team_guide.md`. Screenshot the role table the script prints (B4). After grading: `./scripts/grant_team_access.sh --revoke ...`.
 
 ### Step 8 — Remaining screenshots (Section 4), then `./scripts/cleanup_azure.sh stop`
 
@@ -145,6 +148,7 @@ Rehearse `docs/demo_script.md` once (`./scripts/cleanup_azure.sh start` about 5 
 | `scripts/autoscale_demo.sh` | `traffic` / `stress` / `restore` / `status` for the B6 autoscale evidence. |
 | `scripts/load_test.py` | Duration-based concurrent load; survives individual errors; shows instance/zone split. |
 | `scripts/cleanup_azure.sh` | `stop` / `start` / `destroy`. |
+| `scripts/grant_team_access.sh` | Least-privilege roles for teammates (`--revoke` to remove). |
 | `experiments/build_datasets.py` | Builds the QQP datasets (default) or the old set with `--source synthetic`; `--upload-to-blob`. |
 | `experiments/calibrate_threshold.py` | τ sweep (default 0.40–0.99) on the validation split; prints the sweep table and warns if no τ meets the error limit. |
 | `experiments/benchmark.py` | Baseline vs semantic cache on the test split (`--threshold`, `--output-dir`). |

@@ -71,7 +71,8 @@ semantic-caching-project/
 ├── docs/
 │   ├── architecture.md             # Deployment-accurate Azure architecture & security boundaries
 │   ├── deployment.md               # Azure setup, 3-member RBAC, and Portal screenshot checklist
-│   └── demo_script.md              # Timed 10-minute 3-speaker live Azure demo script
+│   ├── demo_script.md              # Timed 10-minute 3-speaker live Azure demo script
+│   └── team_guide.md               # How Shahd and Omar sign in, verify and test
 ├── Dockerfile                      # Hardened non-root Python 3.12 container image
 ├── requirements.txt                # Pinned Python dependencies
 └── .env.example                    # Safe configuration example without credentials

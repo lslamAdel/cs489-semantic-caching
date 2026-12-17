@@ -25,19 +25,13 @@
 Ensure all three team members have individual accounts in the subscription/Resource Group with scoped RBAC (never share one login!):
 
 ```bash
-RG_ID="$(az group show -n rg-cs489-semcache --query id -o tsv)"
-
-# Teammates on other Azure for Students tenants must first be invited as guests:
-#   Portal -> Microsoft Entra ID -> Users -> New user -> Invite external user (they accept the email).
-# Then use the guest's object ID (az ad user list --filter "mail eq '<their email>'" --query "[0].id" -o tsv).
-
-# Least privilege: teammates can inspect everything and read results/metrics, but not change resources.
-# The deploying member (Islam) keeps Owner from the subscription.
-for MEMBER in "<shahd_object_id>" "<omar_object_id>"; do
-  for ROLE in "Reader" "Storage Blob Data Reader" "Monitoring Reader"; do
-    az role assignment create --assignee "${MEMBER}" --role "${ROLE}" --scope "${RG_ID}"
-  done
-done
+# Least-privilege access so teammates can verify and test (see docs/team_guide.md):
+#   Reader (resource group), Virtual Machine Contributor (scale set),
+#   Cognitive Services OpenAI User (Azure OpenAI), Storage Blob Data Contributor (storage account).
+# Teammates in the same university tenant are found by email; others must be invited as guests first
+# (Portal -> Microsoft Entra ID -> Users -> New user -> Invite external user).
+./scripts/grant_team_access.sh <shahd_email> <omar_email>
+# After grading:  ./scripts/grant_team_access.sh --revoke <shahd_email> <omar_email>
 
 # Export verifiable RBAC evidence table for the report:
 az role assignment list --resource-group rg-cs489-semcache --output table
