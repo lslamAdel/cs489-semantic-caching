@@ -1,0 +1,30 @@
+# Secrets and environment variables — NEVER COMMIT REAL CREDENTIALS
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*credentials*.json
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Local runtime artifacts & OS metadata
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# Compiled Bicep ARM JSON outputs (keep .bicep source templates committed)
+infrastructure/*.json

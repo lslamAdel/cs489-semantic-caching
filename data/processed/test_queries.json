@@ -1,0 +1,1082 @@
+[
+  {
+    "query_id": "test_001",
+    "query": "How do Azure Managed Identities eliminate hardcoded credentials when a VM accesses Azure Blob Storage?",
+    "intent_id": "test_azure_managed_identity",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_002",
+    "query": "What problem does Azure NAT Gateway solve for private subnet virtual machines?",
+    "intent_id": "test_azure_vnet_nat_gateway",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_003",
+    "query": "How does deploying an Azure Virtual Machine Scale Set across multiple Availability Zones improve fault tolerance?",
+    "intent_id": "test_azure_vmss_zones",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_004",
+    "query": "Compare Hot, Cool, Cold, and Archive access tiers in Azure Blob Storage.",
+    "intent_id": "test_azure_blob_tiers",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_005",
+    "query": "How does the cosine similarity threshold affect precision and hit rate in an LLM semantic cache?",
+    "intent_id": "test_semantic_cache_threshold",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_006",
+    "query": "How does the HNSW algorithm achieve logarithmic-time approximate nearest neighbor vector search?",
+    "intent_id": "test_hnsw_vector_search",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_007",
+    "query": "What advantages does Azure Bicep offer over raw ARM JSON templates for Infrastructure as Code?",
+    "intent_id": "test_azure_bicep_vs_arm",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_008",
+    "query": "How do Network Security Groups filter inbound and outbound traffic in an Azure Virtual Network?",
+    "intent_id": "test_nsg_vs_asg",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_009",
+    "query": "How does volatile-lfu differ from allkeys-lru eviction in Redis when memory reaches maxmemory?",
+    "intent_id": "test_redis_lfu_eviction",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_010",
+    "query": "Why does standard self-attention in Transformer LLMs scale quadratically with sequence length?",
+    "intent_id": "test_transformer_attention_cost",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_011",
+    "query": "How do Azure Monitor, Log Analytics, and Application Insights work together for cloud observability?",
+    "intent_id": "test_azure_monitor_app_insights",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_012",
+    "query": "How does Python asyncio allow FastAPI to handle hundreds of concurrent Azure OpenAI requests on one worker?",
+    "intent_id": "test_fastapi_async_concurrency",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_013",
+    "query": "How does consistent hashing minimize cache key remapping when cache nodes are added or removed?",
+    "intent_id": "test_consistent_hashing",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_014",
+    "query": "What does the principle of least privilege mean when assigning Azure RBAC roles?",
+    "intent_id": "test_rbac_least_privilege",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_015",
+    "query": "When are cosine similarity and Euclidean L2 distance mathematically equivalent on embedding vectors?",
+    "intent_id": "test_cosine_vs_l2",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_016",
+    "query": "Compare Azure Standard Load Balancer (Layer 4) and Azure Application Gateway (Layer 7).",
+    "intent_id": "test_http_load_balancer_l4_l7",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_017",
+    "query": "Compare ACID transactions with BASE eventual consistency in cloud databases.",
+    "intent_id": "test_seed_acid_base",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_018",
+    "query": "How do idempotency keys prevent duplicate side effects during HTTP client retries?",
+    "intent_id": "test_seed_idempotency",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_019",
+    "query": "How does the Circuit Breaker pattern prevent cascading failures across microservices?",
+    "intent_id": "test_seed_circuit_breaker",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_020",
+    "query": "Compare Blue-Green deployments against Canary releases for zero-downtime cloud updates.",
+    "intent_id": "test_seed_blue_green",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_021",
+    "query": "Compare the Token Bucket and Sliding Window Log algorithms for API rate limiting.",
+    "intent_id": "test_seed_rate_limiting",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_022",
+    "query": "What are the security trade-offs of stateless JWT access tokens regarding immediate revocation?",
+    "intent_id": "test_seed_jwt_stateless",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_023",
+    "query": "What causes cold-start latency in serverless functions like Azure Functions and how can it be reduced?",
+    "intent_id": "test_seed_serverless_coldstart",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_024",
+    "query": "Why do web browsers send an HTTP OPTIONS preflight request under Cross-Origin Resource Sharing (CORS)?",
+    "intent_id": "test_seed_cors_preflight",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_025",
+    "query": "Explain how an Azure Virtual Machine uses Managed Identity and IMDS to authenticate to Blob Storage without storing keys.",
+    "intent_id": "test_azure_managed_identity",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_026",
+    "query": "How do User Delegation SAS tokens grant temporary time-bounded external client access to a single Azure Blob?",
+    "intent_id": "test_azure_sas_delegation",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_027",
+    "query": "How do Azure Managed Identities eliminate hardcoded credentials when a VM accesses Azure Blob Storage?",
+    "intent_id": "test_azure_managed_identity",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_028",
+    "query": "Why is assigning a Managed Identity with RBAC safer than putting Azure Storage connection strings in environment files?",
+    "intent_id": "test_azure_managed_identity",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_029",
+    "query": "Explain how Dijkstra's algorithm fails on graphs that contain negative-weight edges.",
+    "intent_id": "test_unrel_01",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_030",
+    "query": "What is the current time in UTC right now?",
+    "intent_id": "test_nc_01",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_031",
+    "query": "How does an Azure NAT Gateway provide outbound internet connectivity for VMs that have no public IP addresses?",
+    "intent_id": "test_azure_vnet_nat_gateway",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_032",
+    "query": "How does Azure Private Link route traffic to PaaS services over private IP addresses without traversing the public internet?",
+    "intent_id": "test_azure_private_link",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_033",
+    "query": "What problem does Azure NAT Gateway solve for private subnet virtual machines?",
+    "intent_id": "test_azure_vnet_nat_gateway",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_034",
+    "query": "Why should private backend subnets in an Azure VNet use a NAT Gateway for outbound SNAT connections?",
+    "intent_id": "test_azure_vnet_nat_gateway",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_035",
+    "query": "What is the difference between preemptive multitasking and cooperative multitasking in OS kernels?",
+    "intent_id": "test_unrel_02",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_036",
+    "query": "What is today's weather forecast in Alexandria right now?",
+    "intent_id": "test_nc_02",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_037",
+    "query": "Why should production VM Scale Sets spread instances across at least two Azure Availability Zones behind a Standard Load Balancer?",
+    "intent_id": "test_azure_vmss_zones",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_038",
+    "query": "When should HPC workloads use an Azure Proximity Placement Group instead of spreading VMs across Availability Zones?",
+    "intent_id": "test_azure_proximity_placement",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_039",
+    "query": "How does deploying an Azure Virtual Machine Scale Set across multiple Availability Zones improve fault tolerance?",
+    "intent_id": "test_azure_vmss_zones",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_040",
+    "query": "Explain how zone-redundant Azure VMSS protects an application against a single datacenter power or cooling failure.",
+    "intent_id": "test_azure_vmss_zones",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_041",
+    "query": "How does Huffman coding construct an optimal prefix-free binary tree for lossless data compression?",
+    "intent_id": "test_unrel_03",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_042",
+    "query": "What is the live stock price of NVIDIA at this moment?",
+    "intent_id": "test_nc_03",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_043",
+    "query": "How do storage cost per GB and retrieval cost differ across Azure Blob Storage Hot, Cool, Cold, and Archive tiers?",
+    "intent_id": "test_azure_blob_tiers",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_044",
+    "query": "How do WORM immutability policies on Azure Blob Storage meet regulatory compliance against ransomware deletion?",
+    "intent_id": "test_azure_blob_immutability",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_045",
+    "query": "Compare Hot, Cool, Cold, and Archive access tiers in Azure Blob Storage.",
+    "intent_id": "test_azure_blob_tiers",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_046",
+    "query": "When should data in Azure Blob Storage transition from the Hot tier to Cool or Archive tiers?",
+    "intent_id": "test_azure_blob_tiers",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_047",
+    "query": "Explain tail-call optimization in functional programming compilers.",
+    "intent_id": "test_unrel_04",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_048",
+    "query": "Show me today's exchange rate between USD and EGP right now.",
+    "intent_id": "test_nc_04",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_049",
+    "query": "What is the trade-off between raising and lowering the vector similarity threshold in semantic prompt caching?",
+    "intent_id": "test_semantic_cache_threshold",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_050",
+    "query": "How does GPU KV-cache prefix caching inside vLLM reduce time-to-first-token for shared system prompts?",
+    "intent_id": "test_kv_prefix_caching",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_051",
+    "query": "How does the cosine similarity threshold affect precision and hit rate in an LLM semantic cache?",
+    "intent_id": "test_semantic_cache_threshold",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_052",
+    "query": "In semantic caching for LLMs, why does a low similarity threshold cause false-positive answers while a high threshold lowers hit rate?",
+    "intent_id": "test_semantic_cache_threshold",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_053",
+    "query": "How does a Red-Black Tree maintain O(log n) height balance during insertions?",
+    "intent_id": "test_unrel_05",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_054",
+    "query": "Are there any latest breaking news outages on Azure right now?",
+    "intent_id": "test_nc_05",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_055",
+    "query": "Explain how Hierarchical Navigable Small World graphs use multi-layer skip lists to accelerate vector similarity search.",
+    "intent_id": "test_hnsw_vector_search",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_056",
+    "query": "How does Product Quantization (PQ) compress high-dimensional float32 embeddings to fit millions of vectors in RAM?",
+    "intent_id": "test_product_quantization",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_057",
+    "query": "How does the HNSW algorithm achieve logarithmic-time approximate nearest neighbor vector search?",
+    "intent_id": "test_hnsw_vector_search",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_058",
+    "query": "Why is HNSW faster than brute-force flat cosine scan on large vector collections, and what memory trade-off does it make?",
+    "intent_id": "test_hnsw_vector_search",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_059",
+    "query": "What problem does the Byzantine Generals Problem formalize in distributed fault tolerance?",
+    "intent_id": "test_unrel_06",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_060",
+    "query": "What date is it today and how many hours until midnight?",
+    "intent_id": "test_nc_06",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_061",
+    "query": "Why is Azure Bicep easier to maintain and validate than hand-written Azure Resource Manager JSON templates?",
+    "intent_id": "test_azure_bicep_vs_arm",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_062",
+    "query": "How do Azure Deployment Stacks manage lifecycle deletion and deny-settings across a Bicep resource group?",
+    "intent_id": "test_azure_deployment_stacks",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_063",
+    "query": "What advantages does Azure Bicep offer over raw ARM JSON templates for Infrastructure as Code?",
+    "intent_id": "test_azure_bicep_vs_arm",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_064",
+    "query": "Explain how Bicep transpiles to ARM templates while providing type safety, modularity, and automatic dependency ordering.",
+    "intent_id": "test_azure_bicep_vs_arm",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_065",
+    "query": "How do CPU branch predictors reduce pipeline stalls on conditional jumps?",
+    "intent_id": "test_unrel_07",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_066",
+    "query": "Audit cloud quota for student omar.khalil@campus.edu.eg and list private alerts.",
+    "intent_id": "test_nc_07",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_067",
+    "query": "Explain how stateful 5-tuple priority rules inside an Azure NSG restrict subnet and NIC traffic.",
+    "intent_id": "test_nsg_vs_asg",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_068",
+    "query": "How does Azure Web Application Firewall inspect Layer-7 HTTP payloads against OWASP SQL injection and XSS attacks?",
+    "intent_id": "test_azure_waf_owasp",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_069",
+    "query": "How do Network Security Groups filter inbound and outbound traffic in an Azure Virtual Network?",
+    "intent_id": "test_nsg_vs_asg",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_070",
+    "query": "How does an Azure Network Security Group evaluate allow and deny rules by priority number?",
+    "intent_id": "test_nsg_vs_asg",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_071",
+    "query": "Explain the difference between big-endian and little-endian byte ordering in computer memory.",
+    "intent_id": "test_unrel_08",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_072",
+    "query": "Rotate my secret key sk-live-9876543210ZyXwVuTsRqPoNmLkJiHgFe and verify permissions.",
+    "intent_id": "test_nc_08",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_073",
+    "query": "Compare Redis LFU and LRU eviction policies and explain the difference between volatile-* and allkeys-* modes.",
+    "intent_id": "test_redis_lfu_eviction",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_074",
+    "query": "Compare RDB point-in-time snapshots against Append-Only File (AOF) fsync durability in Redis persistence.",
+    "intent_id": "test_redis_aof_persistence",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_075",
+    "query": "How does volatile-lfu differ from allkeys-lru eviction in Redis when memory reaches maxmemory?",
+    "intent_id": "test_redis_lfu_eviction",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_076",
+    "query": "When a Redis cache hits its memory limit, how does volatile-lfu decide which keys to evict compared to allkeys-lru?",
+    "intent_id": "test_redis_lfu_eviction",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_077",
+    "query": "How does garbage collection mark-and-sweep differ from reference counting when handling cyclic graphs?",
+    "intent_id": "test_unrel_09",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_078",
+    "query": "Here is Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.payload.sig — decode why my token failed.",
+    "intent_id": "test_nc_09",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_079",
+    "query": "Explain why computing the QK^T attention matrix in Transformers has O(N^2) time and memory complexity over context length N.",
+    "intent_id": "test_transformer_attention_cost",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_080",
+    "query": "How does FlashAttention use SRAM tiling to avoid materializing the full N-by-N attention matrix in GPU HBM?",
+    "intent_id": "test_flash_attention_io",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_081",
+    "query": "Why does standard self-attention in Transformer LLMs scale quadratically with sequence length?",
+    "intent_id": "test_transformer_attention_cost",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_082",
+    "query": "What causes quadratic compute scaling as input prompt tokens grow in standard Transformer self-attention?",
+    "intent_id": "test_transformer_attention_cost",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_083",
+    "query": "What is the role of an abstract syntax tree (AST) during the semantic analysis phase of a compiler?",
+    "intent_id": "test_unrel_10",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_084",
+    "query": "Look up patient record 123-45-6789 and summarize their prescription notes.",
+    "intent_id": "test_nc_10",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_085",
+    "query": "Explain the roles of Application Insights APM traces, Log Analytics KQL workspaces, and Azure Monitor metric alerts.",
+    "intent_id": "test_azure_monitor_app_insights",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_086",
+    "query": "What is the difference between Azure Control-Plane Activity Logs and Data-Plane Diagnostic Resource Logs?",
+    "intent_id": "test_azure_activity_log_audit",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_087",
+    "query": "How do Azure Monitor, Log Analytics, and Application Insights work together for cloud observability?",
+    "intent_id": "test_azure_monitor_app_insights",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_088",
+    "query": "How does a FastAPI service export distributed traces and logs into Application Insights and query them in Log Analytics?",
+    "intent_id": "test_azure_monitor_app_insights",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_089",
+    "query": "How does RAID 5 use distributed parity blocks to survive a single disk failure?",
+    "intent_id": "test_unrel_11",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_090",
+    "query": "How do I update my password for the billing portal account?",
+    "intent_id": "test_nc_11",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_091",
+    "query": "Why are async/await non-blocking I/O coroutines in FastAPI well-suited for high-latency upstream LLM API calls?",
+    "intent_id": "test_fastapi_async_concurrency",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_092",
+    "query": "Why do CPU-bound matrix computations block the Python asyncio event loop unless offloaded to a process pool?",
+    "intent_id": "test_python_gil_cpu_bound",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_093",
+    "query": "How does Python asyncio allow FastAPI to handle hundreds of concurrent Azure OpenAI requests on one worker?",
+    "intent_id": "test_fastapi_async_concurrency",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_094",
+    "query": "Explain how uvicorn's event loop multiplexes concurrent network-bound HTTP calls in an async FastAPI endpoint.",
+    "intent_id": "test_fastapi_async_concurrency",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_095",
+    "query": "Explain the difference between optimistic concurrency control and two-phase locking in databases.",
+    "intent_id": "test_unrel_12",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_096",
+    "query": "Verify billing charge on my credit card 4532 0151 1283 0366 for last month.",
+    "intent_id": "test_nc_12",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_097",
+    "query": "Why do distributed caches use a consistent hashing ring with virtual nodes instead of modulo N hashing?",
+    "intent_id": "test_consistent_hashing",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_098",
+    "query": "How does request coalescing (singleflight locking) prevent a cache stampede when a popular hot key expires?",
+    "intent_id": "test_thundering_herd_singleflight",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_099",
+    "query": "How does consistent hashing minimize cache key remapping when cache nodes are added or removed?",
+    "intent_id": "test_consistent_hashing",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_100",
+    "query": "Explain how consistent hashing avoids a cache stampede when scaling a distributed cache cluster out or in.",
+    "intent_id": "test_consistent_hashing",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_101",
+    "query": "Why should cloud workloads receive narrowly scoped data-plane RBAC roles like Storage Blob Data Contributor instead of Owner?",
+    "intent_id": "test_rbac_least_privilege",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_102",
+    "query": "How does Azure Policy differ from Azure RBAC when enforcing organization-wide compliance like allowed deployment regions?",
+    "intent_id": "test_azure_policy_guardrails",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_103",
+    "query": "What does the principle of least privilege mean when assigning Azure RBAC roles?",
+    "intent_id": "test_rbac_least_privilege",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_104",
+    "query": "Explain how scoping Azure RBAC assignments to a specific resource rather than an entire subscription limits blast radius.",
+    "intent_id": "test_rbac_least_privilege",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_105",
+    "query": "Prove or explain why L2-normalized unit vectors produce identical nearest-neighbor rankings under cosine similarity and Euclidean distance.",
+    "intent_id": "test_cosine_vs_l2",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_106",
+    "query": "How does Matryoshka Representation Learning allow truncating text-embedding-3 vectors to fewer dimensions without retraining?",
+    "intent_id": "test_matryoshka_embeddings",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_107",
+    "query": "When are cosine similarity and Euclidean L2 distance mathematically equivalent on embedding vectors?",
+    "intent_id": "test_cosine_vs_l2",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_108",
+    "query": "How does normalizing text embeddings to unit length link squared L2 distance directly to cosine similarity?",
+    "intent_id": "test_cosine_vs_l2",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_109",
+    "query": "When should an Azure architecture choose a Layer-4 TCP/UDP Load Balancer instead of a Layer-7 HTTP Application Gateway?",
+    "intent_id": "test_http_load_balancer_l4_l7",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_110",
+    "query": "How does Azure Front Door use global Anycast edge POPs to route multi-region traffic to the closest healthy region?",
+    "intent_id": "test_azure_front_door_anycast",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_111",
+    "query": "Compare Azure Standard Load Balancer (Layer 4) and Azure Application Gateway (Layer 7).",
+    "intent_id": "test_http_load_balancer_l4_l7",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_112",
+    "query": "What are the routing, TLS termination, and cost differences between Azure Load Balancer and Application Gateway?",
+    "intent_id": "test_http_load_balancer_l4_l7",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_113",
+    "query": "Compare ACID transactions with BASE eventual consistency in cloud databases.",
+    "intent_id": "test_seed_acid_base",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_114",
+    "query": "How does Saga choreography handle compensating transactions across distributed microservices?",
+    "intent_id": "test_hn_extra_01",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_115",
+    "query": "How do idempotency keys prevent duplicate side effects during HTTP client retries?",
+    "intent_id": "test_seed_idempotency",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_116",
+    "query": "How does exponential backoff with full jitter prevent synchronized retry storms?",
+    "intent_id": "test_hn_extra_02",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_117",
+    "query": "How does the Circuit Breaker pattern prevent cascading failures across microservices?",
+    "intent_id": "test_seed_circuit_breaker",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_118",
+    "query": "How does the Bulkhead isolation pattern partition thread pools across downstream dependencies?",
+    "intent_id": "test_hn_extra_03",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_119",
+    "query": "Compare Blue-Green deployments against Canary releases for zero-downtime cloud updates.",
+    "intent_id": "test_seed_blue_green",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "test_120",
+    "query": "How do feature flags decouple code deployment from progressive feature release in production?",
+    "intent_id": "test_hn_extra_04",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  }
+]

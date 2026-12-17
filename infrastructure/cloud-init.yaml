@@ -1,0 +1,114 @@
+#cloud-config
+package_update: true
+packages:
+  - git
+  - python3
+  - python3-venv
+  - python3-pip
+  - curl
+  - jq
+  - tar
+
+write_files:
+  - path: /etc/semantic-cache/app.env
+    permissions: '0640'
+    owner: root:www-data
+    content: |
+      APP_NAME=cs489-azure-semantic-cache
+      APP_ENV=production
+      LOG_LEVEL=INFO
+      AZURE_CLIENT_ID=__MANAGED_IDENTITY_CLIENT_ID__
+      AZURE_OPENAI_ENDPOINT=__AZURE_OPENAI_ENDPOINT__
+      AZURE_OPENAI_CHAT_DEPLOYMENT=__AZURE_OPENAI_CHAT_DEPLOYMENT__
+      AZURE_OPENAI_EMBEDDING_DEPLOYMENT=__AZURE_OPENAI_EMBEDDING_DEPLOYMENT__
+      CACHE_BACKEND=__CACHE_BACKEND__
+      REDIS_AUTH_MODE=__REDIS_AUTH_MODE__
+      AZURE_REDIS_HOST=__AZURE_REDIS_HOST__
+      AZURE_REDIS_PORT=__AZURE_REDIS_PORT__
+      AZURE_REDIS_ENTRA_PRINCIPAL_ID=__MANAGED_IDENTITY_PRINCIPAL_ID__
+      SIMILARITY_THRESHOLD=0.86
+      CACHE_TTL_SECONDS=3600
+      AZURE_STORAGE_ACCOUNT_URL=__AZURE_STORAGE_ACCOUNT_URL__
+      APPLICATIONINSIGHTS_CONNECTION_STRING=__APPINSIGHTS_CONNECTION_STRING__
+
+  - path: /usr/local/bin/bootstrap-semcache.sh
+    permissions: '0755'
+    content: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+
+      # Ensure 1 GiB swapfile exists so 1 GiB RAM SKUs (e.g. Standard_B2ats_v2) never OOM during pip install or load tests
+      if ! swapon --show | grep -q '/swapfile'; then
+        fallocate -l 1G /swapfile || dd if=/dev/zero of=/swapfile bs=1M count=1024
+        chmod 600 /swapfile
+        mkswap /swapfile
+        swapon /swapfile
+        grep -q '/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+      fi
+
+      mkdir -p /opt/semantic-caching-project /opt/semantic-caching-project/logs
+
+      # Strategy A: Download private code bundle directly from Azure Blob Storage `raw/app-bundle.tar.gz`
+      # using the VMSS User-Assigned Managed Identity (works with private GitHub repos & during Autoscale!)
+      BUNDLE_URL="__AZURE_STORAGE_ACCOUNT_URL__raw/app-bundle.tar.gz"
+      IMDS_TOKEN_URL="http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https%3A%2F%2Fstorage.azure.com%2F&client_id=__MANAGED_IDENTITY_CLIENT_ID__"
+
+      DOWNLOADED=0
+      for attempt in 1 2 3 4 5 6; do
+        TOKEN="$(curl -fsSL -H 'Metadata: true' "${IMDS_TOKEN_URL}" 2>/dev/null | jq -r '.access_token // empty' || true)"
+        if [[ -n "${TOKEN}" ]]; then
+          if curl -fsSL -H "Authorization: Bearer ${TOKEN}" -H "x-ms-version: 2021-12-02" "${BUNDLE_URL}" -o /tmp/app-bundle.tar.gz 2>/dev/null; then
+            tar -xzf /tmp/app-bundle.tar.gz -C /opt/semantic-caching-project
+            rm -f /tmp/app-bundle.tar.gz
+            DOWNLOADED=1
+            echo "[BOOTSTRAP] Extracted app-bundle.tar.gz from private Azure Blob Storage via Managed Identity."
+            break
+          fi
+        fi
+        sleep 8
+      done
+
+      # Strategy B: Fallback to git clone if REPO_GIT_URL is provided and Blob bundle isn't uploaded yet
+      REPO_FALLBACK="__REPO_GIT_URL__"
+      if [[ "${DOWNLOADED}" -eq 0 && -n "${REPO_FALLBACK}" && ! -f /opt/semantic-caching-project/requirements.txt ]]; then
+        git clone --depth 1 "${REPO_FALLBACK}" /opt/semantic-caching-project || true
+      fi
+
+      if [[ ! -d /opt/semantic-caching-project/.venv ]]; then
+        python3 -m venv /opt/semantic-caching-project/.venv
+      fi
+
+      if [[ -f /opt/semantic-caching-project/requirements.txt ]]; then
+        /opt/semantic-caching-project/.venv/bin/pip install --no-cache-dir --upgrade pip
+        /opt/semantic-caching-project/.venv/bin/pip install --no-cache-dir -r /opt/semantic-caching-project/requirements.txt
+        chown -R www-data:www-data /opt/semantic-caching-project
+        systemctl daemon-reload
+        systemctl enable semantic-cache.service
+        systemctl restart semantic-cache.service
+      fi
+
+  - path: /etc/systemd/system/semantic-cache.service
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=CS489 Azure Semantic Caching FastAPI Service
+      After=network-online.target
+      Wants=network-online.target
+
+      [Service]
+      Type=simple
+      User=www-data
+      Group=www-data
+      WorkingDirectory=/opt/semantic-caching-project
+      EnvironmentFile=/etc/semantic-cache/app.env
+      ExecStart=/opt/semantic-caching-project/.venv/bin/uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --workers 2
+      Restart=always
+      RestartSec=5
+
+      [Install]
+      WantedBy=multi-user.target
+
+runcmd:
+  - systemctl daemon-reload
+  - systemctl enable semantic-cache.service
+  - /usr/local/bin/bootstrap-semcache.sh || true

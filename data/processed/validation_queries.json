@@ -1,0 +1,542 @@
+[
+  {
+    "query_id": "val_001",
+    "query": "Explain the CAP theorem in distributed database systems.",
+    "intent_id": "val_cap_theorem",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_002",
+    "query": "How does Docker image layer caching speed up container builds?",
+    "intent_id": "val_docker_layers",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_003",
+    "query": "Describe the three-way handshake used to establish a TCP connection.",
+    "intent_id": "val_tcp_handshake",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_004",
+    "query": "When should an application use the OAuth 2.0 Client Credentials grant flow?",
+    "intent_id": "val_oauth2_client_creds",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_005",
+    "query": "Compare B-Tree and LSM-Tree storage engines for read-heavy versus write-heavy workloads.",
+    "intent_id": "val_btree_vs_lsm",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_006",
+    "query": "What is the difference between a liveness probe and a readiness probe in Kubernetes?",
+    "intent_id": "val_k8s_liveness_readiness",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_007",
+    "query": "How does TLS 1.3 establish symmetric session keys using asymmetric cryptography?",
+    "intent_id": "val_tls_handshake",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_008",
+    "query": "What happens during the shuffle and sort phase of a MapReduce job?",
+    "intent_id": "val_mapreduce_shuffle",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_009",
+    "query": "Explain the CAP theorem in distributed database systems.",
+    "intent_id": "val_cap_theorem",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_010",
+    "query": "In distributed data stores, what trade-off does Brewer's CAP theorem describe?",
+    "intent_id": "val_cap_theorem",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_011",
+    "query": "How does the PACELC theorem extend CAP when there is no network partition?",
+    "intent_id": "val_pacelc_theorem",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_012",
+    "query": "Why can a distributed system not simultaneously guarantee consistency, availability, and partition tolerance?",
+    "intent_id": "val_cap_theorem",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_013",
+    "query": "Explain how A* pathfinding uses an admissible heuristic to guarantee shortest paths.",
+    "intent_id": "val_unrel_1",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_014",
+    "query": "What is the exact current time in Cairo right now?",
+    "intent_id": "val_nc_time_1",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_015",
+    "query": "How does Docker image layer caching speed up container builds?",
+    "intent_id": "val_docker_layers",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_016",
+    "query": "Why does ordering Dockerfile instructions from least to most frequently changed improve build times?",
+    "intent_id": "val_docker_layers",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_017",
+    "query": "How do multi-stage Docker builds reduce the attack surface of a production container image?",
+    "intent_id": "val_docker_multistage_security",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_018",
+    "query": "Explain how union filesystem layers are cached during a Docker build.",
+    "intent_id": "val_docker_layers",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_019",
+    "query": "What causes priority inversion in real-time operating systems and how does priority inheritance fix it?",
+    "intent_id": "val_unrel_2",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_020",
+    "query": "What is today's stock price of Microsoft right now?",
+    "intent_id": "val_nc_time_2",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_021",
+    "query": "Describe the three-way handshake used to establish a TCP connection.",
+    "intent_id": "val_tcp_handshake",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_022",
+    "query": "How do SYN, SYN-ACK, and ACK packets work when opening a TCP session?",
+    "intent_id": "val_tcp_handshake",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_023",
+    "query": "Why does closing a TCP connection require a four-way FIN handshake and TIME_WAIT state?",
+    "intent_id": "val_tcp_fin_teardown",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_024",
+    "query": "Walk through the 3-step packet exchange that initializes a reliable TCP connection.",
+    "intent_id": "val_tcp_handshake",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_025",
+    "query": "How does IEEE 754 represent subnormal floating-point numbers near zero?",
+    "intent_id": "val_unrel_3",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_026",
+    "query": "Give me the latest breaking news headlines from the last hour.",
+    "intent_id": "val_nc_time_3",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_027",
+    "query": "When should an application use the OAuth 2.0 Client Credentials grant flow?",
+    "intent_id": "val_oauth2_client_creds",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_028",
+    "query": "What is the purpose of the OAuth2 client_credentials flow for service-to-service APIs?",
+    "intent_id": "val_oauth2_client_creds",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_029",
+    "query": "How does PKCE protect OAuth 2.0 Authorization Code flows in public mobile or SPA clients?",
+    "intent_id": "val_oauth2_pkce_flow",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_030",
+    "query": "Explain how machine-to-machine authentication works using OAuth 2.0 client credentials.",
+    "intent_id": "val_oauth2_client_creds",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_031",
+    "query": "Explain the difference between structural typing and nominal typing in programming languages.",
+    "intent_id": "val_unrel_4",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_032",
+    "query": "Reset access for user shahd.test@university.edu and summarize their profile.",
+    "intent_id": "val_nc_pii_1",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_033",
+    "query": "Compare B-Tree and LSM-Tree storage engines for read-heavy versus write-heavy workloads.",
+    "intent_id": "val_btree_vs_lsm",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_034",
+    "query": "Why do write-intensive databases prefer Log-Structured Merge trees while read-heavy engines use B-Trees?",
+    "intent_id": "val_btree_vs_lsm",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_035",
+    "query": "How do Bloom filters avoid unnecessary SSTable disk reads inside an LSM-Tree database?",
+    "intent_id": "val_bloom_filter_lsm",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_036",
+    "query": "What are the read and write amplification trade-offs between B-Trees and LSM-Trees?",
+    "intent_id": "val_btree_vs_lsm",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_037",
+    "query": "How does Raft consensus elect a new leader when heartbeats time out?",
+    "intent_id": "val_unrel_5",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_038",
+    "query": "Why is my API key sk-proj-AbCdEfGhIjKlMnOpQrStUv123456 returning 401?",
+    "intent_id": "val_nc_pii_2",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_039",
+    "query": "What is the difference between a liveness probe and a readiness probe in Kubernetes?",
+    "intent_id": "val_k8s_liveness_readiness",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_040",
+    "query": "How do Kubernetes readiness probes differ from liveness probes when managing pod traffic and restarts?",
+    "intent_id": "val_k8s_liveness_readiness",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_041",
+    "query": "Why is a Kubernetes startupProbe needed for legacy containers with slow initialization times?",
+    "intent_id": "val_k8s_startup_probe",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_042",
+    "query": "In Kubernetes, when should you configure readinessProbe versus livenessProbe?",
+    "intent_id": "val_k8s_liveness_readiness",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_043",
+    "query": "What is the role of the translation lookaside buffer (TLB) in virtual memory hardware?",
+    "intent_id": "val_unrel_6",
+    "category": "unrelated",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_044",
+    "query": "Check my bank account statement and tell me how to categorize cloud bills.",
+    "intent_id": "val_nc_pii_3",
+    "category": "non_cacheable",
+    "expected_outcome": "cache_bypass",
+    "should_cache": false,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_045",
+    "query": "How does TLS 1.3 establish symmetric session keys using asymmetric cryptography?",
+    "intent_id": "val_tls_handshake",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_046",
+    "query": "Explain how the TLS 1.3 handshake negotiates ephemeral Diffie-Hellman keys in one round trip.",
+    "intent_id": "val_tls_handshake",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_047",
+    "query": "How does mutual TLS (mTLS) authenticate client microservices inside a zero-trust service mesh?",
+    "intent_id": "val_mtls_zero_trust",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_048",
+    "query": "Walk through certificate verification and key exchange during a TLS 1.3 handshake.",
+    "intent_id": "val_tls_handshake",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_049",
+    "query": "What happens during the shuffle and sort phase of a MapReduce job?",
+    "intent_id": "val_mapreduce_shuffle",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_050",
+    "query": "Why is the shuffle stage often the primary network bottleneck in distributed MapReduce?",
+    "intent_id": "val_mapreduce_shuffle",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_051",
+    "query": "How does Apache Spark use RDD lineage graphs to recover lost partitions without replication?",
+    "intent_id": "val_spark_rdd_lineage",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_052",
+    "query": "Explain how intermediate key-value pairs move from mappers to reducers in MapReduce.",
+    "intent_id": "val_mapreduce_shuffle",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_053",
+    "query": "In distributed data stores, what trade-off does Brewer's CAP theorem describe?",
+    "intent_id": "val_cap_theorem",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_054",
+    "query": "Why does ordering Dockerfile instructions from least to most frequently changed improve build times?",
+    "intent_id": "val_docker_layers",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_055",
+    "query": "How do SYN, SYN-ACK, and ACK packets work when opening a TCP session?",
+    "intent_id": "val_tcp_handshake",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_056",
+    "query": "What is the purpose of the OAuth2 client_credentials flow for service-to-service APIs?",
+    "intent_id": "val_oauth2_client_creds",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_057",
+    "query": "Why do write-intensive databases prefer Log-Structured Merge trees while read-heavy engines use B-Trees?",
+    "intent_id": "val_btree_vs_lsm",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_058",
+    "query": "How do Kubernetes readiness probes differ from liveness probes when managing pod traffic and restarts?",
+    "intent_id": "val_k8s_liveness_readiness",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_059",
+    "query": "Explain how the TLS 1.3 handshake negotiates ephemeral Diffie-Hellman keys in one round trip.",
+    "intent_id": "val_tls_handshake",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  },
+  {
+    "query_id": "val_060",
+    "query": "Why is the shuffle stage often the primary network bottleneck in distributed MapReduce?",
+    "intent_id": "val_mapreduce_shuffle",
+    "category": "exact_repeat",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval"
+  }
+]
