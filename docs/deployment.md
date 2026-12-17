@@ -72,13 +72,16 @@ export ALERT_EMAIL="<your-university-email>"
 To satisfy **`B2` (workload runs on cloud compute)**, execute the calibration and benchmark either directly from one of the Azure VMSS instances (via `az vmss run-command invoke` or internal jump SSH) or against the deployed Azure Load Balancer endpoint while the backend computes embeddings, Redis vector lookups, Azure OpenAI completions, and Blob Storage writes on the VMSS:
 
 ```bash
-# 1. Calibrate similarity threshold tau* on the 60-query validation split from Azure Blob Storage
+# 0. Build the Quora Question Pairs (GLUE QQP) datasets and upload raw/ + processed/ to Blob
+python3 -m experiments.build_datasets --upload-to-blob
+
+# 1. Calibrate similarity threshold tau* on the QQP validation split from Azure Blob Storage
 export AZURE_OPENAI_ENDPOINT="https://<your-aoai-name>.openai.azure.com/"
 export AZURE_STORAGE_ACCOUNT_URL="https://<your-storage>.blob.core.windows.net"
 export AZURE_OPENAI_CHAT_DEPLOYMENT="gpt-4.1-mini"
 python3 -m experiments.calibrate_threshold --from-blob      # sweeps tau 0.40-0.96, writes calibration_report.json
 
-# 2. Run matched Approach A (Baseline) vs Approach B (Semantic Cache) on the 120-query held-out test set
+# 2. Run matched Approach A (Baseline) vs Approach B (Semantic Cache) on the held-out QQP test split
 #    and upload all raw JSONL logs, CSV/MD tables, and 4 PNG charts directly to Azure Blob Storage `results/`
 python3 -m experiments.benchmark \
   --api-url "http://<LB_IP>" \

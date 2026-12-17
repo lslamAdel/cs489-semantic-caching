@@ -61,7 +61,7 @@ param scaleOutCpuThreshold int = 60
 @maxValue(90)
 param scaleInCpuThreshold int = 25
 
-@description('Default semantic similarity threshold tau served by the API (string, as Bicep has no floats). 0.66 = tau* calibrated on the validation split with <=5% incorrect hits.')
+@description('Default semantic similarity threshold tau served by the API (string, as Bicep has no floats). 0.66 came from the first calibration; set it to the QQP tau* (experiments/results/calibration_report.json) on redeploy.')
 param similarityThreshold string = '0.66'
 
 @description('Deploy Azure NAT Gateway for deterministic private-subnet outbound SNAT (~$0.045/hr while active).')

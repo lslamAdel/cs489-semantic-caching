@@ -28,3 +28,7 @@ Thumbs.db
 
 # Compiled Bicep ARM JSON outputs (keep .bicep source templates committed)
 infrastructure/*.json
+
+# Downloaded source datasets (re-downloadable; uploaded to Blob raw/ instead)
+data/raw/*.parquet
+data/raw/*.part

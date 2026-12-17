@@ -62,7 +62,7 @@ class Settings(BaseModel):
 
     # Semantic Cache parameters
     cache_backend: Literal["redis", "memory"] = "memory"
-    similarity_threshold: float = Field(default=0.66, ge=0.0, le=1.0)  # tau* from validation calibration
+    similarity_threshold: float = Field(default=0.66, ge=0.0, le=1.0)  # first calibration; experiments pass tau* per request
     cache_ttl_seconds: int = Field(default=3600, ge=10, le=604800)
     cache_max_entries: int = Field(default=5000, ge=10, le=500000)
     redis_index_name: str = "idx:semcache:v1"

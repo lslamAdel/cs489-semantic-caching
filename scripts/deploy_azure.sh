@@ -16,7 +16,8 @@ VM_SKU="${VM_SKU:-Standard_E2as_v5}"
 # (B2ats_v2 / B2als_v2 hit ZonalAllocationFailed and B2s is NotAvailableForSubscription in swedencentral, Dec 2026.)
 SCALE_OUT_CPU_THRESHOLD="${SCALE_OUT_CPU_THRESHOLD:-60}"
 SCALE_IN_CPU_THRESHOLD="${SCALE_IN_CPU_THRESHOLD:-25}"
-# Default tau served by the API; 0.66 = calibrated tau* (experiments/results/calibration_report.json)
+# Default tau served by the API. Benchmarks and the demo send tau* per request; on redeploy pass
+# SIMILARITY_THRESHOLD=$(jq .selected_threshold experiments/results/calibration_report.json)
 SIMILARITY_THRESHOLD="${SIMILARITY_THRESHOLD:-0.66}"
 VMSS_MIN_INSTANCES="${VMSS_MIN_INSTANCES:-1}"
 VMSS_MAX_INSTANCES="${VMSS_MAX_INSTANCES:-2}"
@@ -321,7 +322,10 @@ if [[ -n "${SIGNED_IN_USER_OID}" ]]; then
 fi
 
 echo "[4/6] Packaging & uploading private application bundle + datasets directly to Azure Blob Storage..."
-python3 -m experiments.build_datasets
+# Use the committed datasets (QQP sample) when present; build them only on a fresh checkout.
+if [[ ! -f data/processed/test_queries.json || ! -f data/processed/validation_queries.json ]]; then
+  python3 -m experiments.build_datasets
+fi
 BUNDLE_TMP="/tmp/semcache-app-bundle.tar.gz"
 tar -czf "${BUNDLE_TMP}" backend experiments data scripts requirements.txt Dockerfile README.md
 
@@ -341,7 +345,10 @@ for attempt in 1 2 3 4 5 6; do
 done
 rm -f "${BUNDLE_TMP}"
 
-az storage blob upload --account-name "${STORAGE_NAME}" --container-name "raw" --name "seed_intents.json" --file "data/raw/seed_intents.json" --auth-mode login --overwrite >/dev/null
+for RAW_FILE in data/raw/*.json data/raw/*.parquet; do
+  [[ -f "${RAW_FILE}" ]] || continue
+  az storage blob upload --account-name "${STORAGE_NAME}" --container-name "raw" --name "$(basename "${RAW_FILE}")" --file "${RAW_FILE}" --auth-mode login --overwrite >/dev/null
+done
 az storage blob upload --account-name "${STORAGE_NAME}" --container-name "processed" --name "validation_queries.json" --file "data/processed/validation_queries.json" --auth-mode login --overwrite >/dev/null
 az storage blob upload --account-name "${STORAGE_NAME}" --container-name "processed" --name "test_queries.json" --file "data/processed/test_queries.json" --auth-mode login --overwrite >/dev/null
 

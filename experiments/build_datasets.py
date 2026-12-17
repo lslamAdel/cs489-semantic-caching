@@ -1,5 +1,11 @@
 """Deterministic dataset builder for validation calibration and held-out test benchmarking.
 
+Default source (``--source qqp``): Quora Question Pairs from the GLUE benchmark - see
+``experiments/qqp_dataset.py``. The hand-written workload below is kept as ``--source synthetic``
+(the dataset used for the first, preliminary Azure runs).
+
+Synthetic source:
+
 Produces disjoint validation (60 queries) and held-out test (120 queries) workloads
 stored under `data/raw/` and `data/processed/`, covering all five required query classes:
 1. Canonical seeds & Exact repeated queries
@@ -464,7 +470,13 @@ def build_test_dataset() -> list[dict[str, Any]]:
     return queries
 
 
-async def _upload_datasets_to_blob(raw_payload: dict[str, Any], val_data: list[dict[str, Any]], test_data: list[dict[str, Any]]) -> None:
+async def _upload_datasets_to_blob(
+    raw_name: str,
+    raw_payload: dict[str, Any],
+    val_data: list[dict[str, Any]],
+    test_data: list[dict[str, Any]],
+    source_file: Path | None = None,
+) -> None:
     from backend.app.config import get_settings
     from backend.app.services.storage_service import BlobStorageService
 
@@ -473,30 +485,39 @@ async def _upload_datasets_to_blob(raw_payload: dict[str, Any], val_data: list[d
     if not storage.is_configured:
         raise RuntimeError("AZURE_STORAGE_ACCOUNT_URL must be configured to upload datasets to Blob Storage.")
     try:
-        u1 = await storage.upload_json(
-            container_name=settings.azure_storage_container_raw,
-            blob_name="seed_intents.json",
-            payload=raw_payload,
-        )
-        u2 = await storage.upload_json(
-            container_name=settings.azure_storage_container_processed,
-            blob_name="validation_queries.json",
-            payload=val_data,
-        )
-        u3 = await storage.upload_json(
-            container_name=settings.azure_storage_container_processed,
-            blob_name="test_queries.json",
-            payload=test_data,
-        )
-        print(f"Uploaded raw dataset -> {u1}")
-        print(f"Uploaded validation split -> {u2}")
-        print(f"Uploaded held-out test split -> {u3}")
+        uploaded = [
+            await storage.upload_json(container_name=settings.azure_storage_container_raw, blob_name=raw_name, payload=raw_payload),
+            await storage.upload_json(
+                container_name=settings.azure_storage_container_processed, blob_name="validation_queries.json", payload=val_data
+            ),
+            await storage.upload_json(
+                container_name=settings.azure_storage_container_processed, blob_name="test_queries.json", payload=test_data
+            ),
+        ]
+        if source_file is not None and source_file.is_file():
+            uploaded.append(
+                await storage.upload_bytes(
+                    container_name=settings.azure_storage_container_raw,
+                    blob_name=source_file.name,
+                    data=source_file.read_bytes(),
+                    content_type="application/octet-stream",
+                )
+            )
+        for url in uploaded:
+            print(f"Uploaded -> {url}")
     finally:
         await storage.close()
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build reproducible validation & test benchmark datasets.")
+    parser.add_argument("--source", choices=["qqp", "synthetic"], default="qqp",
+                        help="qqp = Quora Question Pairs from GLUE (default); synthetic = the original hand-written set")
+    parser.add_argument("--qqp-file", default=None,
+                        help="Local QQP file (.parquet from GLUE, or Kaggle .csv / GLUE .tsv). Downloaded if omitted.")
+    parser.add_argument("--val-pairs", type=int, default=200, help="QQP pairs for the calibration split (default 200)")
+    parser.add_argument("--test-pairs", type=int, default=120, help="QQP pairs for the held-out test split (default 120)")
+    parser.add_argument("--seed", type=int, default=489, help="Sampling seed (default 489)")
     parser.add_argument("--output-root", default="data", help="Root data directory (default: data)")
     parser.add_argument("--upload-to-blob", action="store_true", help="Also upload raw/ and processed/ files directly to Azure Blob Storage.")
     args = parser.parse_args()
@@ -507,24 +528,54 @@ def main() -> None:
     raw_dir.mkdir(parents=True, exist_ok=True)
     proc_dir.mkdir(parents=True, exist_ok=True)
 
-    raw_payload = {
-        "dataset_version": "cs489-semcache-v1.0",
-        "validation_intent_groups": VALIDATION_INTENT_GROUPS,
-        "test_intent_groups": TEST_INTENT_GROUPS,
-        "test_extra_seeds": TEST_EXTRA_SEEDS,
-    }
-    val_queries = build_validation_dataset()
-    test_queries = build_test_dataset()
+    source_file: Path | None = None
+    if args.source == "qqp":
+        from experiments.qqp_dataset import (
+            QQP_PARQUET_URL,
+            build_qqp_datasets,
+            download_qqp,
+        )
 
-    (raw_dir / "seed_intents.json").write_text(json.dumps(raw_payload, indent=2, ensure_ascii=False), encoding="utf-8")
+        if args.qqp_file:
+            source_file = Path(args.qqp_file)
+        else:
+            source_file = raw_dir / "qqp_glue_validation.parquet"
+            print(f"Downloading GLUE QQP validation split -> {source_file} (from {QQP_PARQUET_URL})")
+            download_qqp(source_file)
+        raw_name = "qqp_sample_pairs.json"
+        raw_payload, val_queries, test_queries = build_qqp_datasets(
+            source_file, val_pairs=args.val_pairs, test_pairs=args.test_pairs, seed=args.seed
+        )
+        stale = raw_dir / "seed_intents.json"  # artefact of the synthetic source; avoid mixing the two
+        if stale.exists():
+            stale.unlink()
+    else:
+        raw_name = "seed_intents.json"
+        raw_payload = {
+            "dataset_version": "cs489-semcache-v1.0",
+            "validation_intent_groups": VALIDATION_INTENT_GROUPS,
+            "test_intent_groups": TEST_INTENT_GROUPS,
+            "test_extra_seeds": TEST_EXTRA_SEEDS,
+        }
+        val_queries = build_validation_dataset()
+        test_queries = build_test_dataset()
+
+    (raw_dir / raw_name).write_text(json.dumps(raw_payload, indent=2, ensure_ascii=False), encoding="utf-8")
     (proc_dir / "validation_queries.json").write_text(json.dumps(val_queries, indent=2, ensure_ascii=False), encoding="utf-8")
     (proc_dir / "test_queries.json").write_text(json.dumps(test_queries, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    print(f"Generated {len(val_queries)} validation queries -> {proc_dir / 'validation_queries.json'}")
-    print(f"Generated {len(test_queries)} held-out test queries -> {proc_dir / 'test_queries.json'}")
+    def summary(qs: list[dict[str, Any]]) -> str:
+        counts: dict[str, int] = {}
+        for q in qs:
+            counts[q["category"]] = counts.get(q["category"], 0) + 1
+        return ", ".join(f"{k}={v}" for k, v in counts.items())
+
+    print(f"[{args.source}] {len(val_queries)} validation queries ({summary(val_queries)}) -> {proc_dir / 'validation_queries.json'}")
+    print(f"[{args.source}] {len(test_queries)} test queries ({summary(test_queries)}) -> {proc_dir / 'test_queries.json'}")
+    print(f"[{args.source}] raw record -> {raw_dir / raw_name}")
 
     if args.upload_to_blob:
-        asyncio.run(_upload_datasets_to_blob(raw_payload, val_queries, test_queries))
+        asyncio.run(_upload_datasets_to_blob(raw_name, raw_payload, val_queries, test_queries, source_file))
 
 
 if __name__ == "__main__":

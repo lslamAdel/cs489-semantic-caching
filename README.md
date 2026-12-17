@@ -46,13 +46,15 @@ semantic-caching-project/
 │   │       └── orchestrator.py     # Approach A (Baseline) & Approach B (Semantic Cache) engine
 │   └── tests/                      # Automated unit, Redis protocol, ASGI API & evaluation tests
 ├── data/
-│   ├── raw/seed_intents.json       # Canonical topics, paraphrases, and hard-negative near-misses
+│   ├── raw/qqp_sample_pairs.json   # Sampled Quora Question Pairs (GLUE QQP) with labels, seed & source SHA-256
 │   └── processed/
-│       ├── validation_queries.json # 60-query validation split (for tau* calibration ONLY)
-│       └── test_queries.json       # 120-query held-out benchmark workload (zero val overlap)
+│       ├── validation_queries.json # 200 QQP pairs -> 400-query calibration stream (tau* tuning ONLY)
+│       └── test_queries.json       # 120 disjoint QQP pairs -> 240-query held-out benchmark stream
 ├── experiments/
-│   ├── build_datasets.py           # Deterministically regenerates data/raw & data/processed
-│   ├── calibrate_threshold.py      # Sweeps tau in [0.70, 0.96] on validation split
+│   ├── build_datasets.py           # Builds data/raw & data/processed (default: Quora QQP; --source synthetic)
+│   ├── qqp_dataset.py              # Downloads GLUE QQP, samples balanced disjoint splits, builds arrival streams
+│   ├── calibrate_threshold.py      # Sweeps tau in [0.40, 0.99] on the validation split
+│   ├── analyze_results.py          # CIs, break-even, per-category, hard-negative margins, sweep chart, demo picks
 │   ├── baseline.py                 # Approach A runner (direct LLM)
 │   ├── semantic_cache.py           # Approach B runner (proposed semantic cache)
 │   ├── benchmark.py                # Matched A-vs-B runner + direct Azure Blob sync
@@ -88,7 +90,7 @@ pip install -r requirements.txt
 # 2. Run the automated unit & API integration test suite
 pytest -v
 
-# 3. Regenerate the reproducible validation (60) and held-out test (120) datasets
+# 3. Build the datasets from Quora Question Pairs (GLUE QQP; downloads a 3.7 MB parquet, seed 489)
 python3 -m experiments.build_datasets
 
 # 4. Run the FastAPI service locally (configure .env from .env.example first)

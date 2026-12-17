@@ -195,6 +195,54 @@ def analyze_run(name: str, run_dir: Path, infra_usd_per_hour: float | None) -> d
          if p.get("category") == "paraphrase" and resp(p)["cache_hit"]),
     )
 
+    # Live-demo candidates: the clearest correct paraphrase hit and the clearest correct hard-negative miss,
+    # each with the seed question that must be sent first (pairs come from the dataset's `source` field).
+    seed_by_source: dict[str, str] = {}
+    for _, p in paired:
+        src = str(p.get("source", ""))
+        if p.get("category") == "canonical_seed" and "idx=" in src:
+            seed_by_source[src.split("idx=")[1].split()[0]] = p["query"]
+
+    def _seed_for(p: dict[str, Any]) -> str | None:
+        src = str(p.get("source", ""))
+        return seed_by_source.get(src.split("idx=")[1].split()[0]) if "idx=" in src else None
+
+    run_taus = [float(resp(p)["threshold_used"]) for _, p in paired if resp(p).get("threshold_used") is not None]
+    run_tau = run_taus[0] if run_taus else None
+    margin = 0.05  # keep live-demo examples well clear of tau so they behave the same on stage
+
+    def sim(p: dict[str, Any]) -> float:
+        return float(resp(p).get("similarity_score") or 0.0)
+
+    correct_hits = [
+        p for _, p in paired
+        if p.get("category") == "paraphrase" and resp(p)["cache_hit"]
+        and str((resp(p).get("matched_metadata") or {}).get("intent_id", "")) == str(p["intent_id"])
+        and _seed_for(p)
+    ]
+    clean_misses = [
+        p for _, p in paired
+        if p.get("category") == "hard_negative_near_miss" and not resp(p)["cache_hit"]
+        and resp(p).get("similarity_score") is not None and _seed_for(p)
+    ]
+    if run_tau is not None:
+        safe_hits = [p for p in correct_hits if sim(p) >= run_tau + margin]
+        safe_misses = [p for p in clean_misses if sim(p) <= run_tau - margin]
+    else:
+        safe_hits, safe_misses = correct_hits, clean_misses
+    # Most convincing yet safe: the least-similar paraphrase that still hits with margin,
+    # and the most-similar near-miss that still misses with margin.
+    demo_hit = min(safe_hits, key=sim, default=max(correct_hits, key=sim, default=None))
+    demo_neg = max(safe_misses, key=sim, default=min(clean_misses, key=sim, default=None))
+    demo = {
+        "paraphrase_seed": _seed_for(demo_hit) if demo_hit else None,
+        "paraphrase": demo_hit["query"] if demo_hit else None,
+        "paraphrase_similarity": float(resp(demo_hit).get("similarity_score") or 0) if demo_hit else None,
+        "hard_negative_seed": _seed_for(demo_neg) if demo_neg else None,
+        "hard_negative": demo_neg["query"] if demo_neg else None,
+        "hard_negative_similarity": float(resp(demo_neg).get("similarity_score") or 0) if demo_neg else None,
+    }
+
     thresholds = {resp(p).get("threshold_used") for _, p in paired if resp(p).get("threshold_used") is not None}
     infra_be_rph = (infra_usd_per_hour / savings_per_req) if infra_usd_per_hour and savings_per_req > 0 else None
 
@@ -235,6 +283,7 @@ def analyze_run(name: str, run_dir: Path, infra_usd_per_hour: float | None) -> d
         "categories": categories,
         "hard_negatives": hard_negs,
         "paraphrase_hit_similarities": paraphrase_hits,
+        "demo": demo,
     }
 
 
@@ -395,6 +444,25 @@ def render_markdown(runs: list[dict[str, Any]]) -> str:
             out.append(f"| {h['query_id']}: {q} | {h['similarity']:.3f} | {margin} | {outcome} |")
         out.append("")
 
+    # Live-demo candidates (first run only = the calibrated one)
+    d = runs[0].get("demo") or {}
+    if d.get("paraphrase") and d.get("paraphrase_seed"):
+        out.append(f"## Live-demo candidates - {runs[0]['name']} (tau={runs[0]['threshold']})")
+        out.append("")
+        out.append("Taken from measured results, so the demo matches the reported numbers. Send each seed first, "
+                   "then the follow-up, in a fresh `tenant_id`.")
+        out.append("")
+        out.append(f"1. **Paraphrase hit** (similarity {d['paraphrase_similarity']:.3f}, "
+                   "the least-similar correct hit that still cleared tau by at least 0.05):")
+        out.append(f"   - seed: `{d['paraphrase_seed']}`")
+        out.append(f"   - paraphrase: `{d['paraphrase']}`")
+        if d.get("hard_negative") and d.get("hard_negative_seed"):
+            out.append(f"2. **Hard negative correctly missed** (best similarity {d['hard_negative_similarity']:.3f}, "
+                       "the closest labelled near-miss that still stayed at least 0.05 below tau):")
+            out.append(f"   - seed: `{d['hard_negative_seed']}`")
+            out.append(f"   - near-miss: `{d['hard_negative']}`")
+        out.append("")
+
     # Repeated runs
     groups: dict[str, list[dict[str, Any]]] = {}
     for r in runs:
@@ -440,6 +508,11 @@ def main() -> None:
     out_path.write_text(md, encoding="utf-8")
     print(md)
     print(f"\n-> {out_path}")
+    if runs[0].get("demo", {}).get("paraphrase"):
+        demo_path = out_path.parent / "demo_candidates.json"
+        demo_path.write_text(json.dumps({"run": runs[0]["name"], "threshold": runs[0]["threshold"], **runs[0]["demo"]},
+                                        indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"-> {demo_path}")
     cal_path = Path(args.calibration)
     if cal_path.is_file():
         png = plot_calibration_sweep(cal_path, out_path.parent / "calibration_sweep.png")
