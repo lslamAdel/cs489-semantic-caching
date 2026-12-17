@@ -1,0 +1,95 @@
+{
+  "query_count": 120,
+  "cacheable_query_count": 108,
+  "baseline": {
+    "mean_latency_ms": 2462.45,
+    "p50_latency_ms": 2249.18,
+    "p95_latency_ms": 5814.86,
+    "cache_hit_rate_pct": 0.0,
+    "llm_requests": 120,
+    "avoided_llm_requests": 0,
+    "avoided_llm_requests_pct": 0.0,
+    "prompt_tokens": 6072,
+    "completion_tokens": 25071,
+    "embedding_tokens": 0,
+    "estimated_api_cost_usd": 0.0425424,
+    "estimated_cost_savings_usd": 0.0,
+    "estimated_cost_savings_pct": 0.0,
+    "semantic_equivalence_accuracy_pct": 100.0,
+    "mean_token_f1_vs_baseline": 1.0,
+    "incorrect_cache_hit_rate_pct": 0.0
+  },
+  "proposed": {
+    "mean_latency_ms": 1957.42,
+    "p50_latency_ms": 1780.5,
+    "p95_latency_ms": 6715.55,
+    "hit_only_mean_latency_ms": 195.64,
+    "miss_only_mean_latency_ms": 2805.68,
+    "cache_hits": 39,
+    "correct_cache_hits": 39,
+    "incorrect_cache_hits": 0,
+    "cache_bypassed": 12,
+    "cache_hit_rate_pct": 32.5,
+    "cacheable_only_hit_rate_pct": 36.11,
+    "llm_requests": 81,
+    "avoided_llm_requests": 39,
+    "avoided_llm_requests_pct": 32.5,
+    "prompt_tokens": 4075,
+    "completion_tokens": 16485,
+    "embedding_tokens": 2048,
+    "embedding_cost_usd": 4.1e-05,
+    "estimated_api_cost_usd": 0.028047,
+    "estimated_cost_savings_usd": 0.0144954,
+    "estimated_cost_savings_pct": 34.07,
+    "semantic_equivalence_accuracy_pct": 100.0,
+    "mean_token_f1_vs_baseline": 0.7696,
+    "hit_only_token_f1_vs_baseline": 0.6588,
+    "incorrect_cache_hit_rate_pct": 0.0,
+    "false_positive_rate_all_queries_pct": 0.0,
+    "mean_latency_reduction_pct": 20.51
+  },
+  "category_breakdown": {
+    "canonical_seed": {
+      "total": 24,
+      "hits": 0,
+      "correct_hits": 0,
+      "incorrect_hits": 0,
+      "bypassed": 0
+    },
+    "paraphrase": {
+      "total": 32,
+      "hits": 19,
+      "correct_hits": 19,
+      "incorrect_hits": 0,
+      "bypassed": 0
+    },
+    "hard_negative_near_miss": {
+      "total": 20,
+      "hits": 0,
+      "correct_hits": 0,
+      "incorrect_hits": 0,
+      "bypassed": 0
+    },
+    "exact_repeat": {
+      "total": 20,
+      "hits": 20,
+      "correct_hits": 20,
+      "incorrect_hits": 0,
+      "bypassed": 0
+    },
+    "unrelated": {
+      "total": 12,
+      "hits": 0,
+      "correct_hits": 0,
+      "incorrect_hits": 0,
+      "bypassed": 0
+    },
+    "non_cacheable": {
+      "total": 12,
+      "hits": 0,
+      "correct_hits": 0,
+      "incorrect_hits": 0,
+      "bypassed": 12
+    }
+  }
+}

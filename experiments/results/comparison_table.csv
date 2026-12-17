@@ -1,0 +1,11 @@
+Metric #,Evaluation Metric,Type,Approach A (Baseline),Approach B (Semantic Cache),Delta / Improvement
+1,Average Response Latency (ms),Measured,2462.45 ms,1957.42 ms (Hits: 195.64 ms),-20.51%
+2,Median (P50) Response Latency (ms),Measured,2249.18 ms,1780.50 ms,-468.68 ms
+3,P95 Tail Response Latency (ms),Measured,5814.86 ms,6715.55 ms,+900.69 ms
+4,Semantic Cache Hit Rate (%),Measured,0.00%,32.50% (39/120 all; 36.11% eligible),+32.50 pp
+5,Avoided LLM Requests (# and %),Measured,0 / 120 (0.00%),39 / 120 (32.50%),-32.50% LLM calls
+6,Token Consumption (Input / Output / Embed),Measured,"In: 6,072 | Out: 25,071 | Emb: 0","In: 4,075 | Out: 16,485 | Emb: 2,048","Saved 10,583 LLM tokens"
+7,Estimated Total API Cost (USD),Calculated (Retail Rate),$0.042542,$0.028047 (incl. $0.000041 emb),-$0.014495
+8,Estimated Net Cost Savings (USD & %),Calculated (Net of Embed),$0.000000 (0.00%),$0.014495 (34.07%),34.07% net savings
+9,Response Quality / Equivalence Accuracy,Measured,100.00% (Token F1: 1.000),100.00% (Overall F1: 0.770; Hit F1: 0.659),+0.00 pp
+10,Incorrect Cache-Hit Rate (False Positives),Measured,0.00%,0.00% (0/39 hits; 0.00% all),0 false hits
