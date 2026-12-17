@@ -4,7 +4,7 @@
 #
 #   export LB_URL="http://<LOAD_BALANCER_IP>"
 #   ./scripts/autoscale_demo.sh traffic   # real semantic-cache traffic, temporarily lowered CPU thresholds
-#   ./scripts/autoscale_demo.sh stress    # synthetic CPU burn on instance 0, production thresholds (60/25)
+#   ./scripts/autoscale_demo.sh stress    # synthetic CPU burn on the first instance, production thresholds (60/25)
 #   ./scripts/autoscale_demo.sh restore   # put production thresholds (60% out / 25% in) back
 #   ./scripts/autoscale_demo.sh status    # show instances, zones, CPU and autoscale history
 #
@@ -104,8 +104,10 @@ case "${MODE}" in
     ;;
   stress)
     set_rules "${PROD_SCALE_OUT_CPU}" "${PROD_SCALE_IN_CPU}"
-    echo "[stress] Burning both vCPUs on instance 0 for ${DURATION}s (synthetic load - label it as such in the report)"
-    az vmss run-command invoke -g "${RESOURCE_GROUP}" -n "${VMSS_NAME}" --instance-id 0 \
+    INSTANCE_ID="$(az vmss list-instances -g "${RESOURCE_GROUP}" -n "${VMSS_NAME}" --query "[0].instanceId" -o tsv)"
+    echo "[stress] Burning both vCPUs on instance ${INSTANCE_ID} for ${DURATION}s (synthetic load - label it as such in the report)"
+    echo "         Also fires 'alert-high-cpu' (CPU > 75% for 5 min) -> B7 alert evidence + email to the action group."
+    az vmss run-command invoke -g "${RESOURCE_GROUP}" -n "${VMSS_NAME}" --instance-id "${INSTANCE_ID}" \
       --command-id RunShellScript \
       --scripts "nohup timeout ${DURATION} sh -c 'for i in 1 2; do (while :; do :; done) & done; wait' >/dev/null 2>&1 &" \
       -o none
