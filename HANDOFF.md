@@ -104,10 +104,11 @@ This burns CPU on the remaining VM at the production 60 % threshold: `alert-high
 In *Monitor → Dashboards*, create one and pin VMSS CPU, load-balancer health, and Application Insights request count and duration. In Application Insights → *Logs*, run `traces | where message has "Semantic" | take 20` and screenshot the result.
 
 ### Step 7 — B4: team accounts (so Shahd and Omar can verify and test)
+They join as **guest users** with their personal emails (no Azure subscription needed):
 ```bash
-./scripts/grant_team_access.sh <shahd_email> <omar_email>
+./scripts/grant_team_access.sh --invite <shahd_personal_email> <omar_personal_email>
 ```
-This gives them Reader on the resource group, Virtual Machine Contributor on the scale set (start/stop VMs), Cognitive Services OpenAI User (to run calibration) and Storage Blob Data Contributor (datasets and results). If the script says an email isn't in your directory, invite that person as a guest first (*Microsoft Entra ID → Users → New user → Invite external user*) and run it again. Send them `docs/team_guide.md`. Screenshot the role table the script prints (B4). After grading: `./scripts/grant_team_access.sh --revoke ...`.
+This gives them Reader on the resource group, Virtual Machine Contributor on the scale set (start/stop VMs), Cognitive Services OpenAI User (to run calibration) and Storage Blob Data Contributor (datasets and results). The script sends the invitation emails and assigns the roles at once; their access starts when they accept. If the invitation is refused (directory policy), invite them in *Microsoft Entra ID → Users → New user → Invite external user* and run the script again without `--invite`. Send them `docs/team_guide.md`. Screenshot the role table the script prints (B4). After grading: `./scripts/grant_team_access.sh --revoke ...`.
 
 ### Step 8 — Remaining screenshots (Section 4), then `./scripts/cleanup_azure.sh stop`
 

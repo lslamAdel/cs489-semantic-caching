@@ -9,11 +9,15 @@ Islam's subscription hosts the project (`rg-cs489-semcache`, Sweden Central). Yo
 | Run calibration and benchmarks against the live API | Change the Azure OpenAI deployments |
 | Read datasets and upload results to Blob Storage | Access Redis directly (go through the API) |
 
-## 1. Sign in
+## 1. Sign in (personal email, no Azure subscription needed)
 
-1. Accept the invitation email if you got one (guest accounts only).
-2. Open <https://portal.azure.com>, click your profile (top right) → **Switch directory**, and pick the directory that holds Islam's subscription.
-3. Search for **Resource groups** → `rg-cs489-semcache`. You should see every resource listed in `docs/architecture.md`.
+You are a **guest user** in Islam's Azure directory, invited with your personal email. You don't need your own Azure subscription or credit.
+
+1. Open the invitation email from Microsoft ("... invited you to access applications within their organization") and click **Accept invitation**. Sign in with that same personal email:
+   - Outlook / Hotmail / Live address: use your Microsoft account password.
+   - Gmail or another address: follow the prompts; Microsoft emails you a one-time code or asks you to create a free Microsoft account for that address.
+2. Open <https://portal.azure.com>. Click your profile (top right) → **Switch directory**, and pick **Islam's directory** (not your own "Default Directory").
+3. Search for **Resource groups** → `rg-cs489-semcache`. You should see every resource listed in `docs/architecture.md`. If the list is empty, wait 5 minutes (role assignments take a moment) and refresh.
 
 ## 2. Open Cloud Shell (no storage needed)
 

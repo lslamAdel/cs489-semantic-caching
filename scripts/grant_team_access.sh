@@ -2,7 +2,8 @@
 # ==============================================================================
 # Give team members least-privilege access to verify and test the deployment (Rubric B4).
 #
-#   ./scripts/grant_team_access.sh shahd@msa.edu.eg omar@msa.edu.eg          # grant
+#   ./scripts/grant_team_access.sh --invite shahd@gmail.com omar@outlook.com  # invite as guests + grant
+#   ./scripts/grant_team_access.sh shahd@msa.edu.eg omar@msa.edu.eg          # grant (already in directory)
 #   ./scripts/grant_team_access.sh --revoke shahd@msa.edu.eg omar@msa.edu.eg # remove after grading
 #   ./scripts/grant_team_access.sh <object-id> <object-id>   # if email lookup is blocked: each member runs
 #        az ad signed-in-user show --query id -o tsv   (in the same directory) and sends you the result
@@ -18,7 +19,15 @@ set -euo pipefail
 
 RESOURCE_GROUP="${RESOURCE_GROUP:-rg-cs489-semcache}"
 MODE="grant"
-if [[ "${1:-}" == "--revoke" ]]; then MODE="revoke"; shift; fi
+INVITE="false"
+while [[ "${1:-}" == --* ]]; do
+  case "$1" in
+    --revoke) MODE="revoke" ;;
+    --invite) INVITE="true" ;;
+    *) echo "Unknown option $1" >&2; exit 1 ;;
+  esac
+  shift
+done
 if [[ $# -lt 1 ]]; then
   echo "Usage: $0 [--revoke] <email-or-object-id> [<email-or-object-id> ...]" >&2
   exit 1
@@ -51,9 +60,31 @@ find_user() {
   echo "${oid}"
 }
 
+invite_guest() {
+  # Microsoft Graph B2B invitation: creates the guest user now (role assignments can be made at once)
+  # and emails them a link; access starts when they accept it.
+  local email="$1" body out
+  body="$(printf '{"invitedUserEmailAddress":"%s","inviteRedirectUrl":"https://portal.azure.com","sendInvitationMessage":true}' "${email}")"
+  if out="$(az rest --method post --url "https://graph.microsoft.com/v1.0/invitations" --body "${body}" \
+              --headers "Content-Type=application/json" --query "invitedUser.id" -o tsv 2>&1)" && [[ -n "${out}" ]]; then
+    echo "${out}"
+  else
+    echo "[invite failed] ${email}: ${out}" >&2
+    return 1
+  fi
+}
+
 MISSING=()
 for EMAIL in "$@"; do
   OID="$(find_user "${EMAIL}")"
+  if [[ -z "${OID}" && "${INVITE}" == "true" && "${MODE}" == "grant" ]]; then
+    if OID="$(invite_guest "${EMAIL}")"; then
+      echo "[invite] ${EMAIL}: guest invitation sent (they must accept the email before signing in)"
+      sleep "${INVITE_WAIT:-15}"   # let the new guest object replicate before assigning roles
+    else
+      OID=""
+    fi
+  fi
   if [[ -z "${OID}" ]]; then
     MISSING+=("${EMAIL}")
     echo "[skip] ${EMAIL}: not found in this directory (see guest invite steps below)"
@@ -85,11 +116,11 @@ done
 if (( ${#MISSING[@]} > 0 )); then
   cat <<EOF
 
-Not found in your directory: ${MISSING[*]}
-Invite them as guests first, then run this script again:
-  Azure Portal -> Microsoft Entra ID -> Users -> New user -> Invite external user
-  (they accept the email invitation; if your university blocks guest invites, ask IT or use their
-   university accounts in the same tenant instead)
+Not added: ${MISSING[*]}
+- If you didn't use --invite: run again with --invite to send them guest invitations.
+- If the invitation failed with "Authorization_RequestDenied" / "not allowed": your directory only lets
+  admins invite guests. Try Portal -> Microsoft Entra ID -> Users -> New user -> Invite external user;
+  if that is blocked too, ask the directory admin (university IT) to invite them.
 EOF
 fi
 

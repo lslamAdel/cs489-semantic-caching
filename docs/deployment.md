@@ -28,9 +28,8 @@ Ensure all three team members have individual accounts in the subscription/Resou
 # Least-privilege access so teammates can verify and test (see docs/team_guide.md):
 #   Reader (resource group), Virtual Machine Contributor (scale set),
 #   Cognitive Services OpenAI User (Azure OpenAI), Storage Blob Data Contributor (storage account).
-# Teammates in the same university tenant are found by email; others must be invited as guests first
-# (Portal -> Microsoft Entra ID -> Users -> New user -> Invite external user).
-./scripts/grant_team_access.sh <shahd_email> <omar_email>
+# Teammates join as guest users with their personal emails (--invite sends the Microsoft invitation).
+./scripts/grant_team_access.sh --invite <shahd_personal_email> <omar_personal_email>
 # After grading:  ./scripts/grant_team_access.sh --revoke <shahd_email> <omar_email>
 
 # Export verifiable RBAC evidence table for the report:
