@@ -4,6 +4,8 @@
 #
 #   ./scripts/grant_team_access.sh shahd@msa.edu.eg omar@msa.edu.eg          # grant
 #   ./scripts/grant_team_access.sh --revoke shahd@msa.edu.eg omar@msa.edu.eg # remove after grading
+#   ./scripts/grant_team_access.sh <object-id> <object-id>   # if email lookup is blocked: each member runs
+#        az ad signed-in-user show --query id -o tsv   (in the same directory) and sends you the result
 #
 # Roles (each on the narrowest scope that works):
 #   Reader                              resource group     see every resource, metric, alert and log
@@ -18,7 +20,7 @@ RESOURCE_GROUP="${RESOURCE_GROUP:-rg-cs489-semcache}"
 MODE="grant"
 if [[ "${1:-}" == "--revoke" ]]; then MODE="revoke"; shift; fi
 if [[ $# -lt 1 ]]; then
-  echo "Usage: $0 [--revoke] <email> [<email> ...]" >&2
+  echo "Usage: $0 [--revoke] <email-or-object-id> [<email-or-object-id> ...]" >&2
   exit 1
 fi
 
@@ -36,6 +38,10 @@ ROLES=(
 
 find_user() {
   local email="$1" oid=""
+  # An object ID (GUID) needs no directory lookup: works even when students can't search the directory.
+  if [[ "${email}" =~ ^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$ ]]; then
+    echo "${email}"; return
+  fi
   # Same university tenant: the email is usually the user principal name.
   oid="$(az ad user show --id "${email}" --query id -o tsv 2>/dev/null || true)"
   # Guest accounts: match on the mail attribute instead.
