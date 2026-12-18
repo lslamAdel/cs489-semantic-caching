@@ -101,54 +101,141 @@ uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
 
 ---
 
-## 4. Azure Deployment & Reproducible Experiment Commands
+## 4. Results (measured on Azure, 18 Dec 2026)
 
-See [`docs/deployment.md`](docs/deployment.md) for detailed prerequisites and Portal evidence checklists.
+Dataset: **Quora Question Pairs** from the GLUE benchmark (Wang et al., ICLR 2019), labelled validation split.
+Calibration on 200 pairs (400 queries); test on 120 disjoint pairs (240 queries; 1 pair removed because Azure
+OpenAI's content filter refused a question, see `experiments/results/excluded_queries.json`).
+Calibrated threshold **τ\* = 0.92** (≤ 5 % wrong cache hits on the calibration split).
+
+| | No cache | Fixed τ = 0.86 (hand-picked) | **Calibrated τ\* = 0.92 (ours)** |
+|---|---|---|---|
+| Answers served from cache | – | 26 / 238 (10.9 %) | 12 / 238 (5.0 %) |
+| Wrong cache answers on the 60 labelled near-miss questions | – | 4 | **1** |
+| Token cost change [95 % CI] | – | −12.0 % [−17.3, −7.2] | −5.6 % [−9.6, −1.9] |
+| Mean latency change [95 % CI] | 2.7 s per request | −4.5 % [−16.5, +9.1] | +2.3 % [−11.4, +17.8] |
+
+Full analysis: [`experiments/results/analysis.md`](experiments/results/analysis.md) · charts:
+`calibration_sweep.png`, `breakeven_hit_rate.png`, `latency_comparison.png`, `cost_savings_comparison.png`,
+`api_calls_and_hit_rate.png`, `quality_and_error_analysis.png` (in `experiments/results/`; fixed-threshold run in
+`experiments/results/static_tau086/`). The first runs on a hand-written question set are kept in
+`experiments/results/archive_synthetic_dataset/`.
+
+---
+
+## 5. Azure Configuration (what is deployed)
+
+Everything below is created by one Bicep template, [`infrastructure/main.bicep`](infrastructure/main.bicep),
+through [`scripts/deploy_azure.sh`](scripts/deploy_azure.sh). Diagram: [`docs/architecture.drawio`](docs/architecture.drawio).
+
+| Setting | Value |
+|---|---|
+| Subscription / region | Azure for Students · **Sweden Central** (`swedencentral`) · resource group `rg-cs489-semcache` |
+| Network | VNet `10.48.0.0/16`: `snet-public-admin` 10.48.1.0/24 (SSH only from the team's /32), `snet-private-app` 10.48.2.0/24 (VMs, no public IPs, NSG allows port 8000 from the load balancer only), `snet-private-data` 10.48.3.0/24 (reserved). Outbound via NAT Gateway; service endpoints for Storage and Cognitive Services |
+| Compute | VM Scale Set, `Standard_E2as_v5` (2 vCPU, 16 GiB), Ubuntu 24.04 LTS, SSH key only, `infrastructure/cloud-init.yaml`, 32 GiB Standard SSD, zones 1 and 2, autoscale 1–2 instances (out above 60 % CPU, in below 25 %) |
+| Load balancer | Standard, public IP `4.225.74.109`, TCP 80 → 8000, health probe `GET /health` |
+| LLM | Azure OpenAI S0: `gpt-4.1-mini` (2025-04-14) and `text-embedding-3-small`, GlobalStandard, 20K TPM each |
+| Cache | Azure Managed Redis `Balanced_B0`, RediSearch HNSW cosine index, TLS port 10000, Entra ID auth (access keys disabled) |
+| Storage | Storage account (Standard_LRS, Hot): containers `raw`, `processed`, `results`; versioning on; public blob access off; TLS 1.2 |
+| Identity & access | User-assigned managed identity on every VM with Storage Blob Data Contributor, Cognitive Services OpenAI User, Monitoring Metrics Publisher and a Redis access policy. No keys or passwords in code or config. Team members are Entra ID users with least-privilege roles (`scripts/grant_team_access.sh`) |
+| Monitoring | Log Analytics workspace, Application Insights (app logs), alerts `alert-high-cpu` and `alert-lb-health` emailing an action group |
+
+Why these choices (and what failed first: B-series VM sizes unavailable, gpt-5-mini without quota): see
+[`docs/architecture.md`](docs/architecture.md) and [`HANDOFF.md`](HANDOFF.md) section 2.
+
+---
+
+## 6. Reproducing the Results
+
+### 6.1 Without Azure (about 2 minutes) — regenerate every table and chart from the committed raw records
+
+Each benchmark request is saved as one JSON line (`baseline_results.jsonl`, `semantic_cache_results.jsonl`).
+These commands rebuild all tables and charts from them; the numbers are identical to the committed ones.
 
 ```bash
-# 1. Deploy full Azure Bicep stack & upload datasets to Azure Blob Storage
-export AZURE_LOCATION="swedencentral"
-export REPO_GIT_URL="https://github.com/<your-org>/semantic-caching-project.git"
-export ALERT_EMAIL="<your-email>"
-./scripts/deploy_azure.sh
+pip install -r requirements.txt
+# comparison tables + 4 charts, calibrated run and fixed-threshold run
+python3 -m experiments.evaluation --output-dir /tmp/rerun/calibrated
+python3 -m experiments.evaluation --baseline experiments/results/static_tau086/baseline_results.jsonl \
+  --proposed experiments/results/static_tau086/semantic_cache_results.jsonl --output-dir /tmp/rerun/static
+# three-way analysis with confidence intervals, break-even and threshold-sweep charts
+python3 -m experiments.analyze_results --run calibrated=experiments/results \
+  --run static_0.86=experiments/results/static_tau086 --out /tmp/rerun/analysis.md
+```
 
-# 2. Calibrate similarity threshold tau* on validation split (avoids test-set tuning)
+### 6.2 Rebuild the dataset (deterministic)
+
+```bash
+python3 -m experiments.build_datasets          # downloads GLUE QQP (3.7 MB), seed 489
+```
+Produces the same `data/processed/*.json`; `data/raw/qqp_sample_pairs.json` records the source file's SHA-256 so
+you can confirm it is the same data.
+
+### 6.3 Full rerun on Azure (about 1.5 hours, under $1 of tokens)
+
+Run from Azure Cloud Shell (Bash) at the repository root. The deploying account needs Owner (or Contributor +
+User Access Administrator) on the subscription; to only rerun experiments on an existing deployment, the roles
+given by `scripts/grant_team_access.sh` are enough.
+
+```bash
+# 1. Deploy the whole stack (defaults: swedencentral, gpt-4.1-mini, Standard_E2as_v5)
+./scripts/deploy_azure.sh                      # prints the Load Balancer URL at the end
+export LB_URL="http://<LOAD_BALANCER_IP>"
+export AZURE_OPENAI_ENDPOINT="https://<your-aoai-name>.openai.azure.com/"
+export AZURE_OPENAI_CHAT_DEPLOYMENT="gpt-4.1-mini"
+export AZURE_STORAGE_ACCOUNT_URL="https://<your-storage-name>.blob.core.windows.net/"
+
+# 2. Dataset -> Blob raw/ and processed/
+python3 -m experiments.build_datasets --upload-to-blob
+
+# 3. Calibrate tau* on the validation split (prints the sweep; writes calibration_report.json)
 python3 -m experiments.calibrate_threshold --from-blob
 
-# 3. Execute controlled Approach A (Baseline) vs Approach B (Semantic Cache) benchmark
-#    against the live Azure Load Balancer endpoint and sync all artifacts to Blob `results/`
-python3 -m experiments.benchmark \
-  --api-url "http://<AZURE_LB_PUBLIC_IP>" \
-  --from-blob \
-  --upload-to-blob
+# 4. No cache vs calibrated cache on the test split (uploads to Blob results/)
+python3 -m experiments.benchmark --api-url "$LB_URL" --from-blob --upload-to-blob
 
-# 4. Regenerate tables and 4 PNG comparison charts at any time from raw JSONL logs
-python3 -m experiments.evaluation \
-  --baseline experiments/results/baseline_results.jsonl \
-  --proposed experiments/results/semantic_cache_results.jsonl \
-  --calibration experiments/results/calibration_report.json
+# 5. No cache vs fixed tau = 0.86
+python3 -m experiments.benchmark --api-url "$LB_URL" --threshold 0.86 \
+  --output-dir experiments/results/static_tau086 --from-blob
 
-# 5. Demonstrate Multi-AZ Load Balancing & VMSS Autoscaling under concurrent load
-python3 scripts/load_test.py --api-url "http://<AZURE_LB_PUBLIC_IP>" --concurrency 20 --requests 300
+# 6. Analysis, charts and live-demo examples
+python3 -m experiments.analyze_results --run calibrated=experiments/results \
+  --run static_0.86=experiments/results/static_tau086
 
-# 6. Stop/deallocate VMSS when idle, or destroy Resource Group after grading
+# 7. Autoscale under load (B6) - see the script header; restore production thresholds afterwards
+./scripts/autoscale_demo.sh traffic && ./scripts/autoscale_demo.sh restore
+
+# 8. Stop the VMs when idle; delete everything after grading
 ./scripts/cleanup_azure.sh stop
 ./scripts/cleanup_azure.sh destroy
 ```
 
+| Result | Produced by | Output |
+|---|---|---|
+| Dataset (raw sample + query streams) | step 2 | `data/raw/qqp_sample_pairs.json`, `data/processed/*.json`, Blob `raw/`, `processed/` |
+| Threshold τ\* and sweep | step 3 | `experiments/results/calibration_report.json`, `calibration_sweep.png` (step 6) |
+| Calibrated vs no cache | step 4 | `experiments/results/*.jsonl`, `comparison_report.md`, 4 PNG charts, Blob `results/latest/` |
+| Fixed 0.86 vs no cache | step 5 | `experiments/results/static_tau086/` |
+| Three-way analysis, break-even, demo examples | step 6 | `analysis.md`, `breakeven_hit_rate.png`, `demo_candidates.json` |
+| Autoscale evidence | step 7 | console output + Portal *VMSS → Scaling → Run history* |
+
+**What will match exactly and what will vary.** The dataset (same seed and source file), τ\* and which questions
+are served from the cache depend only on the data and the embedding model, so they repeat. Latency and token
+counts depend on Azure OpenAI's response time and answer length, so a rerun gives slightly different milliseconds
+and cents; the confidence intervals in `analysis.md` show how large that run-to-run noise is. A question refused
+by Azure's content filter is excluded from both approaches and listed in `excluded_queries.json`.
+
 ---
 
-## 5. Transparent Implementation & Verification Status
+## 7. Implementation Status
 
-Per strict academic integrity and engineering reproducibility standards, no Azure deployment claims or experimental results are fabricated:
-
-| Component / Deliverable | Current Status | Verification Evidence |
+| Component | Status | Evidence |
 |---|---|---|
-| FastAPI backend (`main.py`, `/health`, `/api/v1/query`, `/api/v1/metrics`, `/api/v1/cache/invalidate`) | **Implemented & Tested locally** | Automated ASGI API test suite (`backend/tests/test_api_pipeline.py`) |
-| Safety guardrails (tenant/scope isolation, prompt-version isolation, PII/secret & time-sensitive bypass, log redaction) | **Implemented & Tested locally** | Automated unit tests (`backend/tests/test_guardrails.py`) |
-| Pluggable vector caches (`InMemorySemanticCache` LFU+TTL & `RedisSemanticCache` RediSearch HNSW + Entra ID) | **Implemented & Tested locally** | Automated cache & RediSearch protocol tests (`backend/tests/test_cache_backends.py`) |
-| Azure OpenAI (`DefaultAzureCredential`) & direct Azure Blob Storage SDK client (`raw/`, `processed/`, `results/`) | **Implemented & Tested locally** (via mock/DI) | Ready for live Azure execution once subscription credentials & region are supplied |
-| Stratified datasets (`60` validation + `120` held-out test queries across 5 required classes) & 10-metric evaluation/chart pipeline | **Implemented & Tested locally** | `data/processed/*.json` generated; `calibrate_threshold.py` & `evaluation.py` verified |
-| Declarative Azure Bicep IaC (`infrastructure/main.bicep`), `cloud-init.yaml`, `Dockerfile`, load test & cleanup scripts | **Implemented** | Ready to deploy via `./scripts/deploy_azure.sh` |
-| Live Azure VMSS + Managed Redis + Azure OpenAI deployment & real cloud benchmark results | **Pending Azure Testing** | Requires Azure subscription sign-in (`az login`), allowed region selection, and instructor Azure rubric confirmation |
-| Optional Bonus `C1` (ACR + Container Apps live deploy) & Bonus `C2` (Azure Functions cache-audit deploy) | **Not yet deployed** (`Dockerfile` implemented) | Scheduled only after core Azure stack (`A1–B7` + `C3`) is verified live |
+| FastAPI service: baseline and semantic-cache modes, guardrails, tenant isolation | Done, 11/11 tests pass | `backend/`, `backend/tests/` (`pytest -v`) |
+| Azure stack (VMSS in 2 zones, load balancer, VNet/NSGs/NAT, Managed Redis, Azure OpenAI, Blob, Monitor, managed identity) | **Deployed and running** in Sweden Central | `infrastructure/main.bicep`, Portal screenshots in the report |
+| Dataset (GLUE QQP) in Blob Storage | Done | `data/`, Blob `raw/` and `processed/` |
+| Calibration + three-way benchmark on Azure | Done (18 Dec 2026) | `experiments/results/` |
+| Autoscale under load across 2 zones | Done: scale-out 1 → 2, scale-in, 50/50 traffic split, 0 errors | `scripts/autoscale_demo.sh`, Portal run history |
+| Team access (one Entra user per member, least privilege) | Done | `scripts/grant_team_access.sh` |
+| Bonus C3 (infrastructure as code) | Done (Bicep) | `infrastructure/main.bicep`, Portal *Deployments* |
+| Bonus C1 (containers) / C2 (serverless) | Not done | `Dockerfile` only |
