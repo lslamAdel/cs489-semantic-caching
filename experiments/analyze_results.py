@@ -11,6 +11,8 @@ headline comparison table does not:
 * A per-category breakdown (exact repeat, paraphrase, hard negative, ...).
 * Optional: the request rate at which token savings pay for the cache's own infrastructure.
 * A threshold-sweep chart (`calibration_sweep.png`) from `calibration_report.json`.
+* A "when the cache pays off" chart (`breakeven_hit_rate.png`): latency and cost vs. hit rate, modelled
+  from the run's measured averages, with the measured hit rate and the latency break-even marked.
 * When several runs are given (e.g. no-cache vs. static tau=0.86 vs. calibrated tau*), a side-by-side table,
   plus mean +/- std across repeated runs that used the same threshold.
 
@@ -276,6 +278,7 @@ def analyze_run(name: str, run_dir: Path, infra_usd_per_hour: float | None) -> d
         "base_cost_usd": sum(base_cost),
         "prop_cost_usd": sum(prop_cost),
         "savings_per_1k_usd": savings_per_req * 1000.0,
+        "embedding_cost_per_req_usd": emb_cost_per_req,
         "breakeven_hit_rate_latency_pct": be_latency * 100.0,
         "breakeven_hit_rate_cost_pct": be_cost * 100.0,
         "infra_usd_per_hour": infra_usd_per_hour,
@@ -339,6 +342,71 @@ def plot_calibration_sweep(calibration_path: Path, out_png: Path) -> Path | None
         ax.spines[side].set_color(grid)
     ax.tick_params(colors=ink2, labelsize=9)
     ax.legend(loc="upper right", bbox_to_anchor=(0.97, 0.88), frameon=False, fontsize=9, labelcolor=ink)
+    fig.tight_layout()
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_png, facecolor="white")
+    plt.close(fig)
+    return out_png
+
+
+# ----------------------------------------------------------------------------- break-even chart
+def plot_breakeven(run: dict[str, Any], out_png: Path) -> Path | None:
+    """Expected mean latency and token cost vs. hit rate, from this run's measured averages (static PNG).
+
+    latency(h) = h * H + (1 - h) * (L + O)     cost(h) = (1 - h) * C + e
+    H = mean hit latency, L = mean baseline latency, O = mean added overhead per miss,
+    C = mean LLM cost per baseline request, e = mean embedding cost per request.
+    """
+    try:
+        import matplotlib
+
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ImportError:
+        return None
+    big_l, big_h, over = run["base_mean_ms"], run["hit_mean_ms"], run["miss_overhead_ms"]
+    if any(math.isnan(x) for x in (big_l, big_h, over)):
+        return None
+    c_llm = run["base_cost_usd"] / run["n"] * 1000.0          # $ per 1,000 requests without cache
+    e_emb = run["embedding_cost_per_req_usd"] * 1000.0
+    hs = [i / 100 for i in range(61)]
+    lat = [h * big_h + (1 - h) * (big_l + over) for h in hs]
+    cost = [(1 - h) * c_llm + e_emb for h in hs]
+    h_obs = run["hit_rate_pct"] / 100
+    h_be = run["breakeven_hit_rate_latency_pct"] / 100
+
+    blue, ink, ink2, grid = "#257de0", "#191919", "#666666", "#e6e6e6"
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2), dpi=150)
+    fig.patch.set_facecolor("white")
+    panels = [
+        (axes[0], lat, big_l, "Mean latency per request (ms)", "No cache", f"{big_l:,.0f} ms"),
+        (axes[1], cost, c_llm, "Token cost per 1,000 requests (USD)", "No cache", f"${c_llm:.3f}"),
+    ]
+    for ax, ys, base, title, base_label, base_txt in panels:
+        ax.plot([h * 100 for h in hs], ys, color=blue, linewidth=2, solid_capstyle="round")
+        ax.axhline(base, color=ink2, linewidth=1, linestyle=(0, (4, 3)))
+        ax.text(60, base, f"  {base_label} ({base_txt})", color=ink2, fontsize=8.5, va="bottom", ha="right")
+        y_obs = ys[min(range(len(hs)), key=lambda i: abs(hs[i] - h_obs))]
+        ax.plot([h_obs * 100], [y_obs], marker="o", markersize=8, color=blue, markeredgecolor="white",
+                markeredgewidth=2, zorder=5)
+        ax.annotate(f"measured: {h_obs * 100:.1f}% hits", xy=(h_obs * 100, y_obs), xytext=(6, -16),
+                    textcoords="offset points", color=ink, fontsize=8.5)
+        ax.set_title(title, color=ink, fontsize=10, loc="left")
+        ax.set_xlabel("Cache hit rate (%)", color=ink2, fontsize=9)
+        ax.set_xlim(0, 60)
+        ax.grid(axis="y", color=grid, linewidth=0.8)
+        ax.set_axisbelow(True)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        for side in ("left", "bottom"):
+            ax.spines[side].set_color(grid)
+        ax.tick_params(colors=ink2, labelsize=8.5)
+    if 0 < h_be < 0.6:
+        axes[0].axvline(h_be * 100, color=ink2, linewidth=1)
+        axes[0].text(h_be * 100, axes[0].get_ylim()[0], f" break-even {h_be * 100:.1f}% hits", color=ink2,
+                     fontsize=8.5, va="bottom")
+    fig.suptitle(f"When the semantic cache pays off - modelled from measured averages ({run['name']}, tau={run['threshold']})",
+                 color=ink, fontsize=10.5, x=0.01, ha="left")
     fig.tight_layout()
     out_png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_png, facecolor="white")
@@ -513,6 +581,9 @@ def main() -> None:
         demo_path.write_text(json.dumps({"run": runs[0]["name"], "threshold": runs[0]["threshold"], **runs[0]["demo"]},
                                         indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"-> {demo_path}")
+    be_png = plot_breakeven(runs[0], out_path.parent / "breakeven_hit_rate.png")
+    if be_png:
+        print(f"-> {be_png}")
     cal_path = Path(args.calibration)
     if cal_path.is_file():
         png = plot_calibration_sweep(cal_path, out_path.parent / "calibration_sweep.png")

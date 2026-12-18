@@ -92,7 +92,7 @@ git add data/ experiments/results/
 git commit -m "results: GLUE QQP calibration + calibrated vs static vs no-cache benchmarks"
 git push origin cs489-azure
 ```
-This writes `analysis.md`, `calibration_sweep.png` and `demo_candidates.json`. The demo (`docs/demo_script.md`) reads τ\* and its example questions from these files automatically.
+This writes `analysis.md`, `calibration_sweep.png`, `breakeven_hit_rate.png` (when the cache pays off) and `demo_candidates.json`. The demo (`docs/demo_script.md`) reads τ\* and its example questions from these files automatically.
 
 ### Step 5 — B7: alert firing (~15 min, can run while you take screenshots)
 ```bash
