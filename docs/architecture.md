@@ -4,12 +4,14 @@
 
 ## 1. Deployment Topology Diagram
 
+The report diagram is [`architecture.drawio`](architecture.drawio): open it in draw.io (app.diagrams.net), which uses draw.io's built-in Azure icons and the real deployed names, region (Sweden Central), zones and subnets. Export it with *File -> Export as -> PNG* for the report. The Mermaid sketch below shows the same topology.
+
 ```mermaid
 flowchart TB
     Client(["External Client / Benchmark Runner"])
     Admin(["Team Admin Workstation<br/>(Restricted /32 IPv4 Only)"])
 
-    subgraph RG["Resource Group: rg-cs489-semcache (Selected Azure Region)"]
+    subgraph RG["Resource Group: rg-cs489-semcache (Sweden Central - swedencentral)"]
         PIP_LB["Public IP: pip-lb (Standard, Zone-Redundant AZ 1 & 2)"]
         LB["Standard Azure Load Balancer: lb-semcache<br/>Rule: TCP 80 -> 8000 | Probe: HTTP GET /health:8000"]
 
