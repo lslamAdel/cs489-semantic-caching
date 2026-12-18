@@ -1,0 +1,10 @@
+{
+  "run": "calibrated",
+  "threshold": 0.92,
+  "paraphrase_seed": "How do I use Derma Gieo Serum?",
+  "paraphrase": "How do I apply Derma Gieo Serum?",
+  "paraphrase_similarity": 0.946347,
+  "hard_negative_seed": "What are Best PHP Frameworks of 2014?",
+  "hard_negative": "What will be the best PHP frameworks in 2016?",
+  "hard_negative_similarity": 0.88077
+}

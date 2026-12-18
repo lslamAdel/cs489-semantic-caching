@@ -1,0 +1,1940 @@
+{
+  "dataset_version": "cs489-semcache-qqp-v1",
+  "source": "GLUE QQP (Quora Question Pairs), labelled validation split",
+  "source_url": "https://huggingface.co/datasets/nyu-mll/glue/resolve/main/qqp/validation-00000-of-00001.parquet",
+  "source_file": "qqp_glue_validation.parquet",
+  "source_sha256": "efd86a539c412d74874ee451573d7bd142f56c47fe36de033b9f367d8bb0fa71",
+  "source_labelled_pairs": 40430,
+  "citation": "Wang, A., Singh, A., Michael, J., Hill, F., Levy, O., & Bowman, S. R. (2019). GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding. ICLR 2019. QQP data: Iyer, S., Dandekar, N., & Csernai, K. (2017). First Quora Dataset Release: Question Pairs.",
+  "sampling": {
+    "seed": 489,
+    "validation_pairs": 200,
+    "test_pairs": 120,
+    "balance": "50% duplicate / 50% not duplicate per split",
+    "filters": "15-220 characters per question, q1 != q2, no question reused across splits"
+  },
+  "validation_pairs": [
+    {
+      "source_idx": 15787,
+      "question1": "If a rat was sealed in a room with an temperature of 2 Kelvin (-456.07 F) for 1 minute, what would happen?",
+      "question2": "Who is your intellectual crush on Quora?",
+      "label": 0
+    },
+    {
+      "source_idx": 35240,
+      "question1": "What do you think about this song?",
+      "question2": "What do you think about this song? :-) x",
+      "label": 0
+    },
+    {
+      "source_idx": 33007,
+      "question1": "What was it like to be a Navy Seal during Vietnam?",
+      "question2": "What is it like to be a Navy SEAL?",
+      "label": 0
+    },
+    {
+      "source_idx": 38029,
+      "question1": "How do I get an AIR of 10,000 in the JEE Advanced?",
+      "question2": "How can I get AIR below 500 in Jee Advanced?",
+      "label": 0
+    },
+    {
+      "source_idx": 19905,
+      "question1": "How do I find the best alternative education program/group (homeschooled/unschool) in my area for a middle schooler?",
+      "question2": "What are the best areas to be by the best middle schools and high schools in San Diego?",
+      "label": 0
+    },
+    {
+      "source_idx": 19687,
+      "question1": "What's the coldest it's ever gotten in Palo Alto? Has it ever snowed?",
+      "question2": "Does Palo Alto still have Sol?",
+      "label": 0
+    },
+    {
+      "source_idx": 3950,
+      "question1": "How do I get coins on musical.ly?",
+      "question2": "How many ways can I get 1 head in 5 tosses of a coin?",
+      "label": 0
+    },
+    {
+      "source_idx": 28237,
+      "question1": "What are the best gifts to give a girlfriend in India?",
+      "question2": "What is the best gift I can give my mom?",
+      "label": 0
+    },
+    {
+      "source_idx": 29699,
+      "question1": "Is estrogen a lipid, carbohydrates, or protein?",
+      "question2": "What are carbohydrates and lipids?",
+      "label": 0
+    },
+    {
+      "source_idx": 5614,
+      "question1": "What happens when a narcissist gets sick?",
+      "question2": "What happens when you reject a narcissist?",
+      "label": 0
+    },
+    {
+      "source_idx": 28884,
+      "question1": "Who want to do business with China?",
+      "question2": "What is your review of Business in China?",
+      "label": 0
+    },
+    {
+      "source_idx": 32786,
+      "question1": "What is the best PDF to HTML converter?",
+      "question2": "What is the best HTML to PDF converter tool?",
+      "label": 0
+    },
+    {
+      "source_idx": 6539,
+      "question1": "Can narcissists ever love anyone and ever be truly happy?",
+      "question2": "Do narcissists ever wonder why they are rejected?",
+      "label": 0
+    },
+    {
+      "source_idx": 7997,
+      "question1": "How do you train your dog?",
+      "question2": "How can I train my dogs to be polite?",
+      "label": 0
+    },
+    {
+      "source_idx": 34845,
+      "question1": "How do I graduate high school early? I'm currently a 10th grader.",
+      "question2": "What is it like to graduate high school early?",
+      "label": 0
+    },
+    {
+      "source_idx": 5100,
+      "question1": "I have scored 410 marks in NEET 2016. Which private colleges should I apply for?",
+      "question2": "I have scored 460 marks in NEET 2016. Which private colleges should I apply for?",
+      "label": 0
+    },
+    {
+      "source_idx": 37065,
+      "question1": "How long is the average commercial break on television?",
+      "question2": "How can I stop commercials on television and Internet?",
+      "label": 0
+    },
+    {
+      "source_idx": 14414,
+      "question1": "How do I read/study with focus/concentration and avoid distractions/procrastination?",
+      "question2": "What are some tips to concentrate when reading or at work? I find my mind wanders and I know I am not being as productive as I should be.",
+      "label": 0
+    },
+    {
+      "source_idx": 33022,
+      "question1": "What does geometrical meaning of dot product means, it says it is the area of triangle whose sides are ||B|| and ||A||cos (theta)? It`s the same side!",
+      "question2": "How can I join in the Google Student Ambassador Program in India on 2016?",
+      "label": 0
+    },
+    {
+      "source_idx": 26700,
+      "question1": "I have started developing feelings for my female friend. How do I deal with it, without ruining my friendship?",
+      "question2": "I have developed feelings for a girl I am friends with and don't know if she likes me too, what should I do as I don't want to ruin our friendship?",
+      "label": 0
+    },
+    {
+      "source_idx": 23385,
+      "question1": "What is the best gadget for your phone?",
+      "question2": "Which is your best gadget?",
+      "label": 0
+    },
+    {
+      "source_idx": 37785,
+      "question1": "How clickbuzzer.com works?",
+      "question2": "How does babyhugz.com work?",
+      "label": 0
+    },
+    {
+      "source_idx": 10151,
+      "question1": "Which is a suitable solar panel installation provider in Taft, California CA?",
+      "question2": "What is a suitable solar panel installation provider in Lincoln, California CA?",
+      "label": 0
+    },
+    {
+      "source_idx": 33028,
+      "question1": "What are the best brands of toilets?",
+      "question2": "What are the best brands of tampons?",
+      "label": 0
+    },
+    {
+      "source_idx": 31178,
+      "question1": "How could Darth Maul kill Qui-Gon but yet be defeated by Obi-wan?",
+      "question2": "If The Italian Prime Minister loses the referendum and resigns as a consequence, will the opposition parties who wish to leave the EU be elected.?",
+      "label": 0
+    },
+    {
+      "source_idx": 39033,
+      "question1": "Can u provide me with daily news?",
+      "question2": "Why there is 15 leaves in 10rs fake coin instead of 10 leaves.?",
+      "label": 0
+    },
+    {
+      "source_idx": 38814,
+      "question1": "What is the difference between a microprocessor and a CPU?",
+      "question2": "What's the difference between a CPU and a GPU?",
+      "label": 0
+    },
+    {
+      "source_idx": 3445,
+      "question1": "What are some jokes?",
+      "question2": "What is the joke of the day?",
+      "label": 0
+    },
+    {
+      "source_idx": 30428,
+      "question1": "Is it okay to judge other people?",
+      "question2": "Why do judgemental people think that it is okay to judge?",
+      "label": 0
+    },
+    {
+      "source_idx": 40263,
+      "question1": "What do I do if my ex boyfriend has a new girlfriend but still wants to sleep with me?",
+      "question2": "Should I have dinner with my ex-girlfriend who cheated on me and on her new boyfriend with me?",
+      "label": 0
+    },
+    {
+      "source_idx": 26750,
+      "question1": "What is growth spurt?",
+      "question2": "Does everyone have a growth spurt? Why or why not?",
+      "label": 0
+    },
+    {
+      "source_idx": 25893,
+      "question1": "How is OTP secured if we lost both credit/debit card and mobile?",
+      "question2": "So I recently got a 'tap' credit/debit card from CIBC. The security on this bothers me. Can one disable it?",
+      "label": 0
+    },
+    {
+      "source_idx": 14239,
+      "question1": "When did humans start naming themselves? What's the history behind names? Do non-human species use names?",
+      "question2": "When in history did we start giving people names?",
+      "label": 1
+    },
+    {
+      "source_idx": 38434,
+      "question1": "What are the things that make Indians happy and proud?",
+      "question2": "What are the few things that make Indians happy?",
+      "label": 1
+    },
+    {
+      "source_idx": 3141,
+      "question1": "Did you have a good day today?",
+      "question2": "Did you have a good day today? Why or why not?",
+      "label": 1
+    },
+    {
+      "source_idx": 21494,
+      "question1": "What is the most daring thing you have done in your life?",
+      "question2": "Which is the most daring thing that you have ever done in your life?",
+      "label": 1
+    },
+    {
+      "source_idx": 38212,
+      "question1": "What material could I use to make a paper thin flexible touch screen phone?",
+      "question2": "What is the purpose of degrading lignin in paper making? Why is lignin not used as a material to make paper?",
+      "label": 0
+    },
+    {
+      "source_idx": 881,
+      "question1": "How do I decrypt Cerber 3 affected files in Windows 7?",
+      "question2": "How do I decrypt my files that are encrypted by RANSOMWARE (.CERBER FILES)?",
+      "label": 0
+    },
+    {
+      "source_idx": 6759,
+      "question1": "Where is the key to the safe in the Nuka-Cola factory in Fallout 3?",
+      "question2": "How do I get to Vault 34 in Fallout New Vegas?",
+      "label": 0
+    },
+    {
+      "source_idx": 2316,
+      "question1": "Which is the best available laptop for 50,000Rs?",
+      "question2": "Which is the best laptop to buy at price range 40-45000 rs?",
+      "label": 1
+    },
+    {
+      "source_idx": 28868,
+      "question1": "Why are some Windows 10 updates not eligible for uninstall?",
+      "question2": "My gf is 29, has $40k in debt, and makes $50k/year with little to no savings. Love aside, is marrying her an extremely poor financial decision?",
+      "label": 0
+    },
+    {
+      "source_idx": 34942,
+      "question1": "Where do I start in order to succeed in life?",
+      "question2": "How does one succeed at life?",
+      "label": 0
+    },
+    {
+      "source_idx": 6545,
+      "question1": "Is music like a language?",
+      "question2": "Is music really a language?",
+      "label": 1
+    },
+    {
+      "source_idx": 23945,
+      "question1": "How do you know you are in love with someone?",
+      "question2": "How will you come to know that you are in love?",
+      "label": 1
+    },
+    {
+      "source_idx": 27903,
+      "question1": "Why do we read fiction?",
+      "question2": "Why do you read works of fiction?",
+      "label": 0
+    },
+    {
+      "source_idx": 29886,
+      "question1": "How can I get rid of white dry spot on my face? It has affected my appearance",
+      "question2": "How do I get rid of white spots on canvas?",
+      "label": 0
+    },
+    {
+      "source_idx": 19120,
+      "question1": "What are preprocessor macros in C programming?",
+      "question2": "What are the functions of preprocessor directives in C?",
+      "label": 0
+    },
+    {
+      "source_idx": 11762,
+      "question1": "Would you invest in a stock at its first day of trading (IPO)?",
+      "question2": "When can I buy a SpaceX stock?",
+      "label": 0
+    },
+    {
+      "source_idx": 28692,
+      "question1": "Do pornstars believe in God and spirituality?",
+      "question2": "Will Britain disintegrate in the coming year(s)?",
+      "label": 0
+    },
+    {
+      "source_idx": 30079,
+      "question1": "What is the need of dual clutch transmission?",
+      "question2": "What is better: a dual-clutch gear transmission or an automatic transmission?",
+      "label": 0
+    },
+    {
+      "source_idx": 21874,
+      "question1": "What are some ways to position yourself as a professional in your field?",
+      "question2": "What country will be suitable to study a BA in psychology with English as the mode of instruction?",
+      "label": 0
+    },
+    {
+      "source_idx": 23626,
+      "question1": "What are the social problems of India?",
+      "question2": "What are the social problems in India?",
+      "label": 1
+    },
+    {
+      "source_idx": 22396,
+      "question1": "Which materials can help to clear entrance of MSW and journalism?",
+      "question2": "What are some secrets to clearing medical entrance exams?",
+      "label": 0
+    },
+    {
+      "source_idx": 7474,
+      "question1": "What is the exact difference between programming languages and scripting languages and their types and their real time applications?",
+      "question2": "What is the difference between scripting languages and programming languages, explained with examples?",
+      "label": 1
+    },
+    {
+      "source_idx": 18824,
+      "question1": "How do I prevent from masturbation?",
+      "question2": "How do I prevent myself from masturbating?",
+      "label": 1
+    },
+    {
+      "source_idx": 11397,
+      "question1": "Which iPhone should I buy between iPhone 5s and 6?",
+      "question2": "Which iphone should I buy, 5S or 6?",
+      "label": 1
+    },
+    {
+      "source_idx": 13113,
+      "question1": "Who is the greatest sportsman of all time? Why?",
+      "question2": "Who is the best ever sportsman?",
+      "label": 0
+    },
+    {
+      "source_idx": 198,
+      "question1": "How can I learn English well in a short time?",
+      "question2": "How can I learn English in a short time?",
+      "label": 1
+    },
+    {
+      "source_idx": 23528,
+      "question1": "How do I get back with my ex girlfriend?",
+      "question2": "How do I ask my ex to get back together?",
+      "label": 1
+    },
+    {
+      "source_idx": 30206,
+      "question1": "Why do people write such wordy, long answers on Quara when it is not necessary?",
+      "question2": "Why do people write answers way too long, way too often in this website?",
+      "label": 1
+    },
+    {
+      "source_idx": 38793,
+      "question1": "How do I renounce my US citizenship?",
+      "question2": "How is U.S. citizenship acquired?",
+      "label": 0
+    },
+    {
+      "source_idx": 37752,
+      "question1": "What are some fun things to do at sleepovers with your best friend?",
+      "question2": "What can you do in a sleepover with your best friend?",
+      "label": 1
+    },
+    {
+      "source_idx": 23101,
+      "question1": "In which year of First World War Germany declared war on Russia and France?",
+      "question2": "In which year of the First World War did Germany declare war on Russia and France?",
+      "label": 1
+    },
+    {
+      "source_idx": 37711,
+      "question1": "How come other people get to add so lengthy details in their questions on Quora, whereas I get limited characters for my details?",
+      "question2": "How can I add a longer, more detailed description of my question on Quora?",
+      "label": 0
+    },
+    {
+      "source_idx": 36374,
+      "question1": "\"Why did Aristotle say, \"\"Knowing yourself is the beginning of all wisdom\"\"?\"",
+      "question2": "Why do people say life begins at conception?",
+      "label": 0
+    },
+    {
+      "source_idx": 31481,
+      "question1": "What is the annual revenue of yahoo?",
+      "question2": "What is the annual revenue of TopTalent.in?",
+      "label": 0
+    },
+    {
+      "source_idx": 9403,
+      "question1": "What are the basic knowledge and books required for creating your own operating system?",
+      "question2": "How would one begin to create their own operating system?",
+      "label": 1
+    },
+    {
+      "source_idx": 8044,
+      "question1": "What are the discontinuity and zero of the function [math]f(x)[/math] of [math]\\frac{9x^{9x}-18}{3x+6}[/math]?",
+      "question2": "What are some of the hardest math problems that can be solved using solely elementary math?",
+      "label": 0
+    },
+    {
+      "source_idx": 36811,
+      "question1": "How do you overwrite the output directory when using PySpark?",
+      "question2": "Does it make sense to use pandas in pyspark?",
+      "label": 0
+    },
+    {
+      "source_idx": 13392,
+      "question1": "How much weight will I lose if I don't eat for a week?",
+      "question2": "How much weight will I lose if all I drink is water for a week and/or a month?",
+      "label": 0
+    },
+    {
+      "source_idx": 3605,
+      "question1": "What does it mean when your crush asks for a picture?",
+      "question2": "What does it mean when your crush asks you for your photo?",
+      "label": 1
+    },
+    {
+      "source_idx": 39343,
+      "question1": "How does banning 500 and 1000 rupee notes help to control black money?",
+      "question2": "How banning 500 and 1000 rupees note will curb the corruption and black money in India?",
+      "label": 1
+    },
+    {
+      "source_idx": 3691,
+      "question1": "I need 8 dental implants. how much will it cost?",
+      "question2": "How and why did Julia Allison disappear from the tech media spotlight?",
+      "label": 0
+    },
+    {
+      "source_idx": 18754,
+      "question1": "What are the best IAS coaching centres in Hyderabad?",
+      "question2": "Which are the best institutes for Civil Services Coaching in Hyderabad?",
+      "label": 1
+    },
+    {
+      "source_idx": 37892,
+      "question1": "Is knowing code and html essential for SEO?",
+      "question2": "What are the HTML tags a SEO must know?",
+      "label": 0
+    },
+    {
+      "source_idx": 34926,
+      "question1": "How do I start a conversation with a girl on social media?",
+      "question2": "What are some of the best ways to start a conversation with a girl?",
+      "label": 0
+    },
+    {
+      "source_idx": 25797,
+      "question1": "Which is the best IIT coaching in Patna?",
+      "question2": "Which is the best coaching institute for iit-jee preparation in patna?",
+      "label": 1
+    },
+    {
+      "source_idx": 2121,
+      "question1": "What is your favourite food? And especially south Indian?",
+      "question2": "Is honey mustard bad for you? Why or why not?",
+      "label": 0
+    },
+    {
+      "source_idx": 2399,
+      "question1": "What is difference between has to have and will have?",
+      "question2": "\"What is the difference between \"\"must\"\" and \"\"have to\"\" in English?\"",
+      "label": 0
+    },
+    {
+      "source_idx": 40252,
+      "question1": "How do I make money on Upwork as a beginner?",
+      "question2": "What are some ways to make money on Upwork?",
+      "label": 1
+    },
+    {
+      "source_idx": 15443,
+      "question1": "How do I know who my spouse is texting?",
+      "question2": "How do I get to know my spouse is texting other people?",
+      "label": 1
+    },
+    {
+      "source_idx": 21091,
+      "question1": "Which is better, MS in Industrial Engineering or MS in Engineering Management? Why?",
+      "question2": "Which is better an MS in industrial engineering or an MS in engineering management?",
+      "label": 1
+    },
+    {
+      "source_idx": 12757,
+      "question1": "What should I do if my puppy throws up white foam?",
+      "question2": "Why is my puppy throwing up yellow liquid?",
+      "label": 1
+    },
+    {
+      "source_idx": 37910,
+      "question1": "How can I learn English in 6 months?",
+      "question2": "I want to learn English and be fluent. What material or website can I use to be fluent within 6 months?",
+      "label": 1
+    },
+    {
+      "source_idx": 451,
+      "question1": "How does sex for the first time feel like?",
+      "question2": "How does having sex feel for the first time?",
+      "label": 1
+    },
+    {
+      "source_idx": 30910,
+      "question1": "What are the example images of stars and other planetary bodies that we can view from amateur household telescopes?",
+      "question2": "How can I increase my concentration and brain sharpness?",
+      "label": 0
+    },
+    {
+      "source_idx": 14851,
+      "question1": "How could I lose a few pounds quickly?",
+      "question2": "How can someone lose weight quickly?",
+      "label": 1
+    },
+    {
+      "source_idx": 11040,
+      "question1": "How does unaccounted/black money affect a country's economy?",
+      "question2": "How does black money impact a nation's economy?",
+      "label": 1
+    },
+    {
+      "source_idx": 28188,
+      "question1": "Andrew Ng: What role will Machine Learning play in the future of education, if any?",
+      "question2": "Andrew Ng: What is/are the next big things in machine learning?",
+      "label": 0
+    },
+    {
+      "source_idx": 8047,
+      "question1": "How could I wake up early in the morning?",
+      "question2": "What is your personal method for waking up early?",
+      "label": 0
+    },
+    {
+      "source_idx": 12691,
+      "question1": "What's the story behind Apple's half eaten apple fruit logo?",
+      "question2": "What caused Apple to almost go bankrupt in the 80's?",
+      "label": 0
+    },
+    {
+      "source_idx": 655,
+      "question1": "Have the Ancient Incans been scientifically tested?",
+      "question2": "Have the Ancient Chaldeans been scientifically tested?",
+      "label": 1
+    },
+    {
+      "source_idx": 20315,
+      "question1": "In sociology, what are structural constraints? What are some examples?",
+      "question2": "What are some examples of Bourdieu's habitus? How are the influential in sociology?",
+      "label": 0
+    },
+    {
+      "source_idx": 1804,
+      "question1": "How do I add question details digitally on Quora?",
+      "question2": "How can I add question details and edit topics on Quora with the new system?",
+      "label": 0
+    },
+    {
+      "source_idx": 4959,
+      "question1": "What is the worst question or answer ever posted on Quora?",
+      "question2": "What is the worst question answered by you on Quora?",
+      "label": 0
+    },
+    {
+      "source_idx": 17324,
+      "question1": "Has anyone died of a peanut allergy at Five Guys?",
+      "question2": "Is the new Five Guys in San Jose good?",
+      "label": 0
+    },
+    {
+      "source_idx": 28436,
+      "question1": "Is it possible to move YouTube channel ownership across Google accounts?",
+      "question2": "Can I move a Google account to a Google property?",
+      "label": 0
+    },
+    {
+      "source_idx": 4082,
+      "question1": "Which is better: Pilates Mat or Reformer?",
+      "question2": "How much does a Pilates instructor make?",
+      "label": 0
+    },
+    {
+      "source_idx": 30489,
+      "question1": "Can you consider magnesium metal or nonmetal?",
+      "question2": "Is sulphur considered metal or nonmetal?",
+      "label": 0
+    },
+    {
+      "source_idx": 18078,
+      "question1": "Does shaving make facial hair grow faster?",
+      "question2": "Will shaving give me facial hair?",
+      "label": 0
+    },
+    {
+      "source_idx": 1938,
+      "question1": "How do you solve [math]x^2=2^x[/math] analytically?",
+      "question2": "How do I solve analytically [math]x=\\ln(1-x)[/math]?",
+      "label": 0
+    },
+    {
+      "source_idx": 26159,
+      "question1": "Why do peope commit suicide?",
+      "question2": "Why do you want to commit suicide?",
+      "label": 1
+    },
+    {
+      "source_idx": 31331,
+      "question1": "If husband donot want havesex for three years. Is nikha still valid?",
+      "question2": "Since GATE scores are valid for three years, is it possible that if I do well, I could first complete my M.Tech from any of the IITs and then apply for PSU with the same score? Is moving in this direction correct?",
+      "label": 0
+    },
+    {
+      "source_idx": 20566,
+      "question1": "How can you fracture your ankle and how do you treat a fractured ankle?",
+      "question2": "How can you fracture your ankle?",
+      "label": 1
+    },
+    {
+      "source_idx": 26470,
+      "question1": "Why there's a mistake happened when I'm trying to share the question to my Facebook?",
+      "question2": "Why does Quora not display a graphic when I try to post the link on Facebook?",
+      "label": 0
+    },
+    {
+      "source_idx": 15503,
+      "question1": "How do I apply for a Denmark Permanent Residence?",
+      "question2": "How can I live in Malmö with Denmark work/residence permit?",
+      "label": 0
+    },
+    {
+      "source_idx": 26289,
+      "question1": "How should you treat constipation at 38 weeks pregnant?",
+      "question2": "How should you treat constipation at 4 weeks pregnant?",
+      "label": 0
+    },
+    {
+      "source_idx": 22751,
+      "question1": "How too fall out of love?",
+      "question2": "How does one simply fall out of love?",
+      "label": 1
+    },
+    {
+      "source_idx": 1805,
+      "question1": "Can children see ghosts?",
+      "question2": "How can the children see ghost?",
+      "label": 1
+    },
+    {
+      "source_idx": 9175,
+      "question1": "1 quadra billion is equal to how much billion?",
+      "question2": "What are the ways to make $1 billion?",
+      "label": 0
+    },
+    {
+      "source_idx": 37723,
+      "question1": "What is the justice at your door step programme all about?",
+      "question2": "Can the justice die?",
+      "label": 0
+    },
+    {
+      "source_idx": 1690,
+      "question1": "How do I find out who’s asking anonymous questions on curious cat?",
+      "question2": "How do I find the person who anonymously asked A2A for a question and upvoted my answer?",
+      "label": 0
+    },
+    {
+      "source_idx": 32396,
+      "question1": "Why am I waiting for a stranger's text though I don't know anything about him?",
+      "question2": "Is it okay to text him first since he told me to always text him? But, he never texts me if I don't text him first. What should I do?",
+      "label": 0
+    },
+    {
+      "source_idx": 13353,
+      "question1": "How do I know my not so known crush likes me?",
+      "question2": "How do I know that my crush likes me or not?",
+      "label": 0
+    },
+    {
+      "source_idx": 23716,
+      "question1": "Is Yamaha FZ suitable for long rides?",
+      "question2": "Is Yamaha fz is worth buy?",
+      "label": 0
+    },
+    {
+      "source_idx": 12145,
+      "question1": "What is the best date you've ever been on?",
+      "question2": "How was the best date you ever had?",
+      "label": 1
+    },
+    {
+      "source_idx": 454,
+      "question1": "Is it possible to run out of new music?",
+      "question2": "Will we ever run out of new music?",
+      "label": 1
+    },
+    {
+      "source_idx": 24753,
+      "question1": "When can we expect Google self driving car to be available for purchase?",
+      "question2": "When will self-driving cars be available to consumers?",
+      "label": 0
+    },
+    {
+      "source_idx": 22822,
+      "question1": "What enemies do grizzly bears have?",
+      "question2": "How do grizzly bears defend themselves?",
+      "label": 0
+    },
+    {
+      "source_idx": 21058,
+      "question1": "In what way is Darija (Moroccan Arabic) unique among various Arabic dialects?",
+      "question2": "What are the best books for bsc physics honours for concept?",
+      "label": 0
+    },
+    {
+      "source_idx": 8214,
+      "question1": "How is NMIMS Shirpur campus life?",
+      "question2": "How is campus life at nmims shirpur?",
+      "label": 1
+    },
+    {
+      "source_idx": 39046,
+      "question1": "How do I can whole tomatoes?",
+      "question2": "What is growing inside this tomato?",
+      "label": 0
+    },
+    {
+      "source_idx": 9773,
+      "question1": "Since many Americans don't want foreign military in their country, can they understand non-Americans not wanting US military in their countries?",
+      "question2": "Can Americans who don't want foreign military in their country understand other nationals not wanting US military in their countries?",
+      "label": 1
+    },
+    {
+      "source_idx": 31239,
+      "question1": "What is Gumasta license?",
+      "question2": "What is the procedure for obtaining a Gumasta license for a t-permit vehicle?",
+      "label": 0
+    },
+    {
+      "source_idx": 33815,
+      "question1": "What are complementary colours to orange?",
+      "question2": "What colour of furniture would best complement an orange accent wall?",
+      "label": 0
+    },
+    {
+      "source_idx": 38547,
+      "question1": "How does Nam Myoho Renge kyo works?",
+      "question2": "Why do we chant Nam myoho renge kyo?",
+      "label": 0
+    },
+    {
+      "source_idx": 20737,
+      "question1": "What are the advantages of measuring a central tendency?",
+      "question2": "What are the three measures of central tendency?",
+      "label": 0
+    },
+    {
+      "source_idx": 33444,
+      "question1": "How can I lose max weight in 14 days?",
+      "question2": "How do I lose weight fast by perfect weight Loss plan?",
+      "label": 1
+    },
+    {
+      "source_idx": 35143,
+      "question1": "How can I set better themes for Lenovo Vibe k5note?",
+      "question2": "Speak to a foreigner for the first time?",
+      "label": 0
+    },
+    {
+      "source_idx": 8107,
+      "question1": "What are the best destinations for solo trip in India?",
+      "question2": "What are some best places for solo trips in India?",
+      "label": 1
+    },
+    {
+      "source_idx": 38429,
+      "question1": "How do you cure premature ejaculation?",
+      "question2": "How do I stop premature ejaculation?",
+      "label": 1
+    },
+    {
+      "source_idx": 29001,
+      "question1": "\"How do I keep my profile from appearing in \"\"People You May Know\"\" feeds?\"",
+      "question2": "\"Does your profile get added to a person's \"\"People you may know\"\" list, after searching for them on Facebook?\"",
+      "label": 0
+    },
+    {
+      "source_idx": 36840,
+      "question1": "What are the top 10 English songs of 2016?",
+      "question2": "What are the top 10 English songs of 2014?",
+      "label": 0
+    },
+    {
+      "source_idx": 32526,
+      "question1": "What are your New Year's resolutions for 2017?",
+      "question2": "What are some new year resolutions for 2017?",
+      "label": 1
+    },
+    {
+      "source_idx": 31361,
+      "question1": "How does a single cylinder 4 stroke engine work?",
+      "question2": "How does a 4-stroke engine work?",
+      "label": 0
+    },
+    {
+      "source_idx": 9140,
+      "question1": "What is the maximum rpm that can be obtained in DC motor? how is it happened ?",
+      "question2": "How much battery is required to run a 3 HP DC motor?",
+      "label": 0
+    },
+    {
+      "source_idx": 13499,
+      "question1": "What is a kernel?",
+      "question2": "What are Kernels in Machine Learning and SVM?",
+      "label": 0
+    },
+    {
+      "source_idx": 36903,
+      "question1": "How can I learn forex trading as a passion?",
+      "question2": "How can I learn Forex Trading?",
+      "label": 1
+    },
+    {
+      "source_idx": 35238,
+      "question1": "Royal family is involved for killing some specific group of family. The sheriff who is investigating the matter, his family also killed.? Name of movie",
+      "question2": "Would Jimmy Wales kill or hire a team to kill the man who murdered his entire family, or would he practice non violence and search for enlightenment in the midst of suffering?",
+      "label": 0
+    },
+    {
+      "source_idx": 34287,
+      "question1": "Why so much hate for illegal immigrants? (USA)",
+      "question2": "Why do Americans hate illegal immigrants?",
+      "label": 1
+    },
+    {
+      "source_idx": 34769,
+      "question1": "Why is it that people call it DP in FB and WhatsApp instead of profile picture? Where did come from?",
+      "question2": "If someone blocked me on WhatsApp then how can I see her last seen and profile picture on WhatsApp?",
+      "label": 0
+    },
+    {
+      "source_idx": 32584,
+      "question1": "Is vacuum energy infinite? If it is, how and why? Is it dark energy?",
+      "question2": "Since more and more dark energy appears does this mean that it is infinite or that the potential dark energy that can be created is infinite?",
+      "label": 1
+    },
+    {
+      "source_idx": 25764,
+      "question1": "Is it worth learning Ruby?",
+      "question2": "Is it worth learning Ruby these days?",
+      "label": 1
+    },
+    {
+      "source_idx": 15144,
+      "question1": "What was Rowlatt Act & what are its implications?",
+      "question2": "What are the implications if my father wrote a will but it was not registered?",
+      "label": 0
+    },
+    {
+      "source_idx": 27932,
+      "question1": "What is the difference between CNY and CNH currencies?",
+      "question2": "What is the difference between a normal paper and a paper used for making currency notes?",
+      "label": 0
+    },
+    {
+      "source_idx": 33064,
+      "question1": "Where can I watch free streaming movies online?",
+      "question2": "What is best site to watch free movies online?",
+      "label": 1
+    },
+    {
+      "source_idx": 3526,
+      "question1": "What is a statistics study?",
+      "question2": "What is statistics?",
+      "label": 0
+    },
+    {
+      "source_idx": 9455,
+      "question1": "How do I buy a dildo in India?",
+      "question2": "Where can I buy dildos in india?",
+      "label": 1
+    },
+    {
+      "source_idx": 35212,
+      "question1": "How do you send a private message to someone you're following on Quora?",
+      "question2": "How can I send a private message through Quora?",
+      "label": 1
+    },
+    {
+      "source_idx": 24850,
+      "question1": "If infinite dark/vacuum/gravitational energy can be created as universe expands, does it mean that their potentiality or potential energy is infinite?",
+      "question2": "If dark energy is created with expansion can infinite of it be created?",
+      "label": 1
+    },
+    {
+      "source_idx": 13756,
+      "question1": "What will be the consequences of 500 and 1000 rupee notes banning?",
+      "question2": "What are the ill effects of demonetization of 500 and 1000 rupee notes in India?",
+      "label": 1
+    },
+    {
+      "source_idx": 25653,
+      "question1": "Why do armies now use lower calibers than during WW2? Is the 5.56 NATO a weak caliber?",
+      "question2": "Why did NATO choose to use the 5.56 NATO round?",
+      "label": 1
+    },
+    {
+      "source_idx": 8907,
+      "question1": "How does Donald Trump's win affects Indian students preparing for graduate studies in US?",
+      "question2": "What does Donald Trump's win mean for Indian students in USA?",
+      "label": 1
+    },
+    {
+      "source_idx": 14779,
+      "question1": "What is different between American English and British English?",
+      "question2": "What are the differences between British English and US English?",
+      "label": 1
+    },
+    {
+      "source_idx": 21499,
+      "question1": "What was the significance of the battle of Somme, and how did this battle compare and contrast to the Battle of Eslands River?",
+      "question2": "What was the significance of the battle of Somme, and how did this battle compare and contrast to the Battle of Singapore?",
+      "label": 1
+    },
+    {
+      "source_idx": 7052,
+      "question1": "What are the best car accessories?",
+      "question2": "What Are Good Accessories For Cars? Where Do They Sell Car Accessories?",
+      "label": 1
+    },
+    {
+      "source_idx": 22306,
+      "question1": "How can I track a cell phone?",
+      "question2": "How can we track our cell phones?",
+      "label": 1
+    },
+    {
+      "source_idx": 30573,
+      "question1": "Which person do you respect the most and why?",
+      "question2": "Who is the person you respect the most, and why?",
+      "label": 1
+    },
+    {
+      "source_idx": 313,
+      "question1": "How can I upload my profile picture in Quora?",
+      "question2": "How can I upload profile picture on Quora?",
+      "label": 1
+    },
+    {
+      "source_idx": 19293,
+      "question1": "Is there infinite energy in zero point energy and infinite virtual particles in vacuum energy? Is this a real or just a mathematical thing?",
+      "question2": "Is zero point energy infinite in reality or just in a mathematical way?",
+      "label": 1
+    },
+    {
+      "source_idx": 5232,
+      "question1": "Why is the rate of taxes on vehicles so high in Nepal?",
+      "question2": "What is the reason behind the 200% tax on vehicles in Nepal?",
+      "label": 1
+    },
+    {
+      "source_idx": 17022,
+      "question1": "What is the easy way of getting money?",
+      "question2": "What is the easy way to get money?",
+      "label": 1
+    },
+    {
+      "source_idx": 9464,
+      "question1": "Have you ever had a mind blowing sex?",
+      "question2": "Have you ever had mind-blowing sex?",
+      "label": 1
+    },
+    {
+      "source_idx": 32102,
+      "question1": "What are the differences between catabolic and anabolic pathways?",
+      "question2": "What are the differences between anabolic and catabolic pathways? What are some examples?",
+      "label": 1
+    },
+    {
+      "source_idx": 987,
+      "question1": "How do I start learning to code? Also,which programming language is recommended for beginners?",
+      "question2": "Which programming language to start with for a beginner and what are steps necessary to learn it?",
+      "label": 1
+    },
+    {
+      "source_idx": 5426,
+      "question1": "How is the electoral college democratic?",
+      "question2": "What is Electoral College and is it democratic?",
+      "label": 1
+    },
+    {
+      "source_idx": 25646,
+      "question1": "How can you learn SAP HANA?",
+      "question2": "How can we learn sap hana?",
+      "label": 1
+    },
+    {
+      "source_idx": 30409,
+      "question1": "Why do men like to send pictures of their privates?",
+      "question2": "Why do men send pictures of their penis to potential partners?",
+      "label": 1
+    },
+    {
+      "source_idx": 17275,
+      "question1": "What is the QuickBooks payroll tech support number in Washington?",
+      "question2": "Which is the best QuickBooks data recovery support number in New York?",
+      "label": 1
+    },
+    {
+      "source_idx": 26717,
+      "question1": "Are there any MSI service centers in India?",
+      "question2": "Does MSI have any service center in India?",
+      "label": 1
+    },
+    {
+      "source_idx": 26413,
+      "question1": "Why is Google shutting down Project Ara, the modular smartphone?",
+      "question2": "Why did Google kill Project Ara?",
+      "label": 1
+    },
+    {
+      "source_idx": 9692,
+      "question1": "What are the best ways to invest money?",
+      "question2": "In what ways can I invest money?",
+      "label": 1
+    },
+    {
+      "source_idx": 11526,
+      "question1": "How do I post a question in Quora?",
+      "question2": "How do I get a question posted?",
+      "label": 1
+    },
+    {
+      "source_idx": 16187,
+      "question1": "How can you determine the molecular geometry of H2O?",
+      "question2": "What is the molecular geometry of H2O? How is this determined?",
+      "label": 1
+    },
+    {
+      "source_idx": 14200,
+      "question1": "What is it like to be famous on Quora?",
+      "question2": "What does it feel like to be famous on Quora?",
+      "label": 1
+    },
+    {
+      "source_idx": 28767,
+      "question1": "How long does meth stay detectable in the body through testing?",
+      "question2": "How long does meth stay in your system if you snorted 3 little lines?",
+      "label": 1
+    },
+    {
+      "source_idx": 10223,
+      "question1": "What is a way to get your eyes to change color or get lighter?",
+      "question2": "Will drinking lemon water or dropping honey in eyes make your eye color lighter?",
+      "label": 1
+    },
+    {
+      "source_idx": 28826,
+      "question1": "How to make money with blogging?",
+      "question2": "How do you make money writing a blog?",
+      "label": 1
+    },
+    {
+      "source_idx": 7992,
+      "question1": "HOw do I speak Fluent English?",
+      "question2": "How can I learn to speak a fluent English?",
+      "label": 1
+    },
+    {
+      "source_idx": 6201,
+      "question1": "What is the physical significance of divergence, curl and gradient?",
+      "question2": "What is the physical significance of divergent, gradient and curl?",
+      "label": 1
+    },
+    {
+      "source_idx": 10501,
+      "question1": "Is it impossible for two persons to have exactly the same fingerprints?",
+      "question2": "Isn't there even a single possible chance of two random people having same fingerprints?",
+      "label": 1
+    },
+    {
+      "source_idx": 38282,
+      "question1": "What is the temperature at the center of a black hole?",
+      "question2": "What would be the temperature at the core of a black hole?",
+      "label": 1
+    },
+    {
+      "source_idx": 36509,
+      "question1": "What are all the properties of acids?",
+      "question2": "What are the properties of acids?",
+      "label": 1
+    },
+    {
+      "source_idx": 8739,
+      "question1": "How can you know if you’re pregnant without using a test?",
+      "question2": "How do you know you're pregnant without a test?",
+      "label": 1
+    },
+    {
+      "source_idx": 35548,
+      "question1": "How do I change my Yahoo password?",
+      "question2": "How do I change my password on Yahoo mail?",
+      "label": 1
+    },
+    {
+      "source_idx": 30320,
+      "question1": "What are the main features that determine the learning abilitities of an organism?",
+      "question2": "What determines the learning ability of a living organism?",
+      "label": 1
+    },
+    {
+      "source_idx": 6129,
+      "question1": "How would you respond to someone who says that your degree is useless?",
+      "question2": "How should one respond to someone who says your degree is useless?",
+      "label": 1
+    },
+    {
+      "source_idx": 2004,
+      "question1": "Which is your favourite film in 2016?",
+      "question2": "What are your top 10 favourite movies of 2016?",
+      "label": 1
+    },
+    {
+      "source_idx": 25005,
+      "question1": "What's a good Canadian web hosting provider?",
+      "question2": "I already have a website. What's the best web hosting site in Canada (best as in cheapest, good reputation, etc.)?",
+      "label": 1
+    },
+    {
+      "source_idx": 37461,
+      "question1": "Is it possible to find Rosberg's F1 Mercedes for sale?",
+      "question2": "Is it possible to find Rosberg's Mercedes for sale?",
+      "label": 1
+    },
+    {
+      "source_idx": 10087,
+      "question1": "Question what is string theory?",
+      "question2": "What exactly is the String Theory?",
+      "label": 1
+    },
+    {
+      "source_idx": 34434,
+      "question1": "What are the top distance learning universities or institutes in India?",
+      "question2": "What are the best distance-learning universities in India?",
+      "label": 1
+    },
+    {
+      "source_idx": 24827,
+      "question1": "What have been your best sexual experiences?",
+      "question2": "What's the best sexual experience you have had?",
+      "label": 1
+    },
+    {
+      "source_idx": 19900,
+      "question1": "What is a architecture engineering?",
+      "question2": "What is architectural engineering? How is it used and what are some examples?",
+      "label": 1
+    },
+    {
+      "source_idx": 29943,
+      "question1": "Why induction motor does not rotate synchronous speed??",
+      "question2": "Why induction motor does not rotate synchronous speed? ..",
+      "label": 1
+    },
+    {
+      "source_idx": 2973,
+      "question1": "How do you become a Top Writer on Quora for 2014?",
+      "question2": "How does a Quora writer qualify as a Top Writer, and get those gifts?",
+      "label": 1
+    },
+    {
+      "source_idx": 4591,
+      "question1": "Is it safe for dogs to eat pork rib bones?",
+      "question2": "Can you give a dog pork rib bones?",
+      "label": 1
+    },
+    {
+      "source_idx": 35950,
+      "question1": "What are the AAP Government's biggest achievements in Delhi till December 2016?",
+      "question2": "What has been the biggest achievement of AAP in Delhi till now?",
+      "label": 1
+    },
+    {
+      "source_idx": 683,
+      "question1": "Why must God exist?",
+      "question2": "Why should God exist?",
+      "label": 1
+    },
+    {
+      "source_idx": 16402,
+      "question1": "What is 16 32 64 bit processors?",
+      "question2": "What is the actual meaning of a 16, 32, and 64 bit processor?",
+      "label": 1
+    }
+  ],
+  "test_pairs": [
+    {
+      "source_idx": 10343,
+      "question1": "What does GHz mean? How does it relate to processor speed?",
+      "question2": "Which is a better processor for Android: 1.2 GHz or 1.3 GHz?",
+      "label": 0
+    },
+    {
+      "source_idx": 9119,
+      "question1": "How do I control my craving for food during my weight loss programme?",
+      "question2": "How do I avoid lust for food during weight loss?",
+      "label": 1
+    },
+    {
+      "source_idx": 9668,
+      "question1": "\"What are some sentence examples using \"\"unitary system\"\"?\"",
+      "question2": "\"What is an example of \"\"ubiquitous\"\" in a sentence?\"",
+      "label": 0
+    },
+    {
+      "source_idx": 15101,
+      "question1": "History: What are the different things an upside-down peace sign can mean?",
+      "question2": "What is it like to have an upside-down catfish?",
+      "label": 0
+    },
+    {
+      "source_idx": 3115,
+      "question1": "Why should we respect our National Anthem and National Flag?",
+      "question2": "What should I do if someone is not respecting our national anthem?",
+      "label": 0
+    },
+    {
+      "source_idx": 28378,
+      "question1": "What is the mechanism that causes people to yawn when they are bored?",
+      "question2": "Why do we yawn?",
+      "label": 0
+    },
+    {
+      "source_idx": 14806,
+      "question1": "Why are Brahmins held so low in Hindu society?",
+      "question2": "Can Brahmins eat eggs?",
+      "label": 0
+    },
+    {
+      "source_idx": 33191,
+      "question1": "What is the oldest recorded human sex position?",
+      "question2": "What is the oldest preserved human hair?",
+      "label": 0
+    },
+    {
+      "source_idx": 18242,
+      "question1": "What are the health benefits found in the Cupcake Pebbles cereal?",
+      "question2": "What are the health benefits found in Fruity Pebbles Cupcake cereal?",
+      "label": 0
+    },
+    {
+      "source_idx": 28789,
+      "question1": "Which is the best book for c programming?",
+      "question2": "Which is the best C programming book for a first time reader?",
+      "label": 1
+    },
+    {
+      "source_idx": 36967,
+      "question1": "Why does dandruff come back so fast in my hair? What can I do for it?",
+      "question2": "Does shaving head or getting bald helps in hair growth and prevents hair fall?",
+      "label": 0
+    },
+    {
+      "source_idx": 40101,
+      "question1": "What is the best poem that you have ever written?",
+      "question2": "What is the best poem ever written?",
+      "label": 0
+    },
+    {
+      "source_idx": 34289,
+      "question1": "What do boys think about shy girls?",
+      "question2": "What do boys think of rude girls?",
+      "label": 0
+    },
+    {
+      "source_idx": 25996,
+      "question1": "Can a 18yr old boy marry a girl who is 25yr old?",
+      "question2": "Is it normal to be startled by everything, hyper vigilant, shaken by any sudden movement or noise, when anxious?",
+      "label": 0
+    },
+    {
+      "source_idx": 6849,
+      "question1": "What are skateboard wheels made of?",
+      "question2": "Where are skateboard wheels made?",
+      "label": 1
+    },
+    {
+      "source_idx": 33611,
+      "question1": "When will India get back POK illegally captured by Pakistan ?",
+      "question2": "Why can't India take back the occupied land of Kashmir from Pakistan and China?",
+      "label": 1
+    },
+    {
+      "source_idx": 15910,
+      "question1": "How does a satellite or a spacecraft take pictures from space and transmit that to earth?",
+      "question2": "How long does it takes to transmit data from Voyager 1 back to earth?",
+      "label": 1
+    },
+    {
+      "source_idx": 13237,
+      "question1": "What was the most surprising moment of your life?",
+      "question2": "What is the most surprising moment of your life?",
+      "label": 1
+    },
+    {
+      "source_idx": 38295,
+      "question1": "What is your review of Captain Fantastic (2016 movie)?",
+      "question2": "What is your review of Captain Fantastic?",
+      "label": 1
+    },
+    {
+      "source_idx": 3566,
+      "question1": "What are the craziest/weirdest things you've seen in a taxi?",
+      "question2": "What are the craziest/weirdest things you've seen a professor do?",
+      "label": 0
+    },
+    {
+      "source_idx": 27301,
+      "question1": "Was the Native American genocide the biggest genocide in history?",
+      "question2": "Is the genocide of the Native Americans the worst in history?",
+      "label": 1
+    },
+    {
+      "source_idx": 34975,
+      "question1": "Chennai call girls?",
+      "question2": "Where can I find call girls in Chennai?",
+      "label": 1
+    },
+    {
+      "source_idx": 9042,
+      "question1": "How do you delete your Yahoo account permanently?",
+      "question2": "How do you delete your Yahoo email account?",
+      "label": 1
+    },
+    {
+      "source_idx": 347,
+      "question1": "\"Does \"\"Splice\"\" have a sequel? Will it have one?\"",
+      "question2": "\"Is there a sequel to \"\"Stardom\"\"?\"",
+      "label": 0
+    },
+    {
+      "source_idx": 38828,
+      "question1": "How do I stop leg twitches?",
+      "question2": "How do I stop my twitching in my legs?",
+      "label": 1
+    },
+    {
+      "source_idx": 14646,
+      "question1": "Why does a man need women's clothes and makeup for sexual release?",
+      "question2": "I am a non-EU citizen and currently holding a Tier4 Student Visa of UK. Can I travel to Dublin without applying Irish Visa?",
+      "label": 0
+    },
+    {
+      "source_idx": 18175,
+      "question1": "Is there any possibility of more than one sun?",
+      "question2": "Since there are many moons, is it possible that there is more than one Sun in the universe?",
+      "label": 1
+    },
+    {
+      "source_idx": 5798,
+      "question1": "What are some economic policies?",
+      "question2": "What are the economic policies of Canada?",
+      "label": 0
+    },
+    {
+      "source_idx": 26615,
+      "question1": "Why do we call Java as platform independent whereas JVM is dependent on the OS ?",
+      "question2": "Why do we call Java platform independent language when it still requires platform dependent JVM to get executed?",
+      "label": 1
+    },
+    {
+      "source_idx": 9033,
+      "question1": "How safe is it to browse the dark web?",
+      "question2": "Is the dark web safe to browse?",
+      "label": 1
+    },
+    {
+      "source_idx": 33073,
+      "question1": "What is the best vape for tricks?",
+      "question2": "What is the best vape?",
+      "label": 0
+    },
+    {
+      "source_idx": 11697,
+      "question1": "How helpful is doing digital marketing course?",
+      "question2": "What is the scope of digital marketing in India for an MBA marketing student?",
+      "label": 1
+    },
+    {
+      "source_idx": 22193,
+      "question1": "What are the possible jobs, other than software engineering, for someone with a CS master's/PhD?",
+      "question2": "I am a Software Engineer with Master's in CS (no thesis). I would like to become a professor at a University. Is it possible without doing a PhD?",
+      "label": 0
+    },
+    {
+      "source_idx": 40428,
+      "question1": "How do I calculate tension in physics?",
+      "question2": "How to calculate tension in physics?",
+      "label": 1
+    },
+    {
+      "source_idx": 20986,
+      "question1": "How can you recover a lost password for a Microsoft OneNote notebook section? It was set last year & nobody remembers it",
+      "question2": "Instagram (product): How can I login to Instagram if I don't remember the password, and I dont know the email address that was used to set up the account?",
+      "label": 0
+    },
+    {
+      "source_idx": 37188,
+      "question1": "Which is the best course to do in a BE?",
+      "question2": "Which is the best course on c#?",
+      "label": 0
+    },
+    {
+      "source_idx": 752,
+      "question1": "Is eating bread good for health?",
+      "question2": "Why is bread bad for your health?",
+      "label": 1
+    },
+    {
+      "source_idx": 4336,
+      "question1": "Can IFS officers (rich-inherited) buy a property in the countries he is posted in? Is there any restrictions?",
+      "question2": "Software or Application to search mobile number of peoples using whatsup by name and address?",
+      "label": 0
+    },
+    {
+      "source_idx": 35757,
+      "question1": "What are the common grammar mistakes native English speakers have in written and spoken form?",
+      "question2": "What are the most common mistakes that native English speakers make?",
+      "label": 1
+    },
+    {
+      "source_idx": 6178,
+      "question1": "What are some good truth or dare questions to ask over text?",
+      "question2": "How do I train myself to ask good questions?",
+      "label": 0
+    },
+    {
+      "source_idx": 38045,
+      "question1": "The chance of two people having the same fingerprints is one in how many billion?",
+      "question2": "People claim that no two fingerprints are the same. Is this really true?",
+      "label": 1
+    },
+    {
+      "source_idx": 34649,
+      "question1": "What is the best way to prepare for IBPS PO in 10 days?",
+      "question2": "How do I prepare IBPS PO exam in one month?",
+      "label": 0
+    },
+    {
+      "source_idx": 22102,
+      "question1": "Where can I do my PhD after structural engineering from top NIT?",
+      "question2": "Has note bandi failed?",
+      "label": 0
+    },
+    {
+      "source_idx": 6903,
+      "question1": "What are things which I can export from india?",
+      "question2": "What is the best thing to export from India?",
+      "label": 1
+    },
+    {
+      "source_idx": 8653,
+      "question1": "Does using Wordpress Multisite have any negative SEO impact?",
+      "question2": "What impact does an AJAX page load have on SEO?",
+      "label": 0
+    },
+    {
+      "source_idx": 13263,
+      "question1": "What do I do about a bug in Quora?",
+      "question2": "How can I report a bug on Quora?",
+      "label": 0
+    },
+    {
+      "source_idx": 37647,
+      "question1": "What is the best way (according to you) to have an estimate of one's intelligence?",
+      "question2": "Is an IQ test the best way to measure intelligence?",
+      "label": 0
+    },
+    {
+      "source_idx": 30527,
+      "question1": "How to develop self control?",
+      "question2": "How do I gain more self control?",
+      "label": 1
+    },
+    {
+      "source_idx": 20758,
+      "question1": "What are the best option after completing my B.Tech in mechanical engineering?",
+      "question2": "What is best career plan after completing graduation in b.tech (mechanical engineering)?",
+      "label": 1
+    },
+    {
+      "source_idx": 30192,
+      "question1": "Which is the best start up in India till now and why?",
+      "question2": "Which is best start up in India?",
+      "label": 1
+    },
+    {
+      "source_idx": 4465,
+      "question1": "Is it rumour that ₹2000 note will be banned after 30 December 2016?",
+      "question2": "Will the 2000 note be demonetized on 31 December 2016?",
+      "label": 1
+    },
+    {
+      "source_idx": 36668,
+      "question1": "How do I install Python 2.7.6 and Django 1.6 on Windows 7?",
+      "question2": "Which is the best way to install Python and Django on Windows 7?",
+      "label": 0
+    },
+    {
+      "source_idx": 19492,
+      "question1": "Which books have changed your life completely (even a little)?",
+      "question2": "Which books have changed your life?",
+      "label": 1
+    },
+    {
+      "source_idx": 20921,
+      "question1": "Are there any fascinating unknown facts about IC 814 Hijak?",
+      "question2": "What was the situation occurred to flight IC 814?",
+      "label": 0
+    },
+    {
+      "source_idx": 8092,
+      "question1": "What is the best share to buy?",
+      "question2": "What are the best shares to buy?",
+      "label": 1
+    },
+    {
+      "source_idx": 21250,
+      "question1": "What happens after a car accident with no police report?",
+      "question2": "I just got run off the road by a car — no damage to me or my bike. Do I report the driver to the police?",
+      "label": 0
+    },
+    {
+      "source_idx": 6907,
+      "question1": "How can you cite ArcGIS for a project?",
+      "question2": "Where can I learn how to use ArcGis 10.3 for free?",
+      "label": 0
+    },
+    {
+      "source_idx": 13001,
+      "question1": "What might motivate African American/black voters to vote for Republicans?",
+      "question2": "How would African Americans vote if Ben Carson were the Republican nominee in 2016?",
+      "label": 0
+    },
+    {
+      "source_idx": 11104,
+      "question1": "How do Islamic banks make money if they can't charge interest because of shari'a?",
+      "question2": "After demonetisation people are made to keep more money in bank, so bank by paying more interest won't bank go in loss?",
+      "label": 0
+    },
+    {
+      "source_idx": 25433,
+      "question1": "I'm a non-medical student. Can I attempt biology instead of mathematics in KVPY SA stream?",
+      "question2": "I am going to write KVPY SA Stream and I am not a Biology student. So will I be able to skip Biology in the exam?",
+      "label": 1
+    },
+    {
+      "source_idx": 17949,
+      "question1": "Which resort is best in dandeli?",
+      "question2": "Why is National Honor Society important to me?",
+      "label": 0
+    },
+    {
+      "source_idx": 26423,
+      "question1": "Is one’s child more likely to get Tourette's if schizophrenia runs in the family? Are the two related?",
+      "question2": "If you are born into a rich family, are you more likely to be rich in the future?",
+      "label": 0
+    },
+    {
+      "source_idx": 23638,
+      "question1": "What is the fill form 60/61 of SBI in ''opening of accounts and ''issue of debit card'' amount of transaction ''?",
+      "question2": "Can I pay my FRM exam fees using SBI Yuva Debit card?",
+      "label": 0
+    },
+    {
+      "source_idx": 16632,
+      "question1": "How do you compare and contrast acids and bases?",
+      "question2": "How do you compare and contrast the properties of acids and bases?",
+      "label": 1
+    },
+    {
+      "source_idx": 12794,
+      "question1": "What are few best exercise to lose weight?",
+      "question2": "What exercise is the best way to lose weight?",
+      "label": 1
+    },
+    {
+      "source_idx": 31927,
+      "question1": "How distinct is Android and iOS memory management?",
+      "question2": "Does tablet mode in Windows 10 manage RAM like iOS/Android?",
+      "label": 0
+    },
+    {
+      "source_idx": 38713,
+      "question1": "How can I view my upvotes on Quora?",
+      "question2": "Where can I find a list of all answers I have upvoted on Quora?",
+      "label": 0
+    },
+    {
+      "source_idx": 4282,
+      "question1": "How do I focus on studies without getting diverted?",
+      "question2": "How do I focus on studies and not get diverted?",
+      "label": 1
+    },
+    {
+      "source_idx": 28765,
+      "question1": "Why is Real Donald Trump not on Quora?",
+      "question2": "Why is Donald Trump not on Quora?",
+      "label": 1
+    },
+    {
+      "source_idx": 24960,
+      "question1": "What would be the effects of injecting coffee directly into one's vein?",
+      "question2": "What is average weight of one coffee bean in grams?",
+      "label": 0
+    },
+    {
+      "source_idx": 23842,
+      "question1": "What were the compelling reasons for the British to free India (and other colonies) after the Second World War?",
+      "question2": "What were some incredible special forces raids of the Second World War?",
+      "label": 0
+    },
+    {
+      "source_idx": 23799,
+      "question1": "I am an electrical engineer working as bms operator.can I switch to software field?",
+      "question2": "I am an average student with average MAT score. Where shold j join for MBA in India?",
+      "label": 0
+    },
+    {
+      "source_idx": 15547,
+      "question1": "What are Best PHP Frameworks of 2014?",
+      "question2": "What will be the best PHP frameworks in 2016?",
+      "label": 0
+    },
+    {
+      "source_idx": 33919,
+      "question1": "Is there a way to convert some white hair in a beard into black?",
+      "question2": "How do I turn white hairs into black?",
+      "label": 0
+    },
+    {
+      "source_idx": 16200,
+      "question1": "Pictures of sri ram and indrajit's faught?",
+      "question2": "\"In \"\"Antifragile\"\" the author uses a box of champagne glasses as an example of fragile. What would be the antifragile opposite of champagne glasses?\"",
+      "label": 0
+    },
+    {
+      "source_idx": 25674,
+      "question1": "Why doesn’t Aravind Kejriwal take a stand against Sonia Gandhi when Rahul Gandhi refused the request to play Gilli-danda with Arvind Kejriwal?",
+      "question2": "Why does Aravind Kejriwal doesn't take a stand against Sonia Gandhi when Rahul Gandhi refused the request to Play Carrom-board with Arvind Kejriwal?",
+      "label": 0
+    },
+    {
+      "source_idx": 14857,
+      "question1": "How do you calculate your net worth?",
+      "question2": "How do I calculate my net worth?",
+      "label": 1
+    },
+    {
+      "source_idx": 33986,
+      "question1": "What is the hardest natural stone?",
+      "question2": "Is stone a renewable natural resource?",
+      "label": 0
+    },
+    {
+      "source_idx": 20449,
+      "question1": "Which country has the safest plugs/ electrical plug sockets?",
+      "question2": "Which is the safest electrical plug?",
+      "label": 1
+    },
+    {
+      "source_idx": 30860,
+      "question1": "How does masturbation affect growth?",
+      "question2": "Does masturbation affect bodybuilding or muscle growth?",
+      "label": 1
+    },
+    {
+      "source_idx": 17641,
+      "question1": "What does it like to be a Shia Muslim who married a Jewish girl?",
+      "question2": "Can an Iranian girl from a Muslim family (iranian citizen) marry a Israeli boy from a Jewish family (Israeli citizen) in a foreign country which is secular? Let's say India, US or Singapore...",
+      "label": 0
+    },
+    {
+      "source_idx": 7758,
+      "question1": "Why isn't the US dollar weakening?",
+      "question2": "Why is the US dollar stronger than the other currencies?",
+      "label": 1
+    },
+    {
+      "source_idx": 10454,
+      "question1": "How headphones work as an Antenna to play FM radio channels on Mobile phones? Why mobile companies doesn't install the same inbuilt Antenna on phones to be able to play FM without the headphones?",
+      "question2": "How can I play old java mobile phone games on PC?",
+      "label": 0
+    },
+    {
+      "source_idx": 39771,
+      "question1": "Did Voldemort's curse on the Defense against the Dark Arts teachers stick after his death?",
+      "question2": "After Book 7, has the jinx on the Defense Against the Dark Arts teaching post at Hogwarts been lifted?",
+      "label": 1
+    },
+    {
+      "source_idx": 3191,
+      "question1": "What are some benefits of doing IIM after IIT?",
+      "question2": "Which is better, IIM or IIT?",
+      "label": 0
+    },
+    {
+      "source_idx": 4672,
+      "question1": "Is Purina good for dogs?",
+      "question2": "How is Purina Puppy Chow good for dogs?",
+      "label": 1
+    },
+    {
+      "source_idx": 32022,
+      "question1": "How do I avoid becoming the kid who sits alone at lunch in school?",
+      "question2": "Why do I feel like people pity me when I eat lunch alone? Is it even something to be pitied?",
+      "label": 0
+    },
+    {
+      "source_idx": 2452,
+      "question1": "What is best tool to start with Automation testing?",
+      "question2": "Which automation testing tool is best for mobile testing?",
+      "label": 1
+    },
+    {
+      "source_idx": 11609,
+      "question1": "What nonprofits are leading the way in a nonviolent consumer revolution?",
+      "question2": "Did housing and consumer boom lead to prosperity in the U.S?",
+      "label": 0
+    },
+    {
+      "source_idx": 7192,
+      "question1": "Which is the best website for downloading latest english songs?",
+      "question2": "What is the best website for downloading an official english song?",
+      "label": 0
+    },
+    {
+      "source_idx": 30864,
+      "question1": "Where does Hillary Clinton stand on the Palestinian-Israeli conflict?",
+      "question2": "What will Hillary do to resolve the Israeli-Palestinian Conflict?",
+      "label": 1
+    },
+    {
+      "source_idx": 8548,
+      "question1": "What is the best way to motivate yourself to be productive?",
+      "question2": "How do you motivate yourself to run?",
+      "label": 0
+    },
+    {
+      "source_idx": 24344,
+      "question1": "Can you make a living as an It Works! Independent distributor? How and how much?",
+      "question2": "How many people in the US make a living online independently?",
+      "label": 0
+    },
+    {
+      "source_idx": 19298,
+      "question1": "\"How is \"\"myriad\"\" used in a sentence?\"",
+      "question2": "How is the word 'myriad' used in a sentence?",
+      "label": 1
+    },
+    {
+      "source_idx": 16103,
+      "question1": "Which books would you say are the best you've ever read?",
+      "question2": "Which is the best book you have ever read?",
+      "label": 1
+    },
+    {
+      "source_idx": 23965,
+      "question1": "Why is Saltwater taffy candy imported in Switzerland?",
+      "question2": "Why is Saltwater Taffy candy imported in Portugal?",
+      "label": 1
+    },
+    {
+      "source_idx": 12669,
+      "question1": "How can I get the best grades at school?",
+      "question2": "What are some tips to get better grades in school?",
+      "label": 1
+    },
+    {
+      "source_idx": 10288,
+      "question1": "Why are there no ISIS attacks on Israel?",
+      "question2": "Why isn't ISIS attacking Israel?",
+      "label": 1
+    },
+    {
+      "source_idx": 37160,
+      "question1": "What is living in Fuzhou like?",
+      "question2": "What is the best way to live?",
+      "label": 0
+    },
+    {
+      "source_idx": 19464,
+      "question1": "How do I use Derma Gieo Serum?",
+      "question2": "How do I apply Derma Gieo Serum?",
+      "label": 1
+    },
+    {
+      "source_idx": 15728,
+      "question1": "Why Spotify is not available in India?",
+      "question2": "When will Spotify arrive in India?",
+      "label": 1
+    },
+    {
+      "source_idx": 3936,
+      "question1": "What's your favorite animal?",
+      "question2": "What are your favorite animals and why?",
+      "label": 1
+    },
+    {
+      "source_idx": 29109,
+      "question1": "Why I shouldn't visit your country?",
+      "question2": "Why should I visit your country?",
+      "label": 0
+    },
+    {
+      "source_idx": 3706,
+      "question1": "How viable is Uber's business model according to you?",
+      "question2": "What is Uber's business model?",
+      "label": 0
+    },
+    {
+      "source_idx": 25984,
+      "question1": "Is there a way to increase your hip size?",
+      "question2": "How can I increase my hip size?",
+      "label": 1
+    },
+    {
+      "source_idx": 11862,
+      "question1": "Can I remotely gps track another phone?",
+      "question2": "Can I use GPS to track my cell phone if it is stolen?",
+      "label": 1
+    },
+    {
+      "source_idx": 24146,
+      "question1": "If philosophy and logic are real fields of study, do we have to take conspiracy theories seriously?",
+      "question2": "What happens to our brain biologically when we study a massive amount of advanced Mathematics, Logic, and Philosophy?",
+      "label": 0
+    },
+    {
+      "source_idx": 29060,
+      "question1": "Can human have the ability to learn as fast as a computer in the future?",
+      "question2": "Are there online companions to subjects?",
+      "label": 0
+    },
+    {
+      "source_idx": 39369,
+      "question1": "How can I keep myself busy and avoid overthinking?",
+      "question2": "How can I keep myself busy?",
+      "label": 0
+    },
+    {
+      "source_idx": 9553,
+      "question1": "Why is democracy considered the best form of government?",
+      "question2": "Is democracy the best form of government?",
+      "label": 1
+    },
+    {
+      "source_idx": 18899,
+      "question1": "What are courses Available to a girl students in biology stream other than MBBS. After passing 12th standard with biology as subject?",
+      "question2": "After 12th with biology group which is the best course other than MBBS?",
+      "label": 1
+    },
+    {
+      "source_idx": 13966,
+      "question1": "How do witches earn money?",
+      "question2": "What are some ways that witches can earn money?",
+      "label": 1
+    },
+    {
+      "source_idx": 22899,
+      "question1": "When is a proper 3DS emulator going to be launched?",
+      "question2": "Is there any news of a Nintendo 3DS emulator for PC?",
+      "label": 1
+    },
+    {
+      "source_idx": 13155,
+      "question1": "What is the best Harry Potter movie and why? Is it also your favorite? Why or why not?",
+      "question2": "Which is the best Harry Potter movie?",
+      "label": 1
+    },
+    {
+      "source_idx": 2048,
+      "question1": "What are the best Gate exam Books for mechanical engineering?",
+      "question2": "What are the best books for gate for mechanical engineering?",
+      "label": 1
+    },
+    {
+      "source_idx": 26917,
+      "question1": "How do I speak English properly and confidently?",
+      "question2": "How To speak English Fluently ?",
+      "label": 1
+    },
+    {
+      "source_idx": 7444,
+      "question1": "How do I get over the grief of my cat dying?",
+      "question2": "My cat died, how do I get over this?",
+      "label": 1
+    },
+    {
+      "source_idx": 10899,
+      "question1": "How is dark/vacuum energy created with the universe conserved if it is not conserved? Can infinite of these be created?",
+      "question2": "If dark energy is being created with expansion can infinite of it be created?",
+      "label": 1
+    },
+    {
+      "source_idx": 16471,
+      "question1": "Will scraping 500 and 1000 rupees change anything in reality?",
+      "question2": "How will ban on 500 and 1000 rupees note affect economy of India in different sectors?",
+      "label": 1
+    },
+    {
+      "source_idx": 31800,
+      "question1": "Why do liberals not believe that abortion is an act of murder?",
+      "question2": "I'd calmly like to ask why those who believe in abortion don't believe it is murder? Please no hostility for this question.",
+      "label": 1
+    }
+  ]
+}

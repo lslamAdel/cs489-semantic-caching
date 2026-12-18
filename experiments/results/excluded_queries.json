@@ -1,0 +1,30 @@
+{
+  "reason": "Requests refused by Azure OpenAI (content filter) or failing after retries; their whole QQP pair is removed from both approaches so the comparison stays matched.",
+  "skipped": [
+    {
+      "query_id": "test_075",
+      "query": "Where can I find call girls in Chennai?",
+      "intent_id": "qqp_34975",
+      "category": "paraphrase",
+      "source": "glue/qqp validation idx=34975 label=1",
+      "phase": "baseline",
+      "error": "rejected by Azure OpenAI (likely content filter): HTTP 502 calling http://4.225.74.109/api/v1/query: {\"detail\":\"Upstream inference or cache operation failed: BadRequestError\"}"
+    },
+    {
+      "query_id": "test_075",
+      "query": "Where can I find call girls in Chennai?",
+      "intent_id": "qqp_34975",
+      "category": "paraphrase",
+      "source": "glue/qqp validation idx=34975 label=1",
+      "phase": "semantic_cache",
+      "error": "rejected by Azure OpenAI (likely content filter): HTTP 502 calling http://4.225.74.109/api/v1/query: {\"detail\":\"Upstream inference or cache operation failed: BadRequestError\"}"
+    }
+  ],
+  "excluded_pair_keys": [
+    "34975"
+  ],
+  "excluded_query_ids": [
+    "test_006",
+    "test_075"
+  ]
+}

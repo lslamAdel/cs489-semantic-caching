@@ -1,0 +1,2402 @@
+[
+  {
+    "query_id": "test_001",
+    "query": "What are Best PHP Frameworks of 2014?",
+    "intent_id": "qqp_15547_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=15547 label=0"
+  },
+  {
+    "query_id": "test_002",
+    "query": "Are there any fascinating unknown facts about IC 814 Hijak?",
+    "intent_id": "qqp_20921_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=20921 label=0"
+  },
+  {
+    "query_id": "test_003",
+    "query": "Can IFS officers (rich-inherited) buy a property in the countries he is posted in? Is there any restrictions?",
+    "intent_id": "qqp_4336_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=4336 label=0"
+  },
+  {
+    "query_id": "test_004",
+    "query": "What is the oldest recorded human sex position?",
+    "intent_id": "qqp_33191_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=33191 label=0"
+  },
+  {
+    "query_id": "test_005",
+    "query": "What's your favorite animal?",
+    "intent_id": "qqp_3936",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=3936 label=1"
+  },
+  {
+    "query_id": "test_006",
+    "query": "Chennai call girls?",
+    "intent_id": "qqp_34975",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=34975 label=1"
+  },
+  {
+    "query_id": "test_007",
+    "query": "How do I control my craving for food during my weight loss programme?",
+    "intent_id": "qqp_9119",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=9119 label=1"
+  },
+  {
+    "query_id": "test_008",
+    "query": "\"What are some sentence examples using \"\"unitary system\"\"?\"",
+    "intent_id": "qqp_9668_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=9668 label=0"
+  },
+  {
+    "query_id": "test_009",
+    "query": "How do I calculate tension in physics?",
+    "intent_id": "qqp_40428",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=40428 label=1"
+  },
+  {
+    "query_id": "test_010",
+    "query": "When is a proper 3DS emulator going to be launched?",
+    "intent_id": "qqp_22899",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=22899 label=1"
+  },
+  {
+    "query_id": "test_011",
+    "query": "What is the best poem that you have ever written?",
+    "intent_id": "qqp_40101_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=40101 label=0"
+  },
+  {
+    "query_id": "test_012",
+    "query": "\"Does \"\"Splice\"\" have a sequel? Will it have one?\"",
+    "intent_id": "qqp_347_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=347 label=0"
+  },
+  {
+    "query_id": "test_013",
+    "query": "Which is the best book for c programming?",
+    "intent_id": "qqp_28789",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=28789 label=1"
+  },
+  {
+    "query_id": "test_014",
+    "query": "\"Is there a sequel to \"\"Stardom\"\"?\"",
+    "intent_id": "qqp_347_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=347 label=0"
+  },
+  {
+    "query_id": "test_015",
+    "query": "What do boys think about shy girls?",
+    "intent_id": "qqp_34289_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=34289 label=0"
+  },
+  {
+    "query_id": "test_016",
+    "query": "How does a satellite or a spacecraft take pictures from space and transmit that to earth?",
+    "intent_id": "qqp_15910",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=15910 label=1"
+  },
+  {
+    "query_id": "test_017",
+    "query": "What is living in Fuzhou like?",
+    "intent_id": "qqp_37160_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=37160 label=0"
+  },
+  {
+    "query_id": "test_018",
+    "query": "What are skateboard wheels made of?",
+    "intent_id": "qqp_6849",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=6849 label=1"
+  },
+  {
+    "query_id": "test_019",
+    "query": "What are the best option after completing my B.Tech in mechanical engineering?",
+    "intent_id": "qqp_20758",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=20758 label=1"
+  },
+  {
+    "query_id": "test_020",
+    "query": "Why doesn’t Aravind Kejriwal take a stand against Sonia Gandhi when Rahul Gandhi refused the request to play Gilli-danda with Arvind Kejriwal?",
+    "intent_id": "qqp_25674_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=25674 label=0"
+  },
+  {
+    "query_id": "test_021",
+    "query": "Is Purina good for dogs?",
+    "intent_id": "qqp_4672",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=4672 label=1"
+  },
+  {
+    "query_id": "test_022",
+    "query": "Is there a way to increase your hip size?",
+    "intent_id": "qqp_25984",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=25984 label=1"
+  },
+  {
+    "query_id": "test_023",
+    "query": "What are the best Gate exam Books for mechanical engineering?",
+    "intent_id": "qqp_2048",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=2048 label=1"
+  },
+  {
+    "query_id": "test_024",
+    "query": "How do I use Derma Gieo Serum?",
+    "intent_id": "qqp_19464",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=19464 label=1"
+  },
+  {
+    "query_id": "test_025",
+    "query": "The chance of two people having the same fingerprints is one in how many billion?",
+    "intent_id": "qqp_38045",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=38045 label=1"
+  },
+  {
+    "query_id": "test_026",
+    "query": "Which is the best C programming book for a first time reader?",
+    "intent_id": "qqp_28789",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=28789 label=1"
+  },
+  {
+    "query_id": "test_027",
+    "query": "Can human have the ability to learn as fast as a computer in the future?",
+    "intent_id": "qqp_29060_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=29060 label=0"
+  },
+  {
+    "query_id": "test_028",
+    "query": "Why does Aravind Kejriwal doesn't take a stand against Sonia Gandhi when Rahul Gandhi refused the request to Play Carrom-board with Arvind Kejriwal?",
+    "intent_id": "qqp_25674_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=25674 label=0"
+  },
+  {
+    "query_id": "test_029",
+    "query": "What is the best Harry Potter movie and why? Is it also your favorite? Why or why not?",
+    "intent_id": "qqp_13155",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=13155 label=1"
+  },
+  {
+    "query_id": "test_030",
+    "query": "What is the hardest natural stone?",
+    "intent_id": "qqp_33986_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=33986 label=0"
+  },
+  {
+    "query_id": "test_031",
+    "query": "Software or Application to search mobile number of peoples using whatsup by name and address?",
+    "intent_id": "qqp_4336_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=4336 label=0"
+  },
+  {
+    "query_id": "test_032",
+    "query": "What was the most surprising moment of your life?",
+    "intent_id": "qqp_13237",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=13237 label=1"
+  },
+  {
+    "query_id": "test_033",
+    "query": "I'm a non-medical student. Can I attempt biology instead of mathematics in KVPY SA stream?",
+    "intent_id": "qqp_25433",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=25433 label=1"
+  },
+  {
+    "query_id": "test_034",
+    "query": "What is the fill form 60/61 of SBI in ''opening of accounts and ''issue of debit card'' amount of transaction ''?",
+    "intent_id": "qqp_23638_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=23638 label=0"
+  },
+  {
+    "query_id": "test_035",
+    "query": "How do I avoid lust for food during weight loss?",
+    "intent_id": "qqp_9119",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=9119 label=1"
+  },
+  {
+    "query_id": "test_036",
+    "query": "Which is the best start up in India till now and why?",
+    "intent_id": "qqp_30192",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=30192 label=1"
+  },
+  {
+    "query_id": "test_037",
+    "query": "How do I apply Derma Gieo Serum?",
+    "intent_id": "qqp_19464",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=19464 label=1"
+  },
+  {
+    "query_id": "test_038",
+    "query": "Is there any news of a Nintendo 3DS emulator for PC?",
+    "intent_id": "qqp_22899",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=22899 label=1"
+  },
+  {
+    "query_id": "test_039",
+    "query": "What are the common grammar mistakes native English speakers have in written and spoken form?",
+    "intent_id": "qqp_35757",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=35757 label=1"
+  },
+  {
+    "query_id": "test_040",
+    "query": "What is the mechanism that causes people to yawn when they are bored?",
+    "intent_id": "qqp_28378_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=28378 label=0"
+  },
+  {
+    "query_id": "test_041",
+    "query": "What are your favorite animals and why?",
+    "intent_id": "qqp_3936",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=3936 label=1"
+  },
+  {
+    "query_id": "test_042",
+    "query": "What is your review of Captain Fantastic (2016 movie)?",
+    "intent_id": "qqp_38295",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=38295 label=1"
+  },
+  {
+    "query_id": "test_043",
+    "query": "How do I focus on studies without getting diverted?",
+    "intent_id": "qqp_4282",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=4282 label=1"
+  },
+  {
+    "query_id": "test_044",
+    "query": "Is one’s child more likely to get Tourette's if schizophrenia runs in the family? Are the two related?",
+    "intent_id": "qqp_26423_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=26423 label=0"
+  },
+  {
+    "query_id": "test_045",
+    "query": "How do I speak English properly and confidently?",
+    "intent_id": "qqp_26917",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=26917 label=1"
+  },
+  {
+    "query_id": "test_046",
+    "query": "Can you make a living as an It Works! Independent distributor? How and how much?",
+    "intent_id": "qqp_24344_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=24344 label=0"
+  },
+  {
+    "query_id": "test_047",
+    "query": "How can you cite ArcGIS for a project?",
+    "intent_id": "qqp_6907_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=6907 label=0"
+  },
+  {
+    "query_id": "test_048",
+    "query": "What happens after a car accident with no police report?",
+    "intent_id": "qqp_21250_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=21250 label=0"
+  },
+  {
+    "query_id": "test_049",
+    "query": "What is best career plan after completing graduation in b.tech (mechanical engineering)?",
+    "intent_id": "qqp_20758",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=20758 label=1"
+  },
+  {
+    "query_id": "test_050",
+    "query": "What is your review of Captain Fantastic?",
+    "intent_id": "qqp_38295",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=38295 label=1"
+  },
+  {
+    "query_id": "test_051",
+    "query": "What are few best exercise to lose weight?",
+    "intent_id": "qqp_12794",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=12794 label=1"
+  },
+  {
+    "query_id": "test_052",
+    "query": "How do Islamic banks make money if they can't charge interest because of shari'a?",
+    "intent_id": "qqp_11104_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=11104 label=0"
+  },
+  {
+    "query_id": "test_053",
+    "query": "What is the best way to motivate yourself to be productive?",
+    "intent_id": "qqp_8548_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=8548 label=0"
+  },
+  {
+    "query_id": "test_054",
+    "query": "What does it like to be a Shia Muslim who married a Jewish girl?",
+    "intent_id": "qqp_17641_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=17641 label=0"
+  },
+  {
+    "query_id": "test_055",
+    "query": "How many people in the US make a living online independently?",
+    "intent_id": "qqp_24344_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=24344 label=0"
+  },
+  {
+    "query_id": "test_056",
+    "query": "Which is the best course to do in a BE?",
+    "intent_id": "qqp_37188_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=37188 label=0"
+  },
+  {
+    "query_id": "test_057",
+    "query": "What is the best way to prepare for IBPS PO in 10 days?",
+    "intent_id": "qqp_34649_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=34649 label=0"
+  },
+  {
+    "query_id": "test_058",
+    "query": "Are there online companions to subjects?",
+    "intent_id": "qqp_29060_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=29060 label=0"
+  },
+  {
+    "query_id": "test_059",
+    "query": "Why does dandruff come back so fast in my hair? What can I do for it?",
+    "intent_id": "qqp_36967_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=36967 label=0"
+  },
+  {
+    "query_id": "test_060",
+    "query": "Why is Real Donald Trump not on Quora?",
+    "intent_id": "qqp_28765",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=28765 label=1"
+  },
+  {
+    "query_id": "test_061",
+    "query": "What do I do about a bug in Quora?",
+    "intent_id": "qqp_13263_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=13263 label=0"
+  },
+  {
+    "query_id": "test_062",
+    "query": "What are some good truth or dare questions to ask over text?",
+    "intent_id": "qqp_6178_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=6178 label=0"
+  },
+  {
+    "query_id": "test_063",
+    "query": "What were the compelling reasons for the British to free India (and other colonies) after the Second World War?",
+    "intent_id": "qqp_23842_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=23842 label=0"
+  },
+  {
+    "query_id": "test_064",
+    "query": "Why is Saltwater taffy candy imported in Switzerland?",
+    "intent_id": "qqp_23965",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=23965 label=1"
+  },
+  {
+    "query_id": "test_065",
+    "query": "History: What are the different things an upside-down peace sign can mean?",
+    "intent_id": "qqp_15101_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=15101 label=0"
+  },
+  {
+    "query_id": "test_066",
+    "query": "When will India get back POK illegally captured by Pakistan ?",
+    "intent_id": "qqp_33611",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=33611 label=1"
+  },
+  {
+    "query_id": "test_067",
+    "query": "How do you delete your Yahoo account permanently?",
+    "intent_id": "qqp_9042",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=9042 label=1"
+  },
+  {
+    "query_id": "test_068",
+    "query": "How to calculate tension in physics?",
+    "intent_id": "qqp_40428",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=40428 label=1"
+  },
+  {
+    "query_id": "test_069",
+    "query": "Why does a man need women's clothes and makeup for sexual release?",
+    "intent_id": "qqp_14646_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=14646 label=0"
+  },
+  {
+    "query_id": "test_070",
+    "query": "How do I stop leg twitches?",
+    "intent_id": "qqp_38828",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=38828 label=1"
+  },
+  {
+    "query_id": "test_071",
+    "query": "What is best tool to start with Automation testing?",
+    "intent_id": "qqp_2452",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=2452 label=1"
+  },
+  {
+    "query_id": "test_072",
+    "query": "What are courses Available to a girl students in biology stream other than MBBS. After passing 12th standard with biology as subject?",
+    "intent_id": "qqp_18899",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=18899 label=1"
+  },
+  {
+    "query_id": "test_073",
+    "query": "Where does Hillary Clinton stand on the Palestinian-Israeli conflict?",
+    "intent_id": "qqp_30864",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=30864 label=1"
+  },
+  {
+    "query_id": "test_074",
+    "query": "How To speak English Fluently ?",
+    "intent_id": "qqp_26917",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=26917 label=1"
+  },
+  {
+    "query_id": "test_075",
+    "query": "Where can I find call girls in Chennai?",
+    "intent_id": "qqp_34975",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=34975 label=1"
+  },
+  {
+    "query_id": "test_076",
+    "query": "If philosophy and logic are real fields of study, do we have to take conspiracy theories seriously?",
+    "intent_id": "qqp_24146_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=24146 label=0"
+  },
+  {
+    "query_id": "test_077",
+    "query": "How can I keep myself busy and avoid overthinking?",
+    "intent_id": "qqp_39369_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=39369 label=0"
+  },
+  {
+    "query_id": "test_078",
+    "query": "Which books would you say are the best you've ever read?",
+    "intent_id": "qqp_16103",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=16103 label=1"
+  },
+  {
+    "query_id": "test_079",
+    "query": "After 12th with biology group which is the best course other than MBBS?",
+    "intent_id": "qqp_18899",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=18899 label=1"
+  },
+  {
+    "query_id": "test_080",
+    "query": "Why are Brahmins held so low in Hindu society?",
+    "intent_id": "qqp_14806_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=14806 label=0"
+  },
+  {
+    "query_id": "test_081",
+    "query": "How safe is it to browse the dark web?",
+    "intent_id": "qqp_9033",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=9033 label=1"
+  },
+  {
+    "query_id": "test_082",
+    "query": "How do I install Python 2.7.6 and Django 1.6 on Windows 7?",
+    "intent_id": "qqp_36668_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=36668 label=0"
+  },
+  {
+    "query_id": "test_083",
+    "query": "How viable is Uber's business model according to you?",
+    "intent_id": "qqp_3706_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=3706 label=0"
+  },
+  {
+    "query_id": "test_084",
+    "query": "Is the dark web safe to browse?",
+    "intent_id": "qqp_9033",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=9033 label=1"
+  },
+  {
+    "query_id": "test_085",
+    "query": "Why isn't the US dollar weakening?",
+    "intent_id": "qqp_7758",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=7758 label=1"
+  },
+  {
+    "query_id": "test_086",
+    "query": "Can a 18yr old boy marry a girl who is 25yr old?",
+    "intent_id": "qqp_25996_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=25996 label=0"
+  },
+  {
+    "query_id": "test_087",
+    "query": "Which books have changed your life completely (even a little)?",
+    "intent_id": "qqp_19492",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=19492 label=1"
+  },
+  {
+    "query_id": "test_088",
+    "query": "How do you calculate your net worth?",
+    "intent_id": "qqp_14857",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=14857 label=1"
+  },
+  {
+    "query_id": "test_089",
+    "query": "Why should we respect our National Anthem and National Flag?",
+    "intent_id": "qqp_3115_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=3115 label=0"
+  },
+  {
+    "query_id": "test_090",
+    "query": "Will scraping 500 and 1000 rupees change anything in reality?",
+    "intent_id": "qqp_16471",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=16471 label=1"
+  },
+  {
+    "query_id": "test_091",
+    "query": "How do I avoid becoming the kid who sits alone at lunch in school?",
+    "intent_id": "qqp_32022_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=32022 label=0"
+  },
+  {
+    "query_id": "test_092",
+    "query": "What was the situation occurred to flight IC 814?",
+    "intent_id": "qqp_20921_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=20921 label=0"
+  },
+  {
+    "query_id": "test_093",
+    "query": "How will ban on 500 and 1000 rupees note affect economy of India in different sectors?",
+    "intent_id": "qqp_16471",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=16471 label=1"
+  },
+  {
+    "query_id": "test_094",
+    "query": "What are things which I can export from india?",
+    "intent_id": "qqp_6903",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=6903 label=1"
+  },
+  {
+    "query_id": "test_095",
+    "query": "\"How is \"\"myriad\"\" used in a sentence?\"",
+    "intent_id": "qqp_19298",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=19298 label=1"
+  },
+  {
+    "query_id": "test_096",
+    "query": "What is the best thing to export from India?",
+    "intent_id": "qqp_6903",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=6903 label=1"
+  },
+  {
+    "query_id": "test_097",
+    "query": "How can I view my upvotes on Quora?",
+    "intent_id": "qqp_38713_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=38713 label=0"
+  },
+  {
+    "query_id": "test_098",
+    "query": "What is the best vape for tricks?",
+    "intent_id": "qqp_33073_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=33073 label=0"
+  },
+  {
+    "query_id": "test_099",
+    "query": "Is eating bread good for health?",
+    "intent_id": "qqp_752",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=752 label=1"
+  },
+  {
+    "query_id": "test_100",
+    "query": "What happens to our brain biologically when we study a massive amount of advanced Mathematics, Logic, and Philosophy?",
+    "intent_id": "qqp_24146_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=24146 label=0"
+  },
+  {
+    "query_id": "test_101",
+    "query": "How does masturbation affect growth?",
+    "intent_id": "qqp_30860",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=30860 label=1"
+  },
+  {
+    "query_id": "test_102",
+    "query": "How do witches earn money?",
+    "intent_id": "qqp_13966",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=13966 label=1"
+  },
+  {
+    "query_id": "test_103",
+    "query": "What is the best vape?",
+    "intent_id": "qqp_33073_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=33073 label=0"
+  },
+  {
+    "query_id": "test_104",
+    "query": "What nonprofits are leading the way in a nonviolent consumer revolution?",
+    "intent_id": "qqp_11609_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=11609 label=0"
+  },
+  {
+    "query_id": "test_105",
+    "query": "How is Purina Puppy Chow good for dogs?",
+    "intent_id": "qqp_4672",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=4672 label=1"
+  },
+  {
+    "query_id": "test_106",
+    "query": "Why is the US dollar stronger than the other currencies?",
+    "intent_id": "qqp_7758",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=7758 label=1"
+  },
+  {
+    "query_id": "test_107",
+    "query": "Can Brahmins eat eggs?",
+    "intent_id": "qqp_14806_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=14806 label=0"
+  },
+  {
+    "query_id": "test_108",
+    "query": "Why is democracy considered the best form of government?",
+    "intent_id": "qqp_9553",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=9553 label=1"
+  },
+  {
+    "query_id": "test_109",
+    "query": "What are some benefits of doing IIM after IIT?",
+    "intent_id": "qqp_3191_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=3191 label=0"
+  },
+  {
+    "query_id": "test_110",
+    "query": "Is there any possibility of more than one sun?",
+    "intent_id": "qqp_18175",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=18175 label=1"
+  },
+  {
+    "query_id": "test_111",
+    "query": "How is the word 'myriad' used in a sentence?",
+    "intent_id": "qqp_19298",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=19298 label=1"
+  },
+  {
+    "query_id": "test_112",
+    "query": "Which is the best website for downloading latest english songs?",
+    "intent_id": "qqp_7192_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=7192 label=0"
+  },
+  {
+    "query_id": "test_113",
+    "query": "I just got run off the road by a car — no damage to me or my bike. Do I report the driver to the police?",
+    "intent_id": "qqp_21250_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=21250 label=0"
+  },
+  {
+    "query_id": "test_114",
+    "query": "What is the most surprising moment of your life?",
+    "intent_id": "qqp_13237",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=13237 label=1"
+  },
+  {
+    "query_id": "test_115",
+    "query": "What are the possible jobs, other than software engineering, for someone with a CS master's/PhD?",
+    "intent_id": "qqp_22193_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=22193 label=0"
+  },
+  {
+    "query_id": "test_116",
+    "query": "How can you recover a lost password for a Microsoft OneNote notebook section? It was set last year & nobody remembers it",
+    "intent_id": "qqp_20986_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=20986 label=0"
+  },
+  {
+    "query_id": "test_117",
+    "query": "What are the best books for gate for mechanical engineering?",
+    "intent_id": "qqp_2048",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=2048 label=1"
+  },
+  {
+    "query_id": "test_118",
+    "query": "What does GHz mean? How does it relate to processor speed?",
+    "intent_id": "qqp_10343_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=10343 label=0"
+  },
+  {
+    "query_id": "test_119",
+    "query": "Instagram (product): How can I login to Instagram if I don't remember the password, and I dont know the email address that was used to set up the account?",
+    "intent_id": "qqp_20986_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=20986 label=0"
+  },
+  {
+    "query_id": "test_120",
+    "query": "How distinct is Android and iOS memory management?",
+    "intent_id": "qqp_31927_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=31927 label=0"
+  },
+  {
+    "query_id": "test_121",
+    "query": "What are some economic policies?",
+    "intent_id": "qqp_5798_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=5798 label=0"
+  },
+  {
+    "query_id": "test_122",
+    "query": "What do boys think of rude girls?",
+    "intent_id": "qqp_34289_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=34289 label=0"
+  },
+  {
+    "query_id": "test_123",
+    "query": "Pictures of sri ram and indrajit's faught?",
+    "intent_id": "qqp_16200_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=16200 label=0"
+  },
+  {
+    "query_id": "test_124",
+    "query": "What will be the best PHP frameworks in 2016?",
+    "intent_id": "qqp_15547_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=15547 label=0"
+  },
+  {
+    "query_id": "test_125",
+    "query": "How do I calculate my net worth?",
+    "intent_id": "qqp_14857",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=14857 label=1"
+  },
+  {
+    "query_id": "test_126",
+    "query": "What are the craziest/weirdest things you've seen in a taxi?",
+    "intent_id": "qqp_3566_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=3566 label=0"
+  },
+  {
+    "query_id": "test_127",
+    "query": "How can I get the best grades at school?",
+    "intent_id": "qqp_12669",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=12669 label=1"
+  },
+  {
+    "query_id": "test_128",
+    "query": "Why Spotify is not available in India?",
+    "intent_id": "qqp_15728",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=15728 label=1"
+  },
+  {
+    "query_id": "test_129",
+    "query": "How do I stop my twitching in my legs?",
+    "intent_id": "qqp_38828",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=38828 label=1"
+  },
+  {
+    "query_id": "test_130",
+    "query": "What is the best way (according to you) to have an estimate of one's intelligence?",
+    "intent_id": "qqp_37647_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=37647 label=0"
+  },
+  {
+    "query_id": "test_131",
+    "query": "\"What is an example of \"\"ubiquitous\"\" in a sentence?\"",
+    "intent_id": "qqp_9668_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=9668 label=0"
+  },
+  {
+    "query_id": "test_132",
+    "query": "Why do liberals not believe that abortion is an act of murder?",
+    "intent_id": "qqp_31800",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=31800 label=1"
+  },
+  {
+    "query_id": "test_133",
+    "query": "What is the best website for downloading an official english song?",
+    "intent_id": "qqp_7192_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=7192 label=0"
+  },
+  {
+    "query_id": "test_134",
+    "query": "How do you motivate yourself to run?",
+    "intent_id": "qqp_8548_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=8548 label=0"
+  },
+  {
+    "query_id": "test_135",
+    "query": "How is dark/vacuum energy created with the universe conserved if it is not conserved? Can infinite of these be created?",
+    "intent_id": "qqp_10899",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=10899 label=1"
+  },
+  {
+    "query_id": "test_136",
+    "query": "Does using Wordpress Multisite have any negative SEO impact?",
+    "intent_id": "qqp_8653_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=8653 label=0"
+  },
+  {
+    "query_id": "test_137",
+    "query": "Did Voldemort's curse on the Defense against the Dark Arts teachers stick after his death?",
+    "intent_id": "qqp_39771",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=39771 label=1"
+  },
+  {
+    "query_id": "test_138",
+    "query": "What are the health benefits found in the Cupcake Pebbles cereal?",
+    "intent_id": "qqp_18242_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=18242 label=0"
+  },
+  {
+    "query_id": "test_139",
+    "query": "Since there are many moons, is it possible that there is more than one Sun in the universe?",
+    "intent_id": "qqp_18175",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=18175 label=1"
+  },
+  {
+    "query_id": "test_140",
+    "query": "How do I get over the grief of my cat dying?",
+    "intent_id": "qqp_7444",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=7444 label=1"
+  },
+  {
+    "query_id": "test_141",
+    "query": "Can I pay my FRM exam fees using SBI Yuva Debit card?",
+    "intent_id": "qqp_23638_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=23638 label=0"
+  },
+  {
+    "query_id": "test_142",
+    "query": "After demonetisation people are made to keep more money in bank, so bank by paying more interest won't bank go in loss?",
+    "intent_id": "qqp_11104_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=11104 label=0"
+  },
+  {
+    "query_id": "test_143",
+    "query": "Which is the best course on c#?",
+    "intent_id": "qqp_37188_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=37188 label=0"
+  },
+  {
+    "query_id": "test_144",
+    "query": "How to develop self control?",
+    "intent_id": "qqp_30527",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=30527 label=1"
+  },
+  {
+    "query_id": "test_145",
+    "query": "Why do we call Java as platform independent whereas JVM is dependent on the OS ?",
+    "intent_id": "qqp_26615",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=26615 label=1"
+  },
+  {
+    "query_id": "test_146",
+    "query": "Why is Saltwater Taffy candy imported in Portugal?",
+    "intent_id": "qqp_23965",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=23965 label=1"
+  },
+  {
+    "query_id": "test_147",
+    "query": "What might motivate African American/black voters to vote for Republicans?",
+    "intent_id": "qqp_13001_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=13001 label=0"
+  },
+  {
+    "query_id": "test_148",
+    "query": "How helpful is doing digital marketing course?",
+    "intent_id": "qqp_11697",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=11697 label=1"
+  },
+  {
+    "query_id": "test_149",
+    "query": "Why can't India take back the occupied land of Kashmir from Pakistan and China?",
+    "intent_id": "qqp_33611",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=33611 label=1"
+  },
+  {
+    "query_id": "test_150",
+    "query": "What is Uber's business model?",
+    "intent_id": "qqp_3706_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=3706 label=0"
+  },
+  {
+    "query_id": "test_151",
+    "query": "What are the most common mistakes that native English speakers make?",
+    "intent_id": "qqp_35757",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=35757 label=1"
+  },
+  {
+    "query_id": "test_152",
+    "query": "What are some tips to get better grades in school?",
+    "intent_id": "qqp_12669",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=12669 label=1"
+  },
+  {
+    "query_id": "test_153",
+    "query": "What is the best share to buy?",
+    "intent_id": "qqp_8092",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=8092 label=1"
+  },
+  {
+    "query_id": "test_154",
+    "query": "Does tablet mode in Windows 10 manage RAM like iOS/Android?",
+    "intent_id": "qqp_31927_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=31927 label=0"
+  },
+  {
+    "query_id": "test_155",
+    "query": "Where are skateboard wheels made?",
+    "intent_id": "qqp_6849",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=6849 label=1"
+  },
+  {
+    "query_id": "test_156",
+    "query": "I am an electrical engineer working as bms operator.can I switch to software field?",
+    "intent_id": "qqp_23799_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=23799 label=0"
+  },
+  {
+    "query_id": "test_157",
+    "query": "Was the Native American genocide the biggest genocide in history?",
+    "intent_id": "qqp_27301",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=27301 label=1"
+  },
+  {
+    "query_id": "test_158",
+    "query": "How can I increase my hip size?",
+    "intent_id": "qqp_25984",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=25984 label=1"
+  },
+  {
+    "query_id": "test_159",
+    "query": "Where can I do my PhD after structural engineering from top NIT?",
+    "intent_id": "qqp_22102_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=22102 label=0"
+  },
+  {
+    "query_id": "test_160",
+    "query": "After Book 7, has the jinx on the Defense Against the Dark Arts teaching post at Hogwarts been lifted?",
+    "intent_id": "qqp_39771",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=39771 label=1"
+  },
+  {
+    "query_id": "test_161",
+    "query": "What would be the effects of injecting coffee directly into one's vein?",
+    "intent_id": "qqp_24960_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=24960 label=0"
+  },
+  {
+    "query_id": "test_162",
+    "query": "How do I focus on studies and not get diverted?",
+    "intent_id": "qqp_4282",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=4282 label=1"
+  },
+  {
+    "query_id": "test_163",
+    "query": "What is the oldest preserved human hair?",
+    "intent_id": "qqp_33191_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=33191 label=0"
+  },
+  {
+    "query_id": "test_164",
+    "query": "Is there a way to convert some white hair in a beard into black?",
+    "intent_id": "qqp_33919_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=33919 label=0"
+  },
+  {
+    "query_id": "test_165",
+    "query": "How headphones work as an Antenna to play FM radio channels on Mobile phones? Why mobile companies doesn't install the same inbuilt Antenna on phones to be able to play FM without the headphones?",
+    "intent_id": "qqp_10454_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=10454 label=0"
+  },
+  {
+    "query_id": "test_166",
+    "query": "Which country has the safest plugs/ electrical plug sockets?",
+    "intent_id": "qqp_20449",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=20449 label=1"
+  },
+  {
+    "query_id": "test_167",
+    "query": "People claim that no two fingerprints are the same. Is this really true?",
+    "intent_id": "qqp_38045",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=38045 label=1"
+  },
+  {
+    "query_id": "test_168",
+    "query": "Why are there no ISIS attacks on Israel?",
+    "intent_id": "qqp_10288",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=10288 label=1"
+  },
+  {
+    "query_id": "test_169",
+    "query": "Can an Iranian girl from a Muslim family (iranian citizen) marry a Israeli boy from a Jewish family (Israeli citizen) in a foreign country which is secular? Let's say India, US or Singapore...",
+    "intent_id": "qqp_17641_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=17641 label=0"
+  },
+  {
+    "query_id": "test_170",
+    "query": "How do I train myself to ask good questions?",
+    "intent_id": "qqp_6178_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=6178 label=0"
+  },
+  {
+    "query_id": "test_171",
+    "query": "Can I remotely gps track another phone?",
+    "intent_id": "qqp_11862",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=11862 label=1"
+  },
+  {
+    "query_id": "test_172",
+    "query": "If dark energy is being created with expansion can infinite of it be created?",
+    "intent_id": "qqp_10899",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=10899 label=1"
+  },
+  {
+    "query_id": "test_173",
+    "query": "I'd calmly like to ask why those who believe in abortion don't believe it is murder? Please no hostility for this question.",
+    "intent_id": "qqp_31800",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=31800 label=1"
+  },
+  {
+    "query_id": "test_174",
+    "query": "Which resort is best in dandeli?",
+    "intent_id": "qqp_17949_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=17949 label=0"
+  },
+  {
+    "query_id": "test_175",
+    "query": "What exercise is the best way to lose weight?",
+    "intent_id": "qqp_12794",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=12794 label=1"
+  },
+  {
+    "query_id": "test_176",
+    "query": "Is it rumour that ₹2000 note will be banned after 30 December 2016?",
+    "intent_id": "qqp_4465",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=4465 label=1"
+  },
+  {
+    "query_id": "test_177",
+    "query": "Why I shouldn't visit your country?",
+    "intent_id": "qqp_29109_a",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=29109 label=0"
+  },
+  {
+    "query_id": "test_178",
+    "query": "How do you compare and contrast acids and bases?",
+    "intent_id": "qqp_16632",
+    "category": "canonical_seed",
+    "expected_outcome": "miss_then_populate",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=16632 label=1"
+  },
+  {
+    "query_id": "test_179",
+    "query": "Which is better, IIM or IIT?",
+    "intent_id": "qqp_3191_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=3191 label=0"
+  },
+  {
+    "query_id": "test_180",
+    "query": "Why isn't ISIS attacking Israel?",
+    "intent_id": "qqp_10288",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=10288 label=1"
+  },
+  {
+    "query_id": "test_181",
+    "query": "If you are born into a rich family, are you more likely to be rich in the future?",
+    "intent_id": "qqp_26423_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=26423 label=0"
+  },
+  {
+    "query_id": "test_182",
+    "query": "Where can I learn how to use ArcGis 10.3 for free?",
+    "intent_id": "qqp_6907_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=6907 label=0"
+  },
+  {
+    "query_id": "test_183",
+    "query": "What will Hillary do to resolve the Israeli-Palestinian Conflict?",
+    "intent_id": "qqp_30864",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=30864 label=1"
+  },
+  {
+    "query_id": "test_184",
+    "query": "Why do we yawn?",
+    "intent_id": "qqp_28378_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=28378 label=0"
+  },
+  {
+    "query_id": "test_185",
+    "query": "Which is best start up in India?",
+    "intent_id": "qqp_30192",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=30192 label=1"
+  },
+  {
+    "query_id": "test_186",
+    "query": "I am a non-EU citizen and currently holding a Tier4 Student Visa of UK. Can I travel to Dublin without applying Irish Visa?",
+    "intent_id": "qqp_14646_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=14646 label=0"
+  },
+  {
+    "query_id": "test_187",
+    "query": "What is the best poem ever written?",
+    "intent_id": "qqp_40101_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=40101 label=0"
+  },
+  {
+    "query_id": "test_188",
+    "query": "Is stone a renewable natural resource?",
+    "intent_id": "qqp_33986_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=33986 label=0"
+  },
+  {
+    "query_id": "test_189",
+    "query": "How do you delete your Yahoo email account?",
+    "intent_id": "qqp_9042",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=9042 label=1"
+  },
+  {
+    "query_id": "test_190",
+    "query": "What were some incredible special forces raids of the Second World War?",
+    "intent_id": "qqp_23842_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=23842 label=0"
+  },
+  {
+    "query_id": "test_191",
+    "query": "Why do we call Java platform independent language when it still requires platform dependent JVM to get executed?",
+    "intent_id": "qqp_26615",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=26615 label=1"
+  },
+  {
+    "query_id": "test_192",
+    "query": "Is the genocide of the Native Americans the worst in history?",
+    "intent_id": "qqp_27301",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=27301 label=1"
+  },
+  {
+    "query_id": "test_193",
+    "query": "I am going to write KVPY SA Stream and I am not a Biology student. So will I be able to skip Biology in the exam?",
+    "intent_id": "qqp_25433",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=25433 label=1"
+  },
+  {
+    "query_id": "test_194",
+    "query": "How can I report a bug on Quora?",
+    "intent_id": "qqp_13263_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=13263 label=0"
+  },
+  {
+    "query_id": "test_195",
+    "query": "How long does it takes to transmit data from Voyager 1 back to earth?",
+    "intent_id": "qqp_15910",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=15910 label=1"
+  },
+  {
+    "query_id": "test_196",
+    "query": "What is the best way to live?",
+    "intent_id": "qqp_37160_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=37160 label=0"
+  },
+  {
+    "query_id": "test_197",
+    "query": "Has note bandi failed?",
+    "intent_id": "qqp_22102_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=22102 label=0"
+  },
+  {
+    "query_id": "test_198",
+    "query": "What impact does an AJAX page load have on SEO?",
+    "intent_id": "qqp_8653_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=8653 label=0"
+  },
+  {
+    "query_id": "test_199",
+    "query": "Which is the best Harry Potter movie?",
+    "intent_id": "qqp_13155",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=13155 label=1"
+  },
+  {
+    "query_id": "test_200",
+    "query": "How would African Americans vote if Ben Carson were the Republican nominee in 2016?",
+    "intent_id": "qqp_13001_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=13001 label=0"
+  },
+  {
+    "query_id": "test_201",
+    "query": "How can I keep myself busy?",
+    "intent_id": "qqp_39369_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=39369 label=0"
+  },
+  {
+    "query_id": "test_202",
+    "query": "Is an IQ test the best way to measure intelligence?",
+    "intent_id": "qqp_37647_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=37647 label=0"
+  },
+  {
+    "query_id": "test_203",
+    "query": "What is the scope of digital marketing in India for an MBA marketing student?",
+    "intent_id": "qqp_11697",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=11697 label=1"
+  },
+  {
+    "query_id": "test_204",
+    "query": "Why is Donald Trump not on Quora?",
+    "intent_id": "qqp_28765",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=28765 label=1"
+  },
+  {
+    "query_id": "test_205",
+    "query": "Where can I find a list of all answers I have upvoted on Quora?",
+    "intent_id": "qqp_38713_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=38713 label=0"
+  },
+  {
+    "query_id": "test_206",
+    "query": "Why is National Honor Society important to me?",
+    "intent_id": "qqp_17949_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=17949 label=0"
+  },
+  {
+    "query_id": "test_207",
+    "query": "How do I prepare IBPS PO exam in one month?",
+    "intent_id": "qqp_34649_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=34649 label=0"
+  },
+  {
+    "query_id": "test_208",
+    "query": "Which books have changed your life?",
+    "intent_id": "qqp_19492",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=19492 label=1"
+  },
+  {
+    "query_id": "test_209",
+    "query": "Does masturbation affect bodybuilding or muscle growth?",
+    "intent_id": "qqp_30860",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=30860 label=1"
+  },
+  {
+    "query_id": "test_210",
+    "query": "What is it like to have an upside-down catfish?",
+    "intent_id": "qqp_15101_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=15101 label=0"
+  },
+  {
+    "query_id": "test_211",
+    "query": "What are the craziest/weirdest things you've seen a professor do?",
+    "intent_id": "qqp_3566_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=3566 label=0"
+  },
+  {
+    "query_id": "test_212",
+    "query": "My cat died, how do I get over this?",
+    "intent_id": "qqp_7444",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=7444 label=1"
+  },
+  {
+    "query_id": "test_213",
+    "query": "\"In \"\"Antifragile\"\" the author uses a box of champagne glasses as an example of fragile. What would be the antifragile opposite of champagne glasses?\"",
+    "intent_id": "qqp_16200_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=16200 label=0"
+  },
+  {
+    "query_id": "test_214",
+    "query": "Why should I visit your country?",
+    "intent_id": "qqp_29109_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=29109 label=0"
+  },
+  {
+    "query_id": "test_215",
+    "query": "How can I play old java mobile phone games on PC?",
+    "intent_id": "qqp_10454_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=10454 label=0"
+  },
+  {
+    "query_id": "test_216",
+    "query": "Why do I feel like people pity me when I eat lunch alone? Is it even something to be pitied?",
+    "intent_id": "qqp_32022_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=32022 label=0"
+  },
+  {
+    "query_id": "test_217",
+    "query": "Does shaving head or getting bald helps in hair growth and prevents hair fall?",
+    "intent_id": "qqp_36967_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=36967 label=0"
+  },
+  {
+    "query_id": "test_218",
+    "query": "Which is the best book you have ever read?",
+    "intent_id": "qqp_16103",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=16103 label=1"
+  },
+  {
+    "query_id": "test_219",
+    "query": "What should I do if someone is not respecting our national anthem?",
+    "intent_id": "qqp_3115_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=3115 label=0"
+  },
+  {
+    "query_id": "test_220",
+    "query": "Which automation testing tool is best for mobile testing?",
+    "intent_id": "qqp_2452",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=2452 label=1"
+  },
+  {
+    "query_id": "test_221",
+    "query": "What are the economic policies of Canada?",
+    "intent_id": "qqp_5798_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=5798 label=0"
+  },
+  {
+    "query_id": "test_222",
+    "query": "Which is a better processor for Android: 1.2 GHz or 1.3 GHz?",
+    "intent_id": "qqp_10343_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=10343 label=0"
+  },
+  {
+    "query_id": "test_223",
+    "query": "Did housing and consumer boom lead to prosperity in the U.S?",
+    "intent_id": "qqp_11609_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=11609 label=0"
+  },
+  {
+    "query_id": "test_224",
+    "query": "Which is the best way to install Python and Django on Windows 7?",
+    "intent_id": "qqp_36668_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=36668 label=0"
+  },
+  {
+    "query_id": "test_225",
+    "query": "How do I gain more self control?",
+    "intent_id": "qqp_30527",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=30527 label=1"
+  },
+  {
+    "query_id": "test_226",
+    "query": "Why is bread bad for your health?",
+    "intent_id": "qqp_752",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=752 label=1"
+  },
+  {
+    "query_id": "test_227",
+    "query": "How do you compare and contrast the properties of acids and bases?",
+    "intent_id": "qqp_16632",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=16632 label=1"
+  },
+  {
+    "query_id": "test_228",
+    "query": "What are the best shares to buy?",
+    "intent_id": "qqp_8092",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=8092 label=1"
+  },
+  {
+    "query_id": "test_229",
+    "query": "When will Spotify arrive in India?",
+    "intent_id": "qqp_15728",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=15728 label=1"
+  },
+  {
+    "query_id": "test_230",
+    "query": "Is it normal to be startled by everything, hyper vigilant, shaken by any sudden movement or noise, when anxious?",
+    "intent_id": "qqp_25996_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=25996 label=0"
+  },
+  {
+    "query_id": "test_231",
+    "query": "Is democracy the best form of government?",
+    "intent_id": "qqp_9553",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=9553 label=1"
+  },
+  {
+    "query_id": "test_232",
+    "query": "What is average weight of one coffee bean in grams?",
+    "intent_id": "qqp_24960_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=24960 label=0"
+  },
+  {
+    "query_id": "test_233",
+    "query": "What are some ways that witches can earn money?",
+    "intent_id": "qqp_13966",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=13966 label=1"
+  },
+  {
+    "query_id": "test_234",
+    "query": "I am a Software Engineer with Master's in CS (no thesis). I would like to become a professor at a University. Is it possible without doing a PhD?",
+    "intent_id": "qqp_22193_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=22193 label=0"
+  },
+  {
+    "query_id": "test_235",
+    "query": "I am an average student with average MAT score. Where shold j join for MBA in India?",
+    "intent_id": "qqp_23799_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=23799 label=0"
+  },
+  {
+    "query_id": "test_236",
+    "query": "What are the health benefits found in Fruity Pebbles Cupcake cereal?",
+    "intent_id": "qqp_18242_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=18242 label=0"
+  },
+  {
+    "query_id": "test_237",
+    "query": "Which is the safest electrical plug?",
+    "intent_id": "qqp_20449",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=20449 label=1"
+  },
+  {
+    "query_id": "test_238",
+    "query": "Can I use GPS to track my cell phone if it is stolen?",
+    "intent_id": "qqp_11862",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=11862 label=1"
+  },
+  {
+    "query_id": "test_239",
+    "query": "How do I turn white hairs into black?",
+    "intent_id": "qqp_33919_b",
+    "category": "hard_negative_near_miss",
+    "expected_outcome": "cache_miss",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=33919 label=0"
+  },
+  {
+    "query_id": "test_240",
+    "query": "Will the 2000 note be demonetized on 31 December 2016?",
+    "intent_id": "qqp_4465",
+    "category": "paraphrase",
+    "expected_outcome": "cache_hit",
+    "should_cache": true,
+    "tenant_id": "cs489_eval",
+    "source": "glue/qqp validation idx=4465 label=1"
+  }
+]
