@@ -19,6 +19,11 @@ from experiments.http_client import get_json, load_query_dataset, post_json, wri
 from experiments.semantic_cache import run_semantic_cache_experiment
 
 
+def _change(reduction_pct: float, better: str, worse: str) -> str:
+    """Readable direction for a reduction percentage (positive = improvement)."""
+    return f"{abs(reduction_pct):.1f}% {better if reduction_pct >= 0 else worse}"
+
+
 def _pair_key(rec: dict) -> str:
     """QQP queries from the same pair share `source` idx; other datasets fall back to query_id."""
     src = str(rec.get("source") or "")
@@ -123,10 +128,11 @@ def main() -> None:
     p = summary["proposed"]
     print(
         f"\n[Benchmark Complete]\n"
-        f"  Mean Latency : {summary['baseline']['mean_latency_ms']:.1f} ms -> {p['mean_latency_ms']:.1f} ms (-{p['mean_latency_reduction_pct']:.1f}%)\n"
+        f"  Mean Latency : {summary['baseline']['mean_latency_ms']:.1f} ms -> {p['mean_latency_ms']:.1f} ms "
+        f"({_change(p['mean_latency_reduction_pct'], 'faster', 'slower')})\n"
         f"  Cache Hits   : {p['cache_hits']}/{summary['query_count']} ({p['cache_hit_rate_pct']:.1f}%)\n"
         f"  Avoided Calls: {p['avoided_llm_requests']} ({p['avoided_llm_requests_pct']:.1f}%)\n"
-        f"  Net Savings  : ${p['estimated_cost_savings_usd']:.6f} ({p['estimated_cost_savings_pct']:.1f}%)\n"
+        f"  Net Savings  : ${p['estimated_cost_savings_usd']:.6f} ({_change(p['estimated_cost_savings_pct'], 'cheaper', 'more expensive')})\n"
         f"  Incorrect Hit: {p['incorrect_cache_hit_rate_pct']:.2f}% ({p['incorrect_cache_hits']} false positives)\n"
         f"  Report       : {md_p}"
     )
