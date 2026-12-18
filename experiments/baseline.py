@@ -6,7 +6,15 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from experiments.http_client import load_query_dataset, post_json, write_jsonl
+from experiments.http_client import (
+    load_query_dataset,
+    post_query_with_retry,
+    write_jsonl,
+)
+
+
+def _ident(item: dict[str, Any]) -> dict[str, Any]:
+    return {k: item.get(k) for k in ("query_id", "query", "intent_id", "category", "source")}
 
 
 def run_baseline_experiment(
@@ -14,15 +22,19 @@ def run_baseline_experiment(
     api_url: str,
     queries: list[dict[str, Any]],
     output_path: Path,
+    skipped: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Execute every test query in `mode='baseline'` against the live service endpoint."""
+    """Execute every test query in `mode='baseline'` against the live service endpoint.
+
+    Queries the service cannot answer (e.g. refused by the Azure OpenAI content filter) are not recorded;
+    they are appended to `skipped` (if given) so the caller can exclude them from every approach.
+    """
     records: list[dict[str, Any]] = []
     total = len(queries)
 
     for idx, item in enumerate(queries, start=1):
-        resp = post_json(
+        resp, err = post_query_with_retry(
             api_url,
-            "/api/v1/query",
             {
                 "query": item["query"],
                 "mode": "baseline",
@@ -34,6 +46,11 @@ def run_baseline_experiment(
                 },
             },
         )
+        if resp is None:
+            print(f"[Baseline {idx:3d}/{total}] {item['query_id']} SKIPPED - {err[:120]}")
+            if skipped is not None:
+                skipped.append({**_ident(item), "phase": "baseline", "error": err})
+            continue
         merged = {
             "query_id": item["query_id"],
             "query": item["query"],
@@ -41,6 +58,7 @@ def run_baseline_experiment(
             "category": item["category"],
             "expected_outcome": item["expected_outcome"],
             "should_cache": item.get("should_cache", True),
+            "source": item.get("source"),
             "api_response": resp,
         }
         records.append(merged)

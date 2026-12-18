@@ -9,6 +9,32 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+REJECTED_MARKERS = ("BadRequestError", "content_filter", "ResponsibleAIPolicyViolation")
+
+
+def post_query_with_retry(
+    base_url: str, payload: dict[str, Any], *, attempts: int = 3, timeout: float = 60.0
+) -> tuple[dict[str, Any] | None, str | None]:
+    """POST /api/v1/query; return (response, None) or (None, error).
+
+    Requests Azure OpenAI refuses outright (HTTP 400 surfaced by the API as BadRequestError, usually the
+    Azure content filter on a Quora question) are not retried. Transient failures (rate limits, timeouts,
+    connection resets) are retried with a short back-off before giving up.
+    """
+    import time
+
+    last_err = ""
+    for attempt in range(1, attempts + 1):
+        try:
+            return post_json(base_url, "/api/v1/query", payload, timeout=timeout), None
+        except Exception as exc:  # noqa: BLE001 - classify and decide below
+            last_err = str(exc)
+            if any(marker in last_err for marker in REJECTED_MARKERS):
+                return None, f"rejected by Azure OpenAI (likely content filter): {last_err[:300]}"
+            if attempt < attempts:
+                time.sleep(2.0 * attempt + 1.0)
+    return None, f"failed after {attempts} attempts: {last_err[:300]}"
+
 
 def post_json(base_url: str, path: str, payload: dict[str, Any], timeout: float = 60.0) -> dict[str, Any]:
     """Send HTTP POST JSON request to the deployed FastAPI service and return decoded JSON."""

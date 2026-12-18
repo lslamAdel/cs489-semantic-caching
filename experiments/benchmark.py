@@ -15,8 +15,37 @@ from experiments.evaluation import (
     upload_results_to_blob,
     write_comparison_artifacts,
 )
-from experiments.http_client import get_json, load_query_dataset, post_json
+from experiments.http_client import get_json, load_query_dataset, post_json, write_jsonl
 from experiments.semantic_cache import run_semantic_cache_experiment
+
+
+def _pair_key(rec: dict) -> str:
+    """QQP queries from the same pair share `source` idx; other datasets fall back to query_id."""
+    src = str(rec.get("source") or "")
+    return src.split("idx=")[1].split()[0] if "idx=" in src else str(rec["query_id"])
+
+
+def exclude_failed_pairs(
+    base_records: list[dict], prop_records: list[dict], skipped: list[dict]
+) -> tuple[list[dict], list[dict], dict]:
+    """Drop every query whose pair had a refused/failed request in either approach, from BOTH approaches."""
+    bad_keys = {_pair_key(s) for s in skipped}
+    keep = lambda r: _pair_key(r) not in bad_keys
+    base_kept = [r for r in base_records if keep(r)]
+    prop_kept = [r for r in prop_records if keep(r)]
+    common = {str(r["query_id"]) for r in base_kept} & {str(r["query_id"]) for r in prop_kept}
+    base_kept = [r for r in base_kept if str(r["query_id"]) in common]
+    prop_kept = [r for r in prop_kept if str(r["query_id"]) in common]
+    all_ids = {str(r["query_id"]) for r in base_records} | {str(r["query_id"]) for r in prop_records} | {
+        str(s["query_id"]) for s in skipped
+    }
+    return base_kept, prop_kept, {
+        "reason": "Requests refused by Azure OpenAI (content filter) or failing after retries; their whole "
+                  "QQP pair is removed from both approaches so the comparison stays matched.",
+        "skipped": skipped,
+        "excluded_pair_keys": sorted(bad_keys),
+        "excluded_query_ids": sorted(all_ids - common),
+    }
 
 
 def main() -> None:
@@ -58,8 +87,11 @@ def main() -> None:
     base_path = out_dir / "baseline_results.jsonl"
     prop_path = out_dir / "semantic_cache_results.jsonl"
 
+    skipped: list[dict] = []
     print(f"\n=== Phase 1/3: Running Approach A (Baseline, N={len(queries)}) ===")
-    base_records = run_baseline_experiment(api_url=args.api_url, queries=queries, output_path=base_path)
+    base_records = run_baseline_experiment(
+        api_url=args.api_url, queries=queries, output_path=base_path, skipped=skipped
+    )
 
     print(f"\n=== Phase 2/3: Running Approach B (Proposed Semantic Cache, tau*={tau:.2f}, N={len(queries)}) ===")
     prop_records = run_semantic_cache_experiment(
@@ -68,7 +100,20 @@ def main() -> None:
         threshold=tau,
         output_path=prop_path,
         flush_before_run=True,
+        skipped=skipped,
     )
+
+    excluded_path = out_dir / "excluded_queries.json"
+    base_records, prop_records, excluded = exclude_failed_pairs(base_records, prop_records, skipped)
+    write_jsonl(base_path, base_records)
+    write_jsonl(prop_path, prop_records)
+    excluded_path.write_text(json.dumps(excluded, indent=2, ensure_ascii=False), encoding="utf-8")
+    if excluded["excluded_query_ids"]:
+        print(
+            f"\n[Excluded] {len(excluded['skipped'])} request(s) were refused or failed; removed their "
+            f"{len(excluded['excluded_pair_keys'])} QQP pair(s) = {len(excluded['excluded_query_ids'])} queries "
+            f"from BOTH approaches (kept {len(base_records)}). Details -> {excluded_path}"
+        )
 
     print("\n=== Phase 3/3: Computing 10 Evaluation Metrics & Generating Charts ===")
     summary = evaluate_runs(base_records, prop_records)
@@ -88,7 +133,7 @@ def main() -> None:
 
     if args.upload_to_blob:
         run_tag = datetime.now(UTC).strftime("run_%Y%m%dT%H%M%SZ")
-        files = [base_path, prop_path, json_p, csv_p, md_p, *chart_paths]
+        files = [base_path, prop_path, json_p, csv_p, md_p, excluded_path, *chart_paths]
         if cal_path.is_file():
             files.append(cal_path)
         urls = asyncio.run(upload_results_to_blob(files, run_prefix=run_tag))

@@ -6,7 +6,13 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from experiments.http_client import load_query_dataset, post_json, write_jsonl
+from experiments.baseline import _ident
+from experiments.http_client import (
+    load_query_dataset,
+    post_json,
+    post_query_with_retry,
+    write_jsonl,
+)
 
 
 def run_semantic_cache_experiment(
@@ -16,6 +22,7 @@ def run_semantic_cache_experiment(
     threshold: float,
     output_path: Path,
     flush_before_run: bool = True,
+    skipped: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Flush cache for clean cold-start reproducibility, then run `mode='semantic_cache'`."""
     if flush_before_run:
@@ -27,9 +34,8 @@ def run_semantic_cache_experiment(
     hits_so_far = 0
 
     for idx, item in enumerate(queries, start=1):
-        resp = post_json(
+        resp, err = post_query_with_retry(
             api_url,
-            "/api/v1/query",
             {
                 "query": item["query"],
                 "mode": "semantic_cache",
@@ -42,6 +48,11 @@ def run_semantic_cache_experiment(
                 },
             },
         )
+        if resp is None:
+            print(f"[Semantic {idx:3d}/{total}] {item['query_id']} SKIPPED - {err[:120]}")
+            if skipped is not None:
+                skipped.append({**_ident(item), "phase": "semantic_cache", "error": err})
+            continue
         if resp.get("cache_hit"):
             hits_so_far += 1
         merged = {
@@ -51,6 +62,7 @@ def run_semantic_cache_experiment(
             "category": item["category"],
             "expected_outcome": item["expected_outcome"],
             "should_cache": item.get("should_cache", True),
+            "source": item.get("source"),
             "api_response": resp,
         }
         records.append(merged)
