@@ -34,6 +34,8 @@ import statistics
 from pathlib import Path
 from typing import Any
 
+DEMO_MARGIN = 0.02  # set from --demo-margin; a fresh demo tenant reproduces the measured score almost exactly
+
 CATEGORY_ORDER = [
     "canonical_seed",
     "exact_repeat",
@@ -211,7 +213,7 @@ def analyze_run(name: str, run_dir: Path, infra_usd_per_hour: float | None) -> d
 
     run_taus = [float(resp(p)["threshold_used"]) for _, p in paired if resp(p).get("threshold_used") is not None]
     run_tau = run_taus[0] if run_taus else None
-    margin = 0.05  # keep live-demo examples well clear of tau so they behave the same on stage
+    margin = DEMO_MARGIN  # keep live-demo examples clear of tau so they behave the same on stage
 
     def sim(p: dict[str, Any]) -> float:
         return float(resp(p).get("similarity_score") or 0.0)
@@ -446,7 +448,7 @@ def render_markdown(runs: list[dict[str, Any]]) -> str:
         lambda r: f"{_fmt(r['cost_reduction_pct'][0])}% [{_fmt(r['cost_reduction_pct'][1])}, {_fmt(r['cost_reduction_pct'][2])}]")
     row("Savings per 1,000 requests", "-", lambda r: f"${r['savings_per_1k_usd']:.4f}")
     out.append("")
-    out.append("Each run has its own baseline pass (same 120 queries); the baseline column shows the first run's. "
+    out.append("Each run has its own baseline pass over the same queries; the baseline column shows the first run's. "
                "The 95% upper bound on incorrect hits is the exact one-sided Clopper-Pearson bound.")
     out.append("")
 
@@ -458,7 +460,7 @@ def render_markdown(runs: list[dict[str, Any]]) -> str:
     for r in runs:
         out.append(f"| {r['name']} | {_fmt(r['hit_mean_ms'], 0)} ms ({_fmt(r['hit_p50_ms'], 0)} ms) | "
                    f"{_fmt(r['hit_embedding_ms'], 0)} ms / {_fmt(r['hit_lookup_ms'], 1)} ms | {_fmt(r['miss_mean_ms'], 0)} ms | "
-                   f"{_fmt(r['miss_overhead_ms'], 0)} ms | {_fmt(r['bypass_mean_ms'], 0)} ms |")
+                   f"{_fmt(r['miss_overhead_ms'], 0)} ms | {_fmt(r['bypass_mean_ms'], 0) + ' ms' if r['bypassed'] else 'none'} |")
     out.append("")
 
     # Break-even
@@ -521,12 +523,12 @@ def render_markdown(runs: list[dict[str, Any]]) -> str:
                    "then the follow-up, in a fresh `tenant_id`.")
         out.append("")
         out.append(f"1. **Paraphrase hit** (similarity {d['paraphrase_similarity']:.3f}, "
-                   "the least-similar correct hit that still cleared tau by at least 0.05):")
+                   f"the least-similar correct hit that still cleared tau by at least {DEMO_MARGIN:.2f}):")
         out.append(f"   - seed: `{d['paraphrase_seed']}`")
         out.append(f"   - paraphrase: `{d['paraphrase']}`")
         if d.get("hard_negative") and d.get("hard_negative_seed"):
             out.append(f"2. **Hard negative correctly missed** (best similarity {d['hard_negative_similarity']:.3f}, "
-                       "the closest labelled near-miss that still stayed at least 0.05 below tau):")
+                       f"the closest labelled near-miss that still stayed at least {DEMO_MARGIN:.2f} below tau):")
             out.append(f"   - seed: `{d['hard_negative_seed']}`")
             out.append(f"   - near-miss: `{d['hard_negative']}`")
         out.append("")
@@ -559,10 +561,14 @@ def main() -> None:
                         help="Hourly cost of the cache-only infrastructure (e.g. Managed Redis) for the break-even volume")
     parser.add_argument("--out", default="experiments/results/analysis.md")
     parser.add_argument("--json-out", default=None, help="Optional path for the raw numbers as JSON")
+    parser.add_argument("--demo-margin", type=float, default=0.02,
+                        help="Minimum distance from tau for the live-demo examples (default 0.02)")
     parser.add_argument("--calibration", default="experiments/results/calibration_report.json",
                         help="Calibration report to chart (skipped if the file does not exist)")
     args = parser.parse_args()
 
+    global DEMO_MARGIN
+    DEMO_MARGIN = args.demo_margin
     runs = []
     for spec in args.run:
         name, _, path = spec.partition("=")
